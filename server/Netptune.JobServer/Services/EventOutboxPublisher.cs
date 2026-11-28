@@ -68,7 +68,7 @@ public sealed class EventOutboxPublisher : BackgroundService
             await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
             var rows = await context.EventOutbox
-                .FromSqlInterpolated($$"""
+                .FromSql($$"""
                     SELECT *
                     FROM event_outbox
                     WHERE available_at <= {{now}}

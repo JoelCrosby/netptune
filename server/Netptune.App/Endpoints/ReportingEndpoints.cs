@@ -10,7 +10,7 @@ namespace Netptune.App.Endpoints;
 
 public static class ReportingEndpoints
 {
-    private sealed record FlowReportRequest
+    internal sealed record FlowReportRequest
     {
         public int? ProjectId { get; init; }
 
@@ -35,7 +35,7 @@ public static class ReportingEndpoints
         };
     }
 
-    private sealed record WorkloadReportRequest(int? ProjectId, ReportingUnit? Unit)
+    internal sealed record WorkloadReportRequest(int? ProjectId, ReportingUnit? Unit)
     {
         public ReportingFilter ToFilter() => new()
         {
@@ -44,7 +44,7 @@ public static class ReportingEndpoints
         };
     }
 
-    private sealed record SprintBurndownReportRequest(int SprintId, ReportingUnit? Unit, string? TimeZone)
+    internal sealed record SprintBurndownReportRequest(int SprintId, ReportingUnit? Unit, string? TimeZone)
     {
         public SprintBurndownFilter ToFilter() => new()
         {
@@ -54,7 +54,7 @@ public static class ReportingEndpoints
         };
     }
 
-    private sealed record VelocityReportRequest(int ProjectId, ReportingUnit? Unit, int? Take)
+    internal sealed record VelocityReportRequest(int ProjectId, ReportingUnit? Unit, int? Take)
     {
         public VelocityFilter ToFilter() => new()
         {

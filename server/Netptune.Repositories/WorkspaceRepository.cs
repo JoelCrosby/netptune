@@ -355,7 +355,7 @@ public class WorkspaceRepository : AuditableRepository<DataContext, Workspace, i
     public Task<Workspace?> GetForStorageUpdate(int id, CancellationToken cancellationToken = default)
     {
         return Entities
-            .FromSqlInterpolated($"SELECT * FROM workspaces WHERE id = {id} FOR UPDATE")
+            .FromSql($"SELECT * FROM workspaces WHERE id = {id} FOR UPDATE")
             .SingleOrDefaultAsync(cancellationToken);
     }
 

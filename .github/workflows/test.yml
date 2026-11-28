@@ -23,7 +23,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.x"
+          dotnet-version: "11.x"
 
       - name: Restore
         run: dotnet restore Netptune.slnx
@@ -44,7 +44,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.x"
+          dotnet-version: "11.x"
 
       - name: Restore
         run: dotnet restore Netptune.UnitTests/Netptune.UnitTests.csproj
@@ -68,7 +68,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.x"
+          dotnet-version: "11.x"
 
       - name: Restore
         run: dotnet restore Netptune.IntegrationTests/Netptune.IntegrationTests.csproj
@@ -92,7 +92,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.x"
+          dotnet-version: "11.x"
 
       - name: Restore
         run: dotnet restore Netptune.Automation.Tests/Netptune.Automation.Tests.csproj

@@ -565,7 +565,7 @@ jobs:
         if: ${{ needs.changes.outputs.server == 'true' }}
         uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.x"
+          dotnet-version: "11.x"
 
       # The target schema comes from the EF model at this commit, the same DDL EnsureCreated runs.
       - name: Generate database schema

@@ -10,7 +10,7 @@ namespace Netptune.App.Endpoints;
 
 public static class RoadmapEndpoints
 {
-    private sealed record RoadmapRequest
+    internal sealed record RoadmapRequest
     {
         public DateOnly From { get; init; }
 

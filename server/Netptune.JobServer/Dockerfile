@@ -3,7 +3,7 @@ ARG GITHUB_REF
 ARG BUILD_NUMBER
 ARG RUN_ID
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS base
 # Alpine ships no timezone database, and without it every TimeZoneInfo lookup silently
 # falls back to UTC - automations and reports would ignore the workspace time zone.
 # It also ships no ICU, and the base image runs invariant: creating any culture throws,
@@ -12,7 +12,7 @@ RUN apk add --no-cache tzdata icu-libs icu-data-full
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 WORKDIR /
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 ARG COMMIT
 ARG GITHUB_REF
 ARG BUILD_NUMBER
