@@ -137,11 +137,11 @@ public sealed class ImportApplierTests
 
         var context = scope.ServiceProvider.GetRequiredService<DataContext>();
         var sprint = await context.Sprints.AsNoTracking().SingleAsync(candidate => candidate.Name == sprintName, token);
-        var board = await context.Boards.AsNoTracking().SingleAsync(candidate => candidate.Identifier == BoardIdentifier, token);
+        var destinationProjectId = await DestinationProjectId(scope, token);
         var sprintTasks = await context.ProjectTasks.AsNoTracking().CountAsync(task => task.SprintId == sprint.Id, token);
 
         result.SprintsCreated.Should().Be(1);
-        sprint.ProjectId.Should().Be(board.ProjectId);
+        sprint.ProjectId.Should().Be(destinationProjectId);
         sprint.StartDate.Should().Be(new DateTime(2026, 1, 5));
         sprint.EndDate.Should().Be(new DateTime(2026, 1, 19));
         sprint.Status.Should().Be(SprintStatus.Completed, "the sprint ended before the import ran");
@@ -838,7 +838,9 @@ public sealed class ImportApplierTests
         var context = scope.ServiceProvider.GetRequiredService<DataContext>();
         var board = await context.Boards
             .AsNoTracking()
-            .SingleAsync(candidate => candidate.Identifier == BoardIdentifier, cancellationToken);
+            .SingleAsync(
+                candidate => candidate.Workspace!.Slug == "netptune" && candidate.Identifier == BoardIdentifier,
+                cancellationToken);
 
         return board.ProjectId;
     }

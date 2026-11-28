@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using Netptune.Core.Authentication.Models;
 using Netptune.Core.Authorization;
+using Netptune.Core.Cache;
 using Netptune.Core.Entities;
 using Netptune.Core.Localization;
 using Netptune.Core.Relationships;
@@ -318,6 +319,7 @@ public sealed class UsersEndpointTests
     {
         var currentUser = await Client.GetFromJsonAsync<CurrentUserResponse>("api/auth/current-user");
         var userId = currentUser!.UserId;
+        var original = await GetStoredUser(userId);
         var request = new UpdateUserRequest
         {
             Id = userId,
@@ -326,16 +328,55 @@ public sealed class UsersEndpointTests
             PictureUrl = "https://some-picture.co.uk/picture.png",
         };
 
-        var response = await Client.PutAsJsonAsync($"api/users/{userId}", request);
+        try
+        {
+            var response = await Client.PutAsJsonAsync($"api/users/{userId}", request);
 
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var result = await response.Content.ReadFromJsonAsync<ClientResponse<UserViewModel>>();
+            var result = await response.Content.ReadFromJsonAsync<ClientResponse<UserViewModel>>();
 
-        result.IsSuccess.Should().BeTrue();
-        result.Payload!.Firstname.Should().Be(request.Firstname);
-        result.Payload.Lastname.Should().Be(request.Lastname);
-        result.Payload.PictureUrl.Should().Be(request.PictureUrl);
+            result.IsSuccess.Should().BeTrue();
+            result.Payload!.Firstname.Should().Be(request.Firstname);
+            result.Payload.Lastname.Should().Be(request.Lastname);
+            result.Payload.PictureUrl.Should().Be(request.PictureUrl);
+        }
+        finally
+        {
+            await RestoreStoredUser(original);
+        }
+    }
+
+    private async Task<AppUser> GetStoredUser(string userId)
+    {
+        using var scope = Fixture.CreateScope();
+
+        var context = scope.ServiceProvider.GetRequiredService<DataContext>();
+        var user = await context.Users
+            .AsNoTracking()
+            .SingleAsync(candidate => candidate.Id == userId, TestContext.Current.CancellationToken);
+
+        return user;
+    }
+
+    // Through the database because the update endpoint ignores null fields, so it cannot put back a
+    // seeded user that had no picture.
+    private async Task RestoreStoredUser(AppUser original)
+    {
+        using var scope = Fixture.CreateScope();
+
+        var context = scope.ServiceProvider.GetRequiredService<DataContext>();
+
+        await context.Users
+            .Where(user => user.Id == original.Id)
+            .ExecuteUpdateAsync(
+                setters => setters
+                    .SetProperty(user => user.Firstname, original.Firstname)
+                    .SetProperty(user => user.Lastname, original.Lastname)
+                    .SetProperty(user => user.PictureUrl, original.PictureUrl),
+                TestContext.Current.CancellationToken);
+
+        scope.ServiceProvider.GetRequiredService<IUserCache>().Remove(original.Id);
     }
 
     [Fact]
@@ -834,10 +875,15 @@ public sealed class UsersEndpointTests
             WorkspaceId = workspaceId,
             UserId = userId,
             Role = WorkspaceRole.Member,
-            Permissions = [],
+            Permissions = WorkspaceRolePermissions.GetDefaultPermissions(WorkspaceRole.Member).ToList(),
         });
 
         await context.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+        var cacheKey = new WorkspaceUserKey { UserId = userId, WorkspaceKey = WorkspaceSlug };
+
+        scope.ServiceProvider.GetRequiredService<IWorkspaceUserCache>().Remove(cacheKey);
+        scope.ServiceProvider.GetRequiredService<IWorkspacePermissionCache>().Remove(cacheKey);
     }
 
     private async Task<List<string>> TogglePermission(ToggleUserPermissionRequest request)
