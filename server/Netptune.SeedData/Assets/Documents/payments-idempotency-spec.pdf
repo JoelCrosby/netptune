@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1090 >>
+stream
+BT
+72 760 Td
+/F2 20 Tf (Payments API: idempotency keys) Tj
+0 -20 Td
+/F1 11 Tf (Version 0.3 - draft for review) Tj
+0 -20 Td
+/F1 11 Tf () Tj
+0 -22 Td
+/F2 13 Tf (1. Summary) Tj
+0 -20 Td
+/F1 11 Tf (Clients send an Idempotency-Key header on POST /payments and POST /refunds.) Tj
+0 -20 Td
+/F1 11 Tf (The first response for each key is stored for 24 hours and replayed on retry.) Tj
+0 -20 Td
+/F1 11 Tf () Tj
+0 -22 Td
+/F2 13 Tf (2. Request rules) Tj
+0 -20 Td
+/F1 11 Tf (- Keys are opaque strings of 16 to 64 characters.) Tj
+0 -20 Td
+/F1 11 Tf (- Keys are scoped to the API key and the request path.) Tj
+0 -20 Td
+/F1 11 Tf (- A reused key with a different body returns 409 Conflict.) Tj
+0 -20 Td
+/F1 11 Tf () Tj
+0 -22 Td
+/F2 13 Tf (3. Storage) Tj
+0 -20 Td
+/F1 11 Tf (Responses live in Redis with a 24 hour TTL. The nightly job purges anything older.) Tj
+0 -20 Td
+/F1 11 Tf () Tj
+0 -22 Td
+/F2 13 Tf (4. Open questions) Tj
+0 -20 Td
+/F1 11 Tf (- Should GET requests accept the header and ignore it, or reject it?) Tj
+0 -20 Td
+/F1 11 Tf (- Do webhooks need the same guarantee? Tracked separately.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001393 00000 n 
+0000001463 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1538
+%%EOF

@@ -1,6 +1,3 @@
-using System.Text.Json;
-
-using Netptune.Core.Entities;
 using Netptune.Core.Models.Notifications;
 using Netptune.Core.Preferences;
 using Netptune.Core.Services.Notifications;
@@ -39,16 +36,7 @@ public sealed class NotificationRecipientResolver : INotificationRecipientResolv
         var valuesByUser = values.ToLookup(value => value.UserId);
 
         return candidates
-            .Where(userId => IsEnabled(valuesByUser[userId], request.WorkspaceId))
+            .Where(userId => NotificationPreferences.IsEnabled(valuesByUser[userId], request.WorkspaceId))
             .ToList();
-    }
-
-    private static bool IsEnabled(IEnumerable<UserPreferenceValue> values, int workspaceId)
-    {
-        var valuesList = values.ToList();
-        var effectiveValue = valuesList.FirstOrDefault(value => value.WorkspaceId == workspaceId)
-            ?? valuesList.FirstOrDefault(value => value.WorkspaceId is null);
-
-        return effectiveValue is null || effectiveValue.Value.RootElement.ValueKind is not JsonValueKind.False;
     }
 }

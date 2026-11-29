@@ -32,32 +32,37 @@ var meilisearch = builder
     .WithDataVolume()
     .WithLifetime(ContainerLifetime.Persistent);
 
-var seedData = builder.AddSeedData(postgresdb);
+var storage = builder.AddObjectStorage("storage");
+
+var seedData = builder.AddSeedData(postgresdb, storage);
 
 var jobs = builder
     .AddNetptuneProject("jobs", "../Netptune.JobServer/Netptune.JobServer.csproj")
-    .WaitForSeedData(seedData)
+    .WaitForCompletion(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)
     .WithNats(nats)
+    .WithObjectStorage(storage)
     .WaitFor(meilisearch)
     .WithReference(meilisearch)
     .WithEnvironment(AzureDevOpsEnabledKey, "true");
 
 var activity = builder
     .AddNetptuneProject("activity", "../Netptune.ActivityServer/Netptune.ActivityServer.csproj")
-    .WaitForSeedData(seedData)
+    .WaitForCompletion(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)
-    .WithNats(nats);
+    .WithNats(nats)
+    .WithObjectStorage(storage);
 
 var app = builder
     .AddNetptuneProject("app", "../Netptune.App/Netptune.App.csproj", ClusterParity.AppPort)
-    .WaitForSeedData(seedData)
+    .WaitForCompletion(seedData)
     .WithJobServer(jobs)
     .WithCache(cache)
     .WithPostgres(postgresdb)
     .WithNats(nats)
+    .WithObjectStorage(storage)
     .WaitFor(meilisearch)
     .WithReference(meilisearch)
     .WithEnvironment(AzureDevOpsEnabledKey, "true")
@@ -65,7 +70,7 @@ var app = builder
 
 var api = builder
     .AddNetptuneProject("api", "../Netptune.Api/Netptune.Api.csproj", ClusterParity.ApiPort)
-    .WaitForSeedData(seedData)
+    .WaitForCompletion(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)
     .WithNats(nats)
@@ -82,6 +87,7 @@ builder.AddClusterParity(new NetptuneResources
     PostgresDatabase = postgresdb,
     Nats = nats,
     Meilisearch = meilisearch,
+    Storage = storage,
     Jobs = jobs,
     Activity = activity,
     App = app,

@@ -17,4 +17,6 @@ public interface IStorageService
     Task DeleteFilesAsync(IReadOnlyCollection<string> keys, CancellationToken cancellationToken = default);
 
     Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default);
+
+    string? TryResolveProfilePictureKey(string? pictureUrl);
 }

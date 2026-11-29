@@ -80,6 +80,24 @@ public class PageLinkRebuilderTests
         await UnitOfWork.Pages.DidNotReceive().GetExistingIds(Arg.Any<IReadOnlyCollection<int>>(), Arg.Any<int>(), Arg.Any<CancellationToken>());
     }
 
+    [Fact]
+    public async Task Extract_ShouldResolveTargetsThroughTheLookup_WithoutAUnitOfWork()
+    {
+        var lookup = new FixedTargetLookup
+        {
+            Tasks = [new TaskViewModel { Id = 10, SystemId = "NETP-1", Name = "Spike" }],
+            LivePageIds = [8],
+        };
+        var scope = new PageLinkScope(WorkspaceId, WorkspaceKey);
+        List<PageLinkSource> sources = [new(PageId, "[[task:netp-1]] [[page:8]] [[page:9]]")];
+
+        var links = await PageLinkRebuilder.Extract(sources, scope, lookup, TestContext.Current.CancellationToken);
+
+        links.Select(link => (link.TargetType, link.TargetId)).Should().Equal(
+            (PageLinkTargetType.Task, "10"),
+            (PageLinkTargetType.Page, "8"));
+    }
+
     private Task Rebuild(string body)
     {
         var update = new PageContentUpdate
@@ -95,5 +113,28 @@ public class PageLinkRebuilderTests
         };
 
         return PageLinkRebuilder.Rebuild(UnitOfWork, update, TestContext.Current.CancellationToken);
+    }
+
+    private sealed class FixedTargetLookup : IPageLinkTargetLookup
+    {
+        public required List<TaskViewModel> Tasks { get; init; }
+
+        public required List<int> LivePageIds { get; init; }
+
+        public Task<List<TaskViewModel>> FindTasksBySystemId(
+            IReadOnlyCollection<string> systemIds,
+            string workspaceKey,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(Tasks);
+        }
+
+        public Task<List<int>> FindLivePageIds(
+            IReadOnlyCollection<int> pageIds,
+            int workspaceId,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(LivePageIds);
+        }
     }
 }

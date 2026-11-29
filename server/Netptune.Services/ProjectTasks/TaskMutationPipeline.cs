@@ -132,7 +132,7 @@ public sealed class TaskMutationPipeline : ITaskMutationPipeline
         var current = request.Current;
         var payload = new FieldTransitionedPayload
         {
-            Field = change.Field.ToString().ToLowerInvariant(),
+            Field = TaskTransitionFields.For(change.Field),
             OriginType = request.OriginType,
             AutomationRuleId = request.AutomationRuleId,
             AutomationRunId = request.AutomationRunId,

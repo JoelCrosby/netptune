@@ -61,4 +61,9 @@ public class TestStorageService : IStorageService
     {
         return Task.FromResult(Objects.ContainsKey(key));
     }
+
+    public string? TryResolveProfilePictureKey(string? pictureUrl)
+    {
+        return StorageKeys.TryResolveProfilePictureKey(pictureUrl);
+    }
 }

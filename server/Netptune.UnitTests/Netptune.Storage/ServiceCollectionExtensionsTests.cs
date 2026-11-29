@@ -94,7 +94,43 @@ public class ServiceCollectionExtensionsTests
         service.Should().BeOfType<S3StorageService>();
     }
 
-    private static ServiceProvider BuildProvider(string? baseUrl, string? keyPairId, string? privateKey)
+    [Theory]
+    [InlineData("localhost:9000")]
+    [InlineData("ftp://localhost:9000")]
+    [InlineData("/storage")]
+    public void AddS3StorageService_ShouldFailValidation_WhenServiceUrlIsNotAbsoluteHttp(string serviceUrl)
+    {
+        using var provider = BuildProvider(null, null, null, serviceUrl);
+
+        var read = () => provider.GetRequiredService<IOptions<S3StorageOptions>>().Value;
+
+        read.Should().Throw<OptionsValidationException>().WithMessage("*ServiceUrl must be an absolute http or https URL*");
+    }
+
+    [Theory]
+    [InlineData("http://localhost:9000")]
+    [InlineData("https://storage.example.test")]
+    public void AddS3StorageService_ShouldResolveTheService_WhenServiceUrlIsConfigured(string serviceUrl)
+    {
+        using var provider = BuildProvider(null, null, null, serviceUrl);
+
+        var service = provider.GetRequiredService<IStorageService>();
+
+        service.Should().BeOfType<S3StorageService>();
+    }
+
+    [Fact]
+    public void AddS3StorageService_ShouldFailValidation_WhenCloudFrontIsCombinedWithAServiceUrl()
+    {
+        using var rsa = RSA.Create(2048);
+        using var provider = BuildProvider(BaseUrl, KeyPairId, rsa.ExportPkcs8PrivateKeyPem(), "http://localhost:9000");
+
+        var read = () => provider.GetRequiredService<IOptions<S3StorageOptions>>().Value;
+
+        read.Should().Throw<OptionsValidationException>().WithMessage("*cannot be combined with Storage:S3:ServiceUrl*");
+    }
+
+    private static ServiceProvider BuildProvider(string? baseUrl, string? keyPairId, string? privateKey, string? serviceUrl = null)
     {
         var settings = new Dictionary<string, string?>
         {
@@ -105,6 +141,7 @@ public class ServiceCollectionExtensionsTests
             ["Storage:S3:CloudFront:BaseUrl"] = baseUrl,
             ["Storage:S3:CloudFront:KeyPairId"] = keyPairId,
             ["Storage:S3:CloudFront:PrivateKey"] = privateKey,
+            ["Storage:S3:ServiceUrl"] = serviceUrl,
         };
 
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();

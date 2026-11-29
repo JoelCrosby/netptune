@@ -33,17 +33,24 @@ public static class ClusterParityExtensions
             return project.WithHttpEndpoint();
         }
 
-        public IResourceBuilder<DotnetProjectResource>? AddSeedData(IResourceBuilder<PostgresDatabaseResource> database)
+        // Cluster parity starts from an empty database like the cluster does, but its storage server still
+        // needs the buckets, so seed-data runs there with only that step.
+        public IResourceBuilder<DotnetProjectResource> AddSeedData(IResourceBuilder<PostgresDatabaseResource> database, ObjectStorage storage)
         {
             var clusterParity = ClusterParity.IsEnabled(builder);
 
+            var seedData = builder
+                .AddDotnetProject("seed-data", "../Netptune.SeedData/Netptune.SeedData.csproj")
+                .WithObjectStorage(storage);
+
             if (clusterParity)
             {
-                return null;
+                return seedData
+                    .WithArgs("--storage-only")
+                    .WithParentRelationship(storage.Server);
             }
 
-            return builder
-                .AddDotnetProject("seed-data", "../Netptune.SeedData/Netptune.SeedData.csproj")
+            return seedData
                 .WithPostgres(database)
                 .WithParentRelationship(database);
         }
@@ -63,19 +70,6 @@ public static class ClusterParityExtensions
                 .WithPnpm()
                 .WithHttpEndpoint(port: DevClientPort, isProxied: false)
                 .WithExternalHttpEndpoints();
-        }
-    }
-
-    extension<T>(IResourceBuilder<T> builder) where T : IResourceWithWaitSupport
-    {
-        public IResourceBuilder<T> WaitForSeedData(IResourceBuilder<DotnetProjectResource>? seedData)
-        {
-            if (seedData is null)
-            {
-                return builder;
-            }
-
-            return builder.WaitForCompletion(seedData);
         }
     }
 

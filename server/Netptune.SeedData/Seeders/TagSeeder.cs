@@ -5,8 +5,6 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class TagSeeder : ISeeder
 {
-    public int Phase => 2;
-
     private static readonly string[] Names =
     [
         "Backend", "Frontend", "Mobile", "Infrastructure", "Security",
@@ -14,14 +12,20 @@ public sealed class TagSeeder : ISeeder
         "Feature", "Tech-Debt", "Breaking-Change", "Urgent",
     ];
 
+    public static readonly string[] PageTagNames = ["Runbook", "Decision", "Onboarding"];
+
+    public const string TriageTagName = "Needs-Triage";
+
+    public static readonly string[] NotSeededOnTasks = [.. PageTagNames, TriageTagName];
+
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
         context.Tags.AddRange(
             context.Workspaces.SelectMany(workspace =>
             {
-                var workspaceUsers = context.UsersFor(workspace);
+                var workspaceUsers = context.ContributorsFor(workspace);
 
-                return Names.Select((name, i) => new Tag
+                return Names.Concat(NotSeededOnTasks).Select((name, i) => new Tag
                 {
                     Name = name,
                     Owner = workspaceUsers[i % workspaceUsers.Count],

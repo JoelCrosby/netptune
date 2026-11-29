@@ -6,8 +6,6 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class BoardGroupSeeder : ISeeder
 {
-    public int Phase => 1;
-
     // One layout per board, ordered to match the project order in ProjectSeeder.
     // PAT=5, MOB=7, DSH=4, MKT=3, CLI=6, CMP=9, INF=5, MON=8
     private static readonly string[][] BoardGroupLayouts =
@@ -36,6 +34,7 @@ public sealed class BoardGroupSeeder : ISeeder
         {
             var board = context.Boards[bi];
             var layout = BoardGroupLayouts[bi % BoardGroupLayouts.Length];
+            var contributors = context.ContributorsFor(board.Workspace!);
 
             var doneStatus = context.Statuses.FirstOrDefault(status =>
                 status.Workspace == board.Workspace && status.Category == StatusCategory.Done);
@@ -49,7 +48,7 @@ public sealed class BoardGroupSeeder : ISeeder
                     Name = name,
                     SortOrder = gi,
                     Board = board,
-                    Owner = context.Users[bi % context.Users.Count],
+                    Owner = contributors[bi % contributors.Count],
                     Workspace = board.Workspace,
                     // Moving a task into a "Done" column marks it complete.
                     Status = name == "Done" ? doneStatus : null,

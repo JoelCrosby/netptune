@@ -23,6 +23,7 @@ public class S3StorageServiceTests
 {
     private const string KeyPairId = "K2JCJMDEHXQW5F";
     private const string CloudFrontBaseUrl = "https://files.example.test";
+    private const string LocalServiceUrl = "http://localhost:9000";
 
     private static readonly StorageReadOptions ReadOptions = new()
     {
@@ -247,6 +248,95 @@ public class S3StorageServiceTests
         result.Should().Be("https://bucket.s3.eu-west-2.amazonaws.com/user/profile/abc-123.png");
     }
 
+    [Theory]
+    [InlineData(LocalServiceUrl)]
+    [InlineData(LocalServiceUrl + "/")]
+    public async Task UploadFileAsync_ShouldReturnAPathStyleUrl_WhenAServiceUrlIsConfigured(string serviceUrl)
+    {
+        var service = new S3StorageService(CreateLocalOptions(serviceUrl), NullLogger<S3StorageService>.Instance, S3Client);
+
+        var result = await Upload(service, "user/profile/abc-123.png", StorageAccess.PublicRead);
+
+        result.Should().Be("http://localhost:9000/bucket/user/profile/abc-123.png");
+    }
+
+    [Fact]
+    public async Task GetReadUriAsync_ShouldPresignAgainstTheServiceUrl_WhenConfigured()
+    {
+        var service = new S3StorageService(CreateLocalOptions(LocalServiceUrl), NullLogger<S3StorageService>.Instance);
+
+        var uri = await service.GetReadUriAsync(ReadOptions, TestContext.Current.CancellationToken);
+
+        uri!.Scheme.Should().Be("http");
+        uri.Authority.Should().Be("localhost:9000");
+        uri.AbsolutePath.Should().Be("/bucket/workspace/1/files/9/abc");
+    }
+
+    [Fact]
+    public void TryResolveProfilePictureKey_ShouldStripTheBucket_WhenAServiceUrlIsConfigured()
+    {
+        var service = new S3StorageService(CreateLocalOptions(LocalServiceUrl), NullLogger<S3StorageService>.Instance, S3Client);
+
+        var key = service.TryResolveProfilePictureKey("http://localhost:9000/bucket/user/profile/abc-123.png");
+
+        key.Should().Be("user/profile/abc-123.png");
+    }
+
+    [Fact]
+    public void TryResolveProfilePictureKey_ShouldReadTheKeyFromTheBucketHost_WhenNoServiceUrlIsConfigured()
+    {
+        var service = CreateUploadService(new CloudFrontOptions());
+
+        var key = service.TryResolveProfilePictureKey("https://bucket.s3.eu-west-2.amazonaws.com/user/profile/abc-123.png");
+
+        key.Should().Be("user/profile/abc-123.png");
+    }
+
+    [Fact]
+    public async Task UploadFileAsync_ShouldReturnAVirtualHostedUrl_WhenAServiceUrlIsNotPathStyle()
+    {
+        var options = CreateLocalOptions(LocalServiceUrl);
+
+        options.Value.ForcePathStyle = false;
+
+        var service = new S3StorageService(options, NullLogger<S3StorageService>.Instance, S3Client);
+
+        var result = await Upload(service, "user/profile/abc-123.png", StorageAccess.PublicRead);
+
+        result.Should().Be("http://bucket.localhost:9000/user/profile/abc-123.png");
+    }
+
+    [Theory]
+    [InlineData("http://localhost:9000/s3")]
+    [InlineData("http://localhost:9000/s3/")]
+    public async Task UploadFileAsync_ShouldKeepTheServiceUrlPath_WhenAServiceUrlHasOne(string serviceUrl)
+    {
+        var service = new S3StorageService(CreateLocalOptions(serviceUrl), NullLogger<S3StorageService>.Instance, S3Client);
+
+        var result = await Upload(service, "user/profile/abc-123.png", StorageAccess.PublicRead);
+
+        result.Should().Be("http://localhost:9000/s3/bucket/user/profile/abc-123.png");
+    }
+
+    [Theory]
+    [InlineData(LocalServiceUrl, true)]
+    [InlineData(LocalServiceUrl, false)]
+    [InlineData(LocalServiceUrl + "/s3", true)]
+    [InlineData(LocalServiceUrl + "/s3", false)]
+    public async Task TryResolveProfilePictureKey_ShouldReadBackTheKey_OfAnUploadedPicture(string serviceUrl, bool forcePathStyle)
+    {
+        var options = CreateLocalOptions(serviceUrl);
+
+        options.Value.ForcePathStyle = forcePathStyle;
+
+        var service = new S3StorageService(options, NullLogger<S3StorageService>.Instance, S3Client);
+        var url = await Upload(service, "user/profile/abc-123.png", StorageAccess.PublicRead);
+
+        var key = service.TryResolveProfilePictureKey(url);
+
+        key.Should().Be("user/profile/abc-123.png");
+    }
+
     private static async Task<string> UploadAuditArchive(S3StorageService service)
     {
         var uploadOptions = new StorageUploadOptions
@@ -342,5 +432,15 @@ public class S3StorageServiceTests
         };
 
         return Options.Create(options);
+    }
+
+    private static IOptions<S3StorageOptions> CreateLocalOptions(string serviceUrl)
+    {
+        var options = CreateOptions(new CloudFrontOptions());
+
+        options.Value.ServiceUrl = serviceUrl;
+        options.Value.ForcePathStyle = true;
+
+        return options;
     }
 }

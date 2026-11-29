@@ -25,9 +25,11 @@ public class S3StorageService : IStorageService
     private readonly S3StorageOptions Options;
     private readonly RegionEndpoint Region;
     private readonly CloudFrontUrls? CloudFrontUrls;
+    private readonly Uri? ServiceUri;
+    private readonly Protocol PresignedUrlProtocol;
 
     public S3StorageService(IOptions<S3StorageOptions> options, ILogger<S3StorageService> logger)
-        : this(options, logger, CreateS3Client(options.Value))
+        : this(options, logger, S3ClientFactory.Create(options.Value))
     {
     }
 
@@ -38,13 +40,15 @@ public class S3StorageService : IStorageService
         Region = RegionEndpoint.GetBySystemName(Options.Region);
         CloudFrontUrls = Options.CloudFront.IsEnabled ? new CloudFrontUrls(Options.CloudFront) : null;
         S3Client = s3Client;
+        ServiceUri = Options.ServiceUri;
+        PresignedUrlProtocol = ResolvePresignedUrlProtocol(ServiceUri);
     }
 
-    private static AmazonS3Client CreateS3Client(S3StorageOptions options)
+    private static Protocol ResolvePresignedUrlProtocol(Uri? serviceUri)
     {
-        var region = RegionEndpoint.GetBySystemName(options.Region);
+        var isHttpServiceUrl = serviceUri?.Scheme == Uri.UriSchemeHttp;
 
-        return new AmazonS3Client(options.AccessKeyId, options.SecretAccessKey, region);
+        return isHttpServiceUrl ? Protocol.HTTP : Protocol.HTTPS;
     }
 
     public async Task<ClientResponse<UploadResponse>> UploadFileAsync(Stream stream, StorageUploadOptions uploadOptions, CancellationToken cancellationToken = default)
@@ -69,10 +73,7 @@ public class S3StorageService : IStorageService
 
             var metadata = await S3Client.GetObjectMetadataAsync(bucketName, uploadOptions.Key, cancellationToken);
 
-            var isServedByCloudFront = uploadOptions.Bucket == StorageBucket.Uploads && CloudFrontUrls is not null;
-            var uri = isServedByCloudFront
-                ? CloudFrontUrls!.GetPublicUrl(uploadOptions.Key)
-                : $"https://{bucketName}.s3.{Region.SystemName}.{Region.PartitionDnsSuffix}/{uploadOptions.Key}";
+            var uri = ResolveUploadUri(bucketName, uploadOptions);
 
             var upload = new UploadResponse
             {
@@ -91,6 +92,48 @@ public class S3StorageService : IStorageService
 
             return ClientResponse<UploadResponse>.Failed();
         }
+    }
+
+    private string ResolveUploadUri(string bucketName, StorageUploadOptions uploadOptions)
+    {
+        var isServedByCloudFront = uploadOptions.Bucket == StorageBucket.Uploads && CloudFrontUrls is not null;
+
+        if (isServedByCloudFront)
+        {
+            return CloudFrontUrls!.GetPublicUrl(uploadOptions.Key);
+        }
+
+        if (ServiceUri is not null)
+        {
+            return BuildServiceObjectUrl(ServiceUri, bucketName, uploadOptions.Key);
+        }
+
+        return $"https://{bucketName}.s3.{Region.SystemName}.{Region.PartitionDnsSuffix}/{uploadOptions.Key}";
+    }
+
+    private string BuildServiceObjectUrl(Uri serviceUri, string bucketName, string key)
+    {
+        var authority = Options.ForcePathStyle ? serviceUri.Authority : $"{bucketName}.{serviceUri.Authority}";
+        var keyPathPrefix = ServiceKeyPathPrefix(serviceUri, bucketName);
+        var objectPath = keyPathPrefix.Length == 0 ? key : $"{keyPathPrefix}/{key}";
+
+        return $"{serviceUri.Scheme}://{authority}/{objectPath}";
+    }
+
+    private string ServiceKeyPathPrefix(Uri serviceUri, string bucketName)
+    {
+        var servicePath = serviceUri.AbsolutePath.Trim('/');
+        var bucketSegment = Options.ForcePathStyle ? bucketName : string.Empty;
+        var segments = new[] { servicePath, bucketSegment }.Where(segment => segment.Length > 0);
+
+        return string.Join('/', segments);
+    }
+
+    public string? TryResolveProfilePictureKey(string? pictureUrl)
+    {
+        var keyPathPrefix = ServiceUri is null ? null : ServiceKeyPathPrefix(ServiceUri, Options.BucketName);
+
+        return StorageKeys.TryResolveProfilePictureKey(pictureUrl, keyPathPrefix);
     }
 
     public async Task<Stream?> OpenReadAsync(string key, CancellationToken cancellationToken = default)
@@ -138,6 +181,7 @@ public class S3StorageService : IStorageService
             Key = key,
             Expires = expiresOn,
             Verb = HttpVerb.GET,
+            Protocol = PresignedUrlProtocol,
             ResponseHeaderOverrides = new ResponseHeaderOverrides
             {
                 ContentDisposition = contentDisposition,

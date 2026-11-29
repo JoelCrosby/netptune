@@ -7,10 +7,7 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class UserSeeder : ISeeder
 {
-    public int Phase => 1;
-
-    // joel@netptune.co.uk / password — local testing account, workspace owner
-    private static readonly AppUser LoginUser = CreateLoginUser();
+    public const string LoginUserId = "00000000-0000-0000-0000-000000000001";
 
     private static readonly (string Id, string Firstname, string Lastname, string Email)[] Data =
     [
@@ -25,7 +22,7 @@ public sealed class UserSeeder : ISeeder
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
         // Login user is prepended so index 0 → owner of the first workspace
-        context.Users.Add(LoginUser);
+        context.Users.Add(CreateLoginUser());
 
         context.Users.AddRange(Data.Select((u, i) => new AppUser
         {
@@ -37,17 +34,19 @@ public sealed class UserSeeder : ISeeder
             NormalizedEmail = u.Email.ToUpperInvariant(),
             NormalizedUserName = u.Email.ToUpperInvariant(),
             PictureUrl = $"https://i.pravatar.cc/150?u={i + 1}",
-            SecurityStamp = Guid.NewGuid().ToString(),
+            SecurityStamp = SeedGuids.Stable($"user/{u.Id}/security-stamp").ToString(),
         }));
 
         await dbContext.Users.AddRangeAsync(context.Users, ct);
     }
 
+    // Built per run rather than held statically, because later seeders change the entity and a second run would
+    // inherit those changes.
     private static AppUser CreateLoginUser()
     {
         var user = new AppUser
         {
-            Id = "00000000-0000-0000-0000-000000000001",
+            Id = LoginUserId,
             Firstname = "Joel",
             Lastname = "Netptune",
             Email = "joel@netptune.co.uk",
@@ -55,7 +54,7 @@ public sealed class UserSeeder : ISeeder
             NormalizedEmail = "JOEL@NETPTUNE.CO.UK",
             NormalizedUserName = "JOEL@NETPTUNE.CO.UK",
             PictureUrl = "https://i.pravatar.cc/150?u=0",
-            SecurityStamp = "00000000-0000-0000-0000-000000000001",
+            SecurityStamp = LoginUserId,
         };
 
         user.PasswordHash = new PasswordHasher<AppUser>().HashPassword(user, "Netptune_p4ssword-5432");

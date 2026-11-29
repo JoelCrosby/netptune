@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-
-using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Data.Contexts;
@@ -11,6 +8,12 @@ public sealed class SprintSeeder : ISeeder
 {
     private const int CompletedSprintTaskCount = 6;
     private const int ActiveSprintTaskCount = 8;
+    private const int PlanningSprintTaskCount = 4;
+
+    public const int ActiveCompletedTaskCount = 2;
+    public const int ActiveInProgressTaskCount = 3;
+
+    private const int ActiveOverdueOpenTaskCount = 4;
 
     private static readonly decimal[] StoryPointEstimates = [3, 5, 2, 8, 3, 5, 1, 3];
 
@@ -76,24 +79,91 @@ public sealed class SprintSeeder : ISeeder
                 "Close tracing and dashboard gaps across user requests, background work, and infrastructure.")),
     };
 
-    public int Phase => 2;
+    private static readonly Dictionary<string, SprintSeed[]> PlanningSprints = new()
+    {
+        ["PAT"] =
+        [
+            new SprintSeed(
+                "Partner Integration Readiness",
+                "Give integration partners stable versioning, clear errors, and a documented contract."),
+            new SprintSeed(
+                "Webhook Reliability",
+                "Make webhook delivery safe to retry, verifiable by receivers, and visible when it fails."),
+        ],
+        ["MOB"] =
+        [
+            new SprintSeed(
+                "Accessibility and Polish",
+                "Close the remaining screen reader and dynamic type gaps before the store feature review."),
+        ],
+        ["DSH"] =
+        [
+            new SprintSeed(
+                "Self-Serve Insights",
+                "Let teams build and share their own views without asking the data team."),
+            new SprintSeed(
+                "Dashboard Performance",
+                "Bring every dashboard's first load under two seconds on large workspaces."),
+        ],
+        ["MKT"] =
+        [
+            new SprintSeed(
+                "Content Discovery",
+                "Help visitors find related posts and come back through feeds and series navigation."),
+        ],
+        ["CLI"] =
+        [
+            new SprintSeed(
+                "Scripting Support",
+                "Make every command predictable in CI with stable output formats and exit codes."),
+            new SprintSeed(
+                "Extensibility",
+                "Ship a plugin interface third parties can build on without forking the CLI."),
+        ],
+        ["CMP"] =
+        [
+            new SprintSeed(
+                "Theming and Tokens",
+                "Let product teams theme the library through tokens instead of overriding styles."),
+        ],
+        ["INF"] =
+        [
+            new SprintSeed(
+                "Cost and Capacity",
+                "Understand where cluster spend goes and right-size the node pools."),
+            new SprintSeed(
+                "Zero-Trust Networking",
+                "Encrypt and authorise all service-to-service traffic inside the cluster."),
+        ],
+        ["MON"] =
+        [
+            new SprintSeed(
+                "Tracing Coverage",
+                "Follow a request from the browser through queues and workers in one trace."),
+        ],
+    };
+
+    private static readonly (string ProjectKey, SprintSeed Seed) CancelledSprint = (
+        "MOB",
+        new SprintSeed(
+            "Tablet Layout Refresh",
+            "Redesign the tablet layouts. Dropped in favour of the offline work after customer interviews."));
 
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
-        var activeStart = StartOfWeek(DateTime.UtcNow.Date).AddDays(-7);
+        var activeStart = StartOfWeek(context.Now.Date).AddDays(-7);
         var activeEnd = activeStart.AddDays(13);
         var completedStart = activeStart.AddDays(-14);
         var completedEnd = activeStart.AddDays(-1);
-        var assignments = new List<(Project Project, Sprint Completed, Sprint Active)>();
 
         foreach (var (project, projectIndex) in context.Projects.Select((project, index) => (project, index)))
         {
             var plan = ProjectSprints[project.Key];
-            var workspaceUsers = context.UsersFor(project.Workspace!);
+            var contributors = context.ContributorsFor(project.Workspace!);
             var completedSprint = new Sprint
             {
                 Name = plan.Completed.Name,
-                Identifier = plan.Completed.Name.ToUrlSlug(appendUniqueId: true, maxLength: Sprint.IdentifierMaxLength),
+                Identifier = SprintIdentifier(project, plan.Completed),
                 Goal = plan.Completed.Goal,
                 Status = SprintStatus.Completed,
                 StartDate = completedStart,
@@ -102,12 +172,12 @@ public sealed class SprintSeeder : ISeeder
                 CompletedAt = completedEnd,
                 Project = project,
                 Workspace = project.Workspace,
-                Owner = workspaceUsers[projectIndex % workspaceUsers.Count],
+                Owner = contributors[projectIndex % contributors.Count],
             };
             var activeSprint = new Sprint
             {
                 Name = plan.Active.Name,
-                Identifier = plan.Active.Name.ToUrlSlug(appendUniqueId: true, maxLength: Sprint.IdentifierMaxLength),
+                Identifier = SprintIdentifier(project, plan.Active),
                 Goal = plan.Active.Goal,
                 Status = SprintStatus.Active,
                 StartDate = activeStart,
@@ -115,61 +185,94 @@ public sealed class SprintSeeder : ISeeder
                 EndDate = activeEnd,
                 Project = project,
                 Workspace = project.Workspace,
-                Owner = workspaceUsers[(projectIndex + 1) % workspaceUsers.Count],
+                Owner = contributors[(projectIndex + 1) % contributors.Count],
             };
+            var planningSprints = PlanningSprints[project.Key]
+                .Select((seed, index) =>
+                {
+                    var startDate = activeEnd.AddDays(1 + index * 14);
+                    var owner = contributors[(projectIndex + 2 + index) % contributors.Count];
+
+                    return CreatePlanningSprint(project, seed, startDate, owner);
+                })
+                .ToList();
 
             context.Sprints.Add(completedSprint);
             context.Sprints.Add(activeSprint);
-            assignments.Add((project, completedSprint, activeSprint));
+            context.Sprints.AddRange(planningSprints);
+
+            AssignProjectTasks(context, project, completedSprint, activeSprint, planningSprints);
         }
+
+        context.Sprints.Add(CreateCancelledSprint(context, completedStart.AddDays(-14)));
 
         EnsureSprintNamesAreUnique(context.Sprints);
 
         await dbContext.Sprints.AddRangeAsync(context.Sprints, ct);
-
-        foreach (var assignment in assignments)
-        {
-            await AssignProjectTasks(
-                dbContext,
-                context,
-                assignment.Project,
-                assignment.Completed,
-                assignment.Active,
-                ct);
-        }
     }
 
-    private static async Task AssignProjectTasks(
-        DataContext dbContext,
+    private static string SprintIdentifier(Project project, SprintSeed seed)
+    {
+        return SeedSlugs.WithStableSuffix(seed.Name, $"sprint/{project.Key}/{seed.Name}", Sprint.IdentifierMaxLength);
+    }
+
+    private static Sprint CreatePlanningSprint(Project project, SprintSeed seed, DateTime startDate, AppUser owner)
+    {
+        return new Sprint
+        {
+            Name = seed.Name,
+            Identifier = SprintIdentifier(project, seed),
+            Goal = seed.Goal,
+            Status = SprintStatus.Planning,
+            StartDate = startDate,
+            EndDate = startDate.AddDays(13),
+            Project = project,
+            Workspace = project.Workspace,
+            Owner = owner,
+        };
+    }
+
+    private static Sprint CreateCancelledSprint(SeedContext context, DateTime startDate)
+    {
+        var project = context.Projects.First(project => project.Key == CancelledSprint.ProjectKey);
+        var contributors = context.ContributorsFor(project.Workspace!);
+        var seed = CancelledSprint.Seed;
+
+        return new Sprint
+        {
+            Name = seed.Name,
+            Identifier = SprintIdentifier(project, seed),
+            Goal = seed.Goal,
+            Status = SprintStatus.Cancelled,
+            StartDate = startDate,
+            EndDate = startDate.AddDays(13),
+            Project = project,
+            Workspace = project.Workspace,
+            Owner = contributors[0],
+        };
+    }
+
+    private static void AssignProjectTasks(
         SeedContext context,
         Project project,
         Sprint completedSprint,
         Sprint activeSprint,
-        CancellationToken ct)
+        IReadOnlyList<Sprint> planningSprints)
     {
         var projectTasks = context.Tasks.Where(task => task.Project == project).ToList();
-        var completedStatus = context.Statuses.First(status =>
-            status.Workspace == project.Workspace &&
-            status.EntityType == EntityType.Task &&
-            status.Category == StatusCategory.Done);
-        var activeStatus = context.Statuses.First(status =>
-            status.Workspace == project.Workspace &&
-            status.EntityType == EntityType.Task &&
-            status.Category == StatusCategory.Active);
-        var todoStatus = context.Statuses.First(status =>
-            status.Workspace == project.Workspace &&
-            status.EntityType == EntityType.Task &&
-            status.Category == StatusCategory.Todo);
+        var completedStatus = FindStatus(context, project, StatusCategory.Done);
+        var activeStatus = FindStatus(context, project, StatusCategory.Active);
+        var todoStatus = FindStatus(context, project, StatusCategory.Todo);
         var completedStart = DateOnly.FromDateTime(completedSprint.StartDate);
         var completedEnd = DateOnly.FromDateTime(completedSprint.EndDate);
         var activeStart = DateOnly.FromDateTime(activeSprint.StartDate);
         var activeEnd = DateOnly.FromDateTime(activeSprint.EndDate);
+        var today = DateOnly.FromDateTime(context.Now);
 
         var completedTasks = projectTasks.Take(CompletedSprintTaskCount).ToList();
         var activeTasks = projectTasks.Skip(CompletedSprintTaskCount).Take(ActiveSprintTaskCount).ToList();
 
-        foreach (var (task, taskIndex) in completedTasks
-                     .Select((task, index) => (task, index)))
+        foreach (var (task, taskIndex) in completedTasks.Select((task, index) => (task, index)))
         {
             var taskStart = completedStart.AddDays(taskIndex * 2);
             var proposedDueDate = taskStart.AddDays(3);
@@ -179,38 +282,80 @@ public sealed class SprintSeeder : ISeeder
             task.EstimateValue = StoryPointEstimates[taskIndex];
             task.StartDate = taskStart;
             task.DueDate = proposedDueDate > completedEnd ? completedEnd : proposedDueDate;
+            task.Status = completedStatus;
         }
 
-        foreach (var (task, taskIndex) in activeTasks
-                     .Select((task, index) => (task, index)))
+        foreach (var (task, taskIndex) in activeTasks.Select((task, index) => (task, index)))
         {
             var taskStart = activeStart.AddDays(taskIndex);
-            var proposedDueDate = taskStart.AddDays(4);
 
             task.Sprint = activeSprint;
             task.EstimateType = EstimateType.StoryPoints;
             task.EstimateValue = StoryPointEstimates[taskIndex];
             task.StartDate = taskStart;
-            task.DueDate = proposedDueDate > activeEnd ? activeEnd : proposedDueDate;
+            task.DueDate = ActiveTaskDueDate(taskIndex, taskStart, activeEnd, today);
+            task.Status = taskIndex switch
+            {
+                < ActiveCompletedTaskCount => completedStatus,
+                < ActiveCompletedTaskCount + ActiveInProgressTaskCount => activeStatus,
+                _ => todoStatus,
+            };
         }
 
-        await UpdateTaskStatuses(dbContext, completedTasks, completedStatus, ct);
-        await UpdateTaskStatuses(dbContext, activeTasks.Take(2), completedStatus, ct);
-        await UpdateTaskStatuses(dbContext, activeTasks.Skip(2).Take(3), activeStatus, ct);
-        await UpdateTaskStatuses(dbContext, activeTasks.Skip(5), todoStatus, ct);
+        context.TasksAddedAfterSprintStart.Add(activeTasks[^1]);
+
+        var backlogTasks = projectTasks.Skip(CompletedSprintTaskCount + ActiveSprintTaskCount).ToList();
+
+        foreach (var (sprint, sprintIndex) in planningSprints.Select((sprint, index) => (sprint, index)))
+        {
+            var sprintTasks = backlogTasks.Skip(sprintIndex * PlanningSprintTaskCount).Take(PlanningSprintTaskCount);
+            var sprintEnd = DateOnly.FromDateTime(sprint.EndDate);
+
+            foreach (var (task, taskIndex) in sprintTasks.Select((task, index) => (task, index)))
+            {
+                task.Sprint = sprint;
+                task.EstimateType = EstimateType.StoryPoints;
+                task.EstimateValue = StoryPointEstimates[(taskIndex + sprintIndex * 3) % StoryPointEstimates.Length];
+                task.StartDate = null;
+                task.DueDate = taskIndex % 2 == 0 ? sprintEnd : null;
+                task.Status = todoStatus;
+            }
+        }
     }
 
-    private static async Task UpdateTaskStatuses(
-        DataContext dbContext,
-        IEnumerable<ProjectTask> tasks,
-        Status status,
-        CancellationToken ct)
+    // The active sprint starts on the Monday of last week, so it is 7 to 13 days old and dates counted from its
+    // start would leave the overdue scenario to depend on the weekday. The first open tasks are due a few days
+    // before today instead, which is always within the sprint, on or after the task's start, and far enough back
+    // for the overdue check at 06:00 the next day to have run. The completed tasks are due the day after they
+    // start, so their overdue check lands before the earliest completion SeedTimeline hands out (a third of at
+    // least seven days in) and the flag it raises is resolved by that completion.
+    private static DateOnly ActiveTaskDueDate(int taskIndex, DateOnly taskStart, DateOnly activeEnd, DateOnly today)
     {
-        var taskIds = tasks.Select(task => task.Id).ToList();
+        var openIndex = taskIndex - ActiveCompletedTaskCount;
+        var isCompletedTask = openIndex < 0;
+        var isOverdueOpenTask = openIndex is >= 0 and < ActiveOverdueOpenTaskCount;
 
-        await dbContext.ProjectTasks
-            .Where(task => taskIds.Contains(task.Id))
-            .ExecuteUpdateAsync(setters => setters.SetProperty(task => task.StatusId, status.Id), ct);
+        if (isCompletedTask)
+        {
+            return taskStart.AddDays(1);
+        }
+
+        if (isOverdueOpenTask)
+        {
+            return today.AddDays(openIndex - ActiveOverdueOpenTaskCount - 1);
+        }
+
+        var proposedDueDate = taskStart.AddDays(4);
+
+        return proposedDueDate > activeEnd ? activeEnd : proposedDueDate;
+    }
+
+    private static Status FindStatus(SeedContext context, Project project, StatusCategory category)
+    {
+        return context.Statuses.First(status =>
+            status.Workspace == project.Workspace &&
+            status.EntityType == EntityType.Task &&
+            status.Category == category);
     }
 
     private static void EnsureSprintNamesAreUnique(IReadOnlyCollection<Sprint> sprints)
@@ -222,7 +367,8 @@ public sealed class SprintSeeder : ISeeder
         if (duplicate is not null)
         {
             throw new InvalidOperationException($"Sprint name '{duplicate.Key}' is duplicated in seed data");
-        }    }
+        }
+    }
 
     private static DateTime StartOfWeek(DateTime date)
     {

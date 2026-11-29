@@ -1,16 +1,17 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
+using Netptune.Core.Enums;
 using Netptune.Core.Events;
 
-namespace Netptune.Activity.Services;
+namespace Netptune.Core.Models.Activity;
 
 // The entry's meta jsonb. Written here, merged by upsert_activity_entry.sql and read back by IsNoOpBurst —
 // all three must agree on this shape:
 //
 //   { "fields": { "description": { "old": …, "new": …, "oldHash": …, "newHash": … } },
 //     "ipAddress": …, "userAgent": … }
-internal static class ActivityEntryMeta
+public static class ActivityEntryMeta
 {
     private const string FieldsKey = "fields";
     private const string OldKey = "old";
@@ -25,7 +26,10 @@ internal static class ActivityEntryMeta
 
         foreach (var activity in eventsOldestFirst)
         {
-            if (activity.Field is not { } field) continue;
+            if (activity.Field is not { } field)
+            {
+                continue;
+            }
 
             var name = FieldName(field);
 
@@ -64,8 +68,15 @@ internal static class ActivityEntryMeta
 
         var last = eventsOldestFirst[^1];
 
-        if (last.IpAddress is not null) meta["ipAddress"] = JsonValue.Create(last.IpAddress);
-        if (last.UserAgent is not null) meta["userAgent"] = JsonValue.Create(last.UserAgent);
+        if (last.IpAddress is not null)
+        {
+            meta["ipAddress"] = JsonValue.Create(last.IpAddress);
+        }
+
+        if (last.UserAgent is not null)
+        {
+            meta["userAgent"] = JsonValue.Create(last.UserAgent);
+        }
 
         return meta.ToJsonString();
     }
@@ -76,11 +87,17 @@ internal static class ActivityEntryMeta
 
         foreach (var activity in events)
         {
-            if (activity.Field is not { } field) continue;
+            if (activity.Field is not { } field)
+            {
+                continue;
+            }
 
             var name = FieldName(field);
 
-            if (!fields.Contains(name)) fields.Add(name);
+            if (!fields.Contains(name))
+            {
+                fields.Add(name);
+            }
         }
 
         return fields;
@@ -88,10 +105,25 @@ internal static class ActivityEntryMeta
 
     public static bool IsNoOpBurst(JsonDocument? meta)
     {
-        if (meta is null) return false;
-        if (meta.RootElement.ValueKind is not JsonValueKind.Object) return false;
-        if (!meta.RootElement.TryGetProperty(FieldsKey, out var fields)) return false;
-        if (fields.ValueKind is not JsonValueKind.Object) return false;
+        if (meta is null)
+        {
+            return false;
+        }
+
+        if (meta.RootElement.ValueKind is not JsonValueKind.Object)
+        {
+            return false;
+        }
+
+        if (!meta.RootElement.TryGetProperty(FieldsKey, out var fields))
+        {
+            return false;
+        }
+
+        if (fields.ValueKind is not JsonValueKind.Object)
+        {
+            return false;
+        }
 
         var any = false;
 
@@ -99,7 +131,10 @@ internal static class ActivityEntryMeta
         {
             any = true;
 
-            if (!Unchanged(field.Value)) return false;
+            if (!Unchanged(field.Value))
+            {
+                return false;
+            }
         }
 
         return any;
@@ -107,7 +142,10 @@ internal static class ActivityEntryMeta
 
     private static bool Unchanged(JsonElement field)
     {
-        if (field.ValueKind is not JsonValueKind.Object) return false;
+        if (field.ValueKind is not JsonValueKind.Object)
+        {
+            return false;
+        }
 
         var oldHash = ReadString(field, OldHashKey);
         var newHash = ReadString(field, NewHashKey);
@@ -129,7 +167,7 @@ internal static class ActivityEntryMeta
             : null;
     }
 
-    private static string FieldName(Core.Enums.TaskChangeField field)
+    private static string FieldName(TaskChangeField field)
     {
         var name = field.ToString();
 

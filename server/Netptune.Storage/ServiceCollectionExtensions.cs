@@ -12,6 +12,12 @@ public static class ServiceCollectionExtensions
             .BindConfiguration(S3StorageOptions.SectionName)
             .ValidateDataAnnotations()
             .Validate(
+                options => !options.HasServiceUrl || options.HasHttpServiceUrl,
+                "Storage:S3:ServiceUrl must be an absolute http or https URL.")
+            .Validate(
+                options => !options.CombinesCloudFrontWithServiceUrl,
+                "Storage:S3:CloudFront:BaseUrl cannot be combined with Storage:S3:ServiceUrl.")
+            .Validate(
                 options => !options.CloudFront.IsEnabled || options.CloudFront.HasHttpsBaseUrl,
                 "Storage:S3:CloudFront:BaseUrl must be an absolute https URL.")
             .Validate(

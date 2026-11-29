@@ -6,8 +6,6 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class WorkspaceSeeder : ISeeder
 {
-    public int Phase => 1;
-
     private static readonly (string Name, string Slug, string Color, string Description)[] Data =
     [
         ("Acme Corp",        "acme-corp",        "blue", "Engineering hub for Acme Corp products and services"),
@@ -15,6 +13,8 @@ public sealed class WorkspaceSeeder : ISeeder
         ("Open Source",      "open-source",      "amber", "Community-driven open source projects and tooling"),
         ("DevOps Platform",  "devops-platform",  "violet", "Infrastructure, deployment pipelines, and observability"),
     ];
+
+    private const string PublicWorkspaceSlug = "open-source";
 
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
@@ -26,6 +26,8 @@ public sealed class WorkspaceSeeder : ISeeder
             Slug = w.Slug,
             Description = w.Description,
             MetaInfo = new WorkspaceMeta { Color = w.Color },
+            IsPublic = w.Slug == PublicWorkspaceSlug,
+            PublicPermissions = null,
             Owner = owner,
         }));
 

@@ -158,6 +158,11 @@ public sealed class CountingStorageService : IStorageService
         return Task.FromResult(Uploads.Contains(key));
     }
 
+    public string? TryResolveProfilePictureKey(string? pictureUrl)
+    {
+        return StorageKeys.TryResolveProfilePictureKey(pictureUrl);
+    }
+
     private sealed class FailureScope(CountingStorageService storage) : IDisposable
     {
         public void Dispose() => Interlocked.Exchange(ref storage.Failing, 0);

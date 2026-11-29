@@ -2,14 +2,13 @@ using System.Text.Json;
 
 using FluentAssertions;
 
-using Netptune.Activity.Services;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Models.Activity;
 
 using Xunit;
 
-namespace Netptune.UnitTests.Netptune.Activity;
+namespace Netptune.UnitTests.Netptune.Core.Models.Activity;
 
 public class ActivityEntryMetaTests
 {

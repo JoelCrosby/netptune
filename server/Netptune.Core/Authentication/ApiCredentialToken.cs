@@ -12,6 +12,17 @@ public sealed record ApiCredentialToken(string Token, string Prefix, byte[] Secr
     public static ApiCredentialToken Create(Guid credentialId)
     {
         var secret = RandomNumberGenerator.GetBytes(SecretSize);
+
+        return FromSecret(credentialId, secret);
+    }
+
+    internal static ApiCredentialToken FromSecret(Guid credentialId, byte[] secret)
+    {
+        if (secret.Length != SecretSize)
+        {
+            throw new ArgumentException($"An API credential secret must be {SecretSize} bytes.", nameof(secret));
+        }
+
         var encodedSecret = Base64UrlEncode(secret);
         var id = credentialId.ToString("N");
 

@@ -14,6 +14,8 @@ public sealed record NetptuneResources
 
     public required IResourceBuilder<MeilisearchResource> Meilisearch { get; init; }
 
+    public required ObjectStorage Storage { get; init; }
+
     public required IResourceBuilder<DotnetProjectResource> Jobs { get; init; }
 
     public required IResourceBuilder<DotnetProjectResource> Activity { get; init; }
@@ -51,8 +53,6 @@ public static class ClusterParityStack
         {
             var postgres = resources.Postgres;
 
-            // Like the CronJob, this archives expired audit rows to Storage__S3__AuditArchiveBucketName, or failing
-            // that Storage__S3__BucketName, before deleting them, so check which bucket that is before starting it.
             builder
                 .AddDotnetProject(
                     "activity-retention",
@@ -62,12 +62,12 @@ public static class ClusterParityStack
                 .WithCache(resources.Cache)
                 .WithPostgres(resources.PostgresDatabase)
                 .WithNats(resources.Nats)
+                .WithObjectStorage(resources.Storage)
                 .WithProductionRuntime(512)
                 .WithServerConfig(edgeSecret)
                 .WithExplicitStart();
 
-            // Dump and verify only. The chart's upload step would push a local database into whichever bucket
-            // the Storage__S3__* settings name and prune backups there.
+            // Dump and verify only; the chart's upload and prune steps are left out.
             builder
                 .AddContainer("postgres-backup", "library/postgres", "18")
                 .WithImageRegistry("docker.io")
@@ -124,6 +124,7 @@ public static class ClusterParityStack
                 .WithEnvironment("CLIENT_URL", client.GetEndpoint("http"))
                 .WithEnvironment("WEBSITE_URL", website.GetEndpoint("http"))
                 .WithEnvironment("CSP_INLINE_SCRIPT_HASH", cspInlineScriptHash)
+                .WithEnvironment("STORAGE_ORIGIN", ObjectStorageExtensions.BrowserOrigin)
                 .WithEnvironment("EDGE_AUTHORIZATION_HEADER", ClusterParity.EdgeAuthorizationHeader)
                 .WithEnvironment("EDGE_AUTHORIZATION_SECRET", edgeSecret)
                 .WithMemoryLimit(256)
@@ -144,6 +145,8 @@ public static class ClusterParityStack
         resources.Meilisearch
             .WithEnvironment("MEILI_ENV", "production")
             .WithMemoryLimit(512);
+
+        resources.Storage.Server.WithMemoryLimit(512);
     }
 
     private static void ConfigureServers(NetptuneResources resources, IResourceBuilder<ParameterResource> edgeSecret)

@@ -6,8 +6,6 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class TaskSeeder : ISeeder
 {
-    public int Phase => 1;
-
     private static readonly Dictionary<string, (string Name, string Description)[]> ProjectTasks = new()
     {
         ["PAT"] =
@@ -1188,43 +1186,85 @@ public sealed class TaskSeeder : ISeeder
         ],
     };
 
+    private static readonly decimal[] BacklogStoryPoints = [2, 3, 5, 3, 8, 1, 5, 3];
+    private static readonly decimal[] HourEstimates = [4, 6, 12, 16];
+
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = DateOnly.FromDateTime(context.Now);
+        var random = new Random(42);
 
         foreach (var project in context.Projects)
         {
-            project.NextTaskScopeId = ProjectTasks[project.Key].Count();
+            project.NextTaskScopeId = ProjectTasks[project.Key].Length + 1;
         }
 
-        context.Tasks.AddRange(context.Projects.SelectMany((project, projectIndex) =>
+        foreach (var (project, projectIndex) in context.Projects.Select((project, index) => (project, index)))
         {
             var taskStatuses = context.Statuses
                 .Where(status => status.Workspace == project.Workspace && status.EntityType == EntityType.Task)
                 .OrderBy(status => status.SortOrder)
                 .ThenBy(status => status.Id)
                 .ToList();
+            var contributors = context.ContributorsFor(project.Workspace!);
+            var seeds = ProjectTasks[project.Key];
 
-            return ProjectTasks[project.Key].Select((task, taskIndex) =>
+            foreach (var (task, taskIndex) in seeds.Select((task, index) => (task, index)))
             {
                 var schedule = GetSchedule(today, projectIndex, taskIndex);
+                var scopeId = taskIndex + 1;
+                var estimate = GetEstimate(taskIndex);
+                var description = StructuredTaskDescriptions.Find(project.Key, scopeId, seeds.Select(seed => seed.Name).ToList());
 
-                return new ProjectTask
+                context.Tasks.Add(new ProjectTask
                 {
                     Name = task.Name,
-                    Description = task.Description,
+                    Description = description ?? task.Description,
                     Status = taskStatuses[(projectIndex * 8 + taskIndex) % taskStatuses.Count],
-                    Owner = context.Users[(projectIndex + taskIndex) % context.Users.Count],
+                    Priority = NextPriority(random),
+                    EstimateType = estimate?.Type,
+                    EstimateValue = estimate?.Value,
+                    Owner = contributors[(projectIndex + taskIndex) % contributors.Count],
                     Project = project,
-                    ProjectScopeId = taskIndex,
+                    ProjectScopeId = scopeId,
                     Workspace = project.Workspace,
                     StartDate = schedule.StartDate,
                     DueDate = schedule.DueDate,
-                };
-            });
-        }));
+                });
+            }
+        }
 
         await dbContext.ProjectTasks.AddRangeAsync(context.Tasks, ct);
+    }
+
+    private static TaskPriority NextPriority(Random random)
+    {
+        var roll = random.Next(100);
+
+        return roll switch
+        {
+            < 5 => TaskPriority.None,
+            < 20 => TaskPriority.Low,
+            < 65 => TaskPriority.Medium,
+            < 93 => TaskPriority.High,
+            _ => TaskPriority.Critical,
+        };
+    }
+
+    // Sprint tasks are given story points by SprintSeeder, so this only shapes the backlog.
+    private static (EstimateType Type, decimal Value)? GetEstimate(int taskIndex)
+    {
+        var usesHours = taskIndex % 9 == 4;
+        var usesStoryPoints = taskIndex % 2 == 0;
+
+        if (usesHours)
+        {
+            return (EstimateType.Hours, HourEstimates[taskIndex / 9 % HourEstimates.Length]);
+        }
+
+        return usesStoryPoints
+            ? (EstimateType.StoryPoints, BacklogStoryPoints[taskIndex / 2 % BacklogStoryPoints.Length])
+            : null;
     }
 
     private static (DateOnly? StartDate, DateOnly? DueDate) GetSchedule(DateOnly today, int projectIndex, int taskIndex)

@@ -1,6 +1,7 @@
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.UnitOfWork;
+using Netptune.Core.ViewModels.ProjectTasks;
 
 namespace Netptune.Core.Models.Pages;
 
@@ -8,13 +9,21 @@ public sealed record PageLinkSource(int PageId, string? Body);
 
 public sealed record PageLinkScope(int WorkspaceId, string WorkspaceKey);
 
+internal interface IPageLinkTargetLookup
+{
+    Task<List<TaskViewModel>> FindTasksBySystemId(IReadOnlyCollection<string> systemIds, string workspaceKey, CancellationToken cancellationToken);
+
+    Task<List<int>> FindLivePageIds(IReadOnlyCollection<int> pageIds, int workspaceId, CancellationToken cancellationToken);
+}
+
 public static class PageLinkRebuilder
 {
     public static async Task Rebuild(INetptuneUnitOfWork unitOfWork, PageContentUpdate update, CancellationToken cancellationToken)
     {
         var source = new PageLinkSource(update.PageId, update.Body);
         var scope = new PageLinkScope(update.WorkspaceId, update.WorkspaceKey);
-        var links = await Extract(unitOfWork, [source], scope, cancellationToken);
+        var lookup = LookupFor(unitOfWork);
+        var links = await Extract([source], scope, lookup, cancellationToken);
 
         await unitOfWork.PageLinks.ReplaceExtracted(update.PageId, links, cancellationToken);
     }
@@ -25,7 +34,8 @@ public static class PageLinkRebuilder
         PageLinkScope scope,
         CancellationToken cancellationToken)
     {
-        var links = await Extract(unitOfWork, sources, scope, cancellationToken);
+        var lookup = LookupFor(unitOfWork);
+        var links = await Extract(sources, scope, lookup, cancellationToken);
 
         if (links.Count == 0)
         {
@@ -35,10 +45,10 @@ public static class PageLinkRebuilder
         await unitOfWork.PageLinks.AddRangeAsync(links, cancellationToken);
     }
 
-    private static async Task<List<PageLink>> Extract(
-        INetptuneUnitOfWork unitOfWork,
+    internal static async Task<List<PageLink>> Extract(
         IReadOnlyList<PageLinkSource> sources,
         PageLinkScope scope,
+        IPageLinkTargetLookup lookup,
         CancellationToken cancellationToken)
     {
         var references = sources
@@ -47,15 +57,17 @@ public static class PageLinkRebuilder
         var taskReferences = references.Where(sourced => sourced.Reference.Kind == PageLinkTargetType.Task).ToList();
         var pageReferences = references.Where(sourced => sourced.Reference.Kind == PageLinkTargetType.Page).ToList();
 
-        var taskLinks = await ResolveTaskLinks(unitOfWork, scope, taskReferences, cancellationToken);
-        var pageLinks = await ResolvePageLinks(unitOfWork, scope, pageReferences, cancellationToken);
+        var taskLinks = await ResolveTaskLinks(lookup, scope, taskReferences, cancellationToken);
+        var pageLinks = await ResolvePageLinks(lookup, scope, pageReferences, cancellationToken);
         var links = taskLinks.Concat(pageLinks).ToList();
 
         return links;
     }
 
+    private static UnitOfWorkTargetLookup LookupFor(INetptuneUnitOfWork unitOfWork) => new(unitOfWork);
+
     private static async Task<List<PageLink>> ResolveTaskLinks(
-        INetptuneUnitOfWork unitOfWork,
+        IPageLinkTargetLookup lookup,
         PageLinkScope scope,
         List<SourcedReference> references,
         CancellationToken cancellationToken)
@@ -66,7 +78,7 @@ public static class PageLinkRebuilder
         }
 
         var systemIds = references.Select(sourced => sourced.Reference.Key).Distinct().ToList();
-        var tasks = await unitOfWork.Tasks.GetTaskViewModels(systemIds, scope.WorkspaceKey, cancellationToken);
+        var tasks = await lookup.FindTasksBySystemId(systemIds, scope.WorkspaceKey, cancellationToken);
         var taskIdsBySystemId = tasks
             .GroupBy(task => task.SystemId.ToLowerInvariant())
             .ToDictionary(group => group.Key, group => group.First().Id);
@@ -78,7 +90,7 @@ public static class PageLinkRebuilder
     }
 
     private static async Task<List<PageLink>> ResolvePageLinks(
-        INetptuneUnitOfWork unitOfWork,
+        IPageLinkTargetLookup lookup,
         PageLinkScope scope,
         List<SourcedReference> references,
         CancellationToken cancellationToken)
@@ -94,7 +106,7 @@ public static class PageLinkRebuilder
         }
 
         var referencedIds = numbered.Select(pair => pair.Id).Distinct().ToList();
-        var existingIds = await unitOfWork.Pages.GetExistingIds(referencedIds, scope.WorkspaceId, cancellationToken);
+        var existingIds = await lookup.FindLivePageIds(referencedIds, scope.WorkspaceId, cancellationToken);
         var existing = existingIds.ToHashSet();
 
         return numbered
@@ -123,4 +135,30 @@ public static class PageLinkRebuilder
     }
 
     private sealed record SourcedReference(int PageId, PageReference Reference);
+
+    private sealed class UnitOfWorkTargetLookup : IPageLinkTargetLookup
+    {
+        private readonly INetptuneUnitOfWork UnitOfWork;
+
+        public UnitOfWorkTargetLookup(INetptuneUnitOfWork unitOfWork)
+        {
+            UnitOfWork = unitOfWork;
+        }
+
+        public Task<List<TaskViewModel>> FindTasksBySystemId(
+            IReadOnlyCollection<string> systemIds,
+            string workspaceKey,
+            CancellationToken cancellationToken)
+        {
+            return UnitOfWork.Tasks.GetTaskViewModels(systemIds, workspaceKey, cancellationToken);
+        }
+
+        public Task<List<int>> FindLivePageIds(
+            IReadOnlyCollection<int> pageIds,
+            int workspaceId,
+            CancellationToken cancellationToken)
+        {
+            return UnitOfWork.Pages.GetExistingIds(pageIds, workspaceId, cancellationToken);
+        }
+    }
 }

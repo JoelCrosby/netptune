@@ -5,8 +5,6 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class BoardGroupTaskSeeder : ISeeder
 {
-    public int Phase => 2;
-
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
         var entries = new List<ProjectTaskInBoardGroup>();
@@ -28,6 +26,8 @@ public sealed class BoardGroupTaskSeeder : ISeeder
                 });
             }
         }
+
+        context.TaskBoardGroups.AddRange(entries);
 
         await dbContext.ProjectTaskInBoardGroups.AddRangeAsync(entries, ct);
     }

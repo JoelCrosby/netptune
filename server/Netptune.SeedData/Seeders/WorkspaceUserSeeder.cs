@@ -6,21 +6,57 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class WorkspaceUserSeeder : ISeeder
 {
-    public int Phase => 1;
+    private static readonly (string WorkspaceSlug, string Email)[] ExcludedMembers =
+    [
+        ("devops-platform", "finn.larsson@acme.corp"),
+    ];
 
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
-        context.WorkspaceUsers.AddRange(
-            context.Workspaces.SelectMany(workspace => context.Users.Select(user => new WorkspaceAppUser
+        foreach (var (workspace, workspaceIndex) in context.Workspaces.Select((workspace, index) => (workspace, index)))
+        {
+            var members = context.Users.Where(user => !IsExcluded(workspace, user)).ToList();
+            var nonOwners = members.Where(user => workspace.Owner != user).ToList();
+            var admin = nonOwners[workspaceIndex % nonOwners.Count];
+            var viewer = nonOwners[(workspaceIndex + 3) % nonOwners.Count];
+
+            var memberships = members.Select(user =>
             {
-                User = user,
-                Workspace = workspace,
-                Role = workspace.Owner == user ? WorkspaceRole.Owner : WorkspaceRole.Member,
-                Permissions = WorkspaceRolePermissions.GetDefaultPermissions(
-                    workspace.Owner == user ? WorkspaceRole.Owner : WorkspaceRole.Member).ToList(),
-            }))
-        );
+                var role = RoleFor(workspace, user, admin, viewer);
+                var permissions = WorkspaceRolePermissions.GetDefaultPermissions(role).ToList();
+
+                return new WorkspaceAppUser
+                {
+                    User = user,
+                    Workspace = workspace,
+                    Role = role,
+                    Permissions = permissions,
+                };
+            });
+
+            context.WorkspaceUsers.AddRange(memberships);
+        }
 
         await dbContext.WorkspaceAppUsers.AddRangeAsync(context.WorkspaceUsers, ct);
+    }
+
+    private static bool IsExcluded(Workspace workspace, AppUser user)
+    {
+        return ExcludedMembers.Contains((workspace.Slug, user.Email!));
+    }
+
+    private static WorkspaceRole RoleFor(Workspace workspace, AppUser user, AppUser admin, AppUser viewer)
+    {
+        if (workspace.Owner == user)
+        {
+            return WorkspaceRole.Owner;
+        }
+
+        if (user == admin)
+        {
+            return WorkspaceRole.Admin;
+        }
+
+        return user == viewer ? WorkspaceRole.Viewer : WorkspaceRole.Member;
     }
 }

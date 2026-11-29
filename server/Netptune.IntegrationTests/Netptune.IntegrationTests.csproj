@@ -33,6 +33,8 @@
     <ProjectReference Include="..\Netptune.Identity\Netptune.Identity.csproj" />
     <ProjectReference Include="..\Netptune.Api\Netptune.Api.csproj" />
     <ProjectReference Include="..\Netptune.TestData\Netptune.TestData.csproj" />
+    <!-- Aliased because its Netptune.SeedData namespace would hide Netptune.TestData.SeedData in every test. -->
+    <ProjectReference Include="..\Netptune.SeedData\Netptune.SeedData.csproj" Aliases="seeddata" />
   </ItemGroup>
 
 </Project>

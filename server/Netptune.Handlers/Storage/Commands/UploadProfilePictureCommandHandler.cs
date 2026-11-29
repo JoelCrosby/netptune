@@ -107,7 +107,7 @@ public sealed class UploadProfilePictureCommandHandler : IRequestHandler<UploadP
 
     private async Task RemovePreviousPicture(string? previousUrl, CancellationToken cancellationToken)
     {
-        var previousKey = StorageKeys.TryResolveProfilePictureKey(previousUrl);
+        var previousKey = Storage.TryResolveProfilePictureKey(previousUrl);
 
         if (previousKey is null)
         {

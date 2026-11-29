@@ -48,6 +48,36 @@ public class StorageKeysTests
         key.Should().BeNull();
     }
 
+    [Fact]
+    public void TryResolveProfilePictureKey_ShouldStripTheBucketSegment_WhenTheUrlIsPathStyle()
+    {
+        const string url = "http://localhost:9000/netptune-local/user/profile/abc-123.png";
+
+        var key = StorageKeys.TryResolveProfilePictureKey(url, "netptune-local");
+
+        key.Should().Be("user/profile/abc-123.png");
+    }
+
+    [Fact]
+    public void TryResolveProfilePictureKey_ShouldReturnNull_WhenAPathStyleUrlIsNotAProfilePicture()
+    {
+        const string url = "http://localhost:9000/netptune-local/workspace/1/files/9/abc.png";
+
+        var key = StorageKeys.TryResolveProfilePictureKey(url, "netptune-local");
+
+        key.Should().BeNull();
+    }
+
+    [Fact]
+    public void TryResolveProfilePictureKey_ShouldReturnNull_WhenAPathStyleUrlNamesAnotherBucket()
+    {
+        const string url = "http://localhost:9000/other-bucket/user/profile/abc-123.png";
+
+        var key = StorageKeys.TryResolveProfilePictureKey(url, "netptune-local");
+
+        key.Should().BeNull();
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]

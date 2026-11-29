@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 using Netptune.Activity.Realtime;
-using Netptune.Activity.Services;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
@@ -87,7 +86,7 @@ public sealed class ActivityHandler :
             }
 
             var ancestors = await ActivityAncestorResolver.Resolve(
-                UnitOfWork,
+                UnitOfWork.Ancestors,
                 activity.EntityType,
                 activity.EntityId.Value,
                 cancellationToken);
@@ -108,7 +107,7 @@ public sealed class ActivityHandler :
                 IpAddress = IPAddress.TryParse(activity.IpAddress, out var ipAddress) ? ipAddress : null,
                 UserAgent = activity.UserAgent,
                 RetentionClass = EventRetentionClasses.Audit,
-                Payload = BuildPayload(activity, ancestors),
+                Payload = ActivityEventProjection.BuildPayload(activity, ancestors),
                 References = BuildReferences(ancestors),
             };
 
@@ -146,7 +145,7 @@ public sealed class ActivityHandler :
         CancellationToken cancellationToken)
     {
         var hasProjectionContext = Context is not null;
-        var hasProjectableActivity = TryBuildActivityEvent(request, out var activity);
+        var hasProjectableActivity = ActivityEventProjection.TryBuild(request, out var activity);
         var canHandleEvent = hasProjectionContext && hasProjectableActivity;
 
         if (!canHandleEvent)
@@ -174,7 +173,7 @@ public sealed class ActivityHandler :
         }
 
         var ancestors = await ActivityAncestorResolver.Resolve(
-            UnitOfWork,
+            UnitOfWork.Ancestors,
             activity.EntityType,
             activity.EntityId!.Value,
             cancellationToken);
@@ -219,80 +218,6 @@ public sealed class ActivityHandler :
         {
             RefreshQueue.Enqueue(workspaceId, [WorkspaceEventScopes.Activity]);
         }
-    }
-
-    private static bool TryBuildActivityEvent(
-        CanonicalEventEnvelope envelope,
-        out ActivityEvent activity)
-    {
-        activity = null!;
-        var hasWorkspaceContext = envelope.WorkspaceId.HasValue;
-        var hasActor = envelope.ActorUserId is not null || EventKeys.AllowsMissingActor(envelope.EventKey);
-
-        var hasSupportedEntityType = EventEntityTypes.TryParse(envelope.SubjectType, out var entityType);
-
-        var hasNumericEntityId = int.TryParse(envelope.SubjectId, out var entityId);
-        var isProjectedEvent = EventKeys.IsProjectedToActivity(envelope.EventKey);
-        var canProjectActivity = hasWorkspaceContext &&
-            hasActor &&
-            hasSupportedEntityType &&
-            hasNumericEntityId &&
-            isProjectedEvent;
-
-        if (!canProjectActivity)
-        {
-            return false;
-        }
-
-        var payload = envelope.Payload;
-        var field = GetPayloadString(payload, "field");
-        var activityType = EventKeys.ActivityTypeFor(envelope.EventKey, payload);
-
-        activity = new ActivityEvent
-        {
-            EventId = envelope.EventId,
-            EntityType = entityType,
-            UserId = envelope.ActorUserId,
-            Agent = envelope.Agent,
-            Type = activityType,
-            EntityId = entityId,
-            WorkspaceId = envelope.WorkspaceId.GetValueOrDefault(),
-            Field = Enum.TryParse<TaskChangeField>(field, true, out var parsedField)
-                ? parsedField
-                : null,
-            OldValue = GetPayloadString(payload, "oldValue"),
-            NewValue = GetPayloadString(payload, "newValue"),
-            RecipientUserIds = GetPayloadStrings(payload, "recipientUserIds"),
-            OccurredAt = envelope.OccurredAt,
-        };
-
-        return true;
-    }
-
-    private static string? GetPayloadString(JsonElement payload, string propertyName)
-    {
-        var propertyExists = payload.TryGetProperty(propertyName, out var value);
-        var propertyHasValue = propertyExists && value.ValueKind is not JsonValueKind.Null;
-
-        return propertyHasValue ? value.ToString() : null;
-    }
-
-    private static List<string>? GetPayloadStrings(JsonElement payload, string propertyName)
-    {
-        var propertyExists = payload.TryGetProperty(propertyName, out var value);
-
-        if (!propertyExists || value.ValueKind != JsonValueKind.Array)
-        {
-            return null;
-        }
-
-        return value
-            .EnumerateArray()
-            .Where(item => item.ValueKind == JsonValueKind.String)
-            .Select(item => item.GetString())
-            .Where(item => item is not null)
-            .Cast<string>()
-            .ToList();
     }
 
     private bool IsDiscrete(ActivityRecord record) => !Merge.IsMergeable(record.Event.Type);
@@ -543,34 +468,6 @@ public sealed class ActivityHandler :
             ActivityType = record.Event.Type,
             Payload = record.Log.Payload.RootElement,
         };
-    }
-
-    private static JsonDocument BuildPayload(ActivityEvent activity, ActivityAncestors ancestors)
-    {
-        var dict = new Dictionary<string, object?>
-        {
-            ["activityType"] = (int)activity.Type,
-            ["field"] = activity.Field?.ToString(),
-            ["oldValue"] = activity.OldValue,
-            ["newValue"] = activity.NewValue,
-            ["oldValueHash"] = activity.OldValueHash,
-            ["newValueHash"] = activity.NewValueHash,
-            ["recipientUserIds"] = activity.RecipientUserIds,
-            ["workspaceSlug"] = ancestors.WorkspaceKey,
-            ["projectSlug"] = ancestors.ProjectKey,
-            ["boardSlug"] = ancestors.BoardKey,
-        };
-
-        if (activity.Meta is not null)
-        {
-            var existing = JsonDocument.Parse(activity.Meta);
-            foreach (var prop in existing.RootElement.EnumerateObject())
-            {
-                dict[prop.Name] = prop.Value.Clone();
-            }
-        }
-
-        return JsonDocument.Parse(JsonSerializer.Serialize(dict));
     }
 
     private static HashSet<EventReference> BuildReferences(ActivityAncestors ancestors)

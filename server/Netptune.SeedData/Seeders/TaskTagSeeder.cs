@@ -5,14 +5,14 @@ namespace Netptune.SeedData.Seeders;
 
 public sealed class TaskTagSeeder : ISeeder
 {
-    public int Phase => 2;
-
     public async Task SeedAsync(DataContext dbContext, SeedContext context, CancellationToken ct)
     {
         context.TaskTags.AddRange(
             context.Tasks.Select((task, i) =>
             {
-                var workspaceTags = context.Tags.Where(t => t.Workspace == task.Workspace).ToList();
+                var workspaceTags = context.Tags
+                    .Where(t => t.Workspace == task.Workspace && !TagSeeder.NotSeededOnTasks.Contains(t.Name))
+                    .ToList();
 
                 return new ProjectTaskTag
                 {
