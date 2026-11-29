@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -13,15 +13,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Netptune.ActivityServer\Netptune.ActivityServer.csproj" />
-    <ProjectReference Include="..\Netptune.App\Netptune.App.csproj" />
-    <ProjectReference Include="..\Netptune.JobServer\Netptune.JobServer.csproj" />
-    <ProjectReference Include="..\Netptune.Api\Netptune.Api.csproj" />
-    <ProjectReference Include="..\Netptune.SeedData\Netptune.SeedData.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
     <PackageReference Include="Aspire.Hosting.Nats" />
     <PackageReference Include="Aspire.Hosting.PostgreSQL" />

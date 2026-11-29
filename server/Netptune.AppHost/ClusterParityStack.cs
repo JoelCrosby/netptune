@@ -1,3 +1,5 @@
+using Aspire.Hosting.Dotnet;
+
 namespace Netptune.AppHost;
 
 public sealed record NetptuneResources
@@ -12,13 +14,13 @@ public sealed record NetptuneResources
 
     public required IResourceBuilder<MeilisearchResource> Meilisearch { get; init; }
 
-    public required IResourceBuilder<ProjectResource> Jobs { get; init; }
+    public required IResourceBuilder<DotnetProjectResource> Jobs { get; init; }
 
-    public required IResourceBuilder<ProjectResource> Activity { get; init; }
+    public required IResourceBuilder<DotnetProjectResource> Activity { get; init; }
 
-    public required IResourceBuilder<ProjectResource> App { get; init; }
+    public required IResourceBuilder<DotnetProjectResource> App { get; init; }
 
-    public required IResourceBuilder<ProjectResource> Api { get; init; }
+    public required IResourceBuilder<DotnetProjectResource> Api { get; init; }
 }
 
 public static class ClusterParityStack
@@ -52,7 +54,10 @@ public static class ClusterParityStack
             // Like the CronJob, this archives expired audit rows to Storage__S3__AuditArchiveBucketName, or failing
             // that Storage__S3__BucketName, before deleting them, so check which bucket that is before starting it.
             builder
-                .AddProject<Projects.Netptune_ActivityServer>("activity-retention", launchProfileName: null)
+                .AddDotnetProject(
+                    "activity-retention",
+                    "../Netptune.ActivityServer/Netptune.ActivityServer.csproj",
+                    options => options.ExcludeLaunchProfile = true)
                 .WithArgs("--job", "retention")
                 .WithCache(resources.Cache)
                 .WithPostgres(resources.PostgresDatabase)

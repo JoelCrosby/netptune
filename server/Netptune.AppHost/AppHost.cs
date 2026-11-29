@@ -35,7 +35,7 @@ var meilisearch = builder
 var seedData = builder.AddSeedData(postgresdb);
 
 var jobs = builder
-    .AddNetptuneProject<Projects.Netptune_JobServer>("jobs")
+    .AddNetptuneProject("jobs", "../Netptune.JobServer/Netptune.JobServer.csproj")
     .WaitForSeedData(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)
@@ -45,14 +45,14 @@ var jobs = builder
     .WithEnvironment(AzureDevOpsEnabledKey, "true");
 
 var activity = builder
-    .AddNetptuneProject<Projects.Netptune_ActivityServer>("activity")
+    .AddNetptuneProject("activity", "../Netptune.ActivityServer/Netptune.ActivityServer.csproj")
     .WaitForSeedData(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)
     .WithNats(nats);
 
 var app = builder
-    .AddNetptuneProject<Projects.Netptune_App>("app", ClusterParity.AppPort)
+    .AddNetptuneProject("app", "../Netptune.App/Netptune.App.csproj", ClusterParity.AppPort)
     .WaitForSeedData(seedData)
     .WithJobServer(jobs)
     .WithCache(cache)
@@ -64,7 +64,7 @@ var app = builder
     .WithExternalHttpEndpoints();
 
 var api = builder
-    .AddNetptuneProject<Projects.Netptune_Api>("api", ClusterParity.ApiPort)
+    .AddNetptuneProject("api", "../Netptune.Api/Netptune.Api.csproj", ClusterParity.ApiPort)
     .WaitForSeedData(seedData)
     .WithCache(cache)
     .WithPostgres(postgresdb)

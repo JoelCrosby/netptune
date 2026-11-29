@@ -1,3 +1,4 @@
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.JavaScript;
 
 namespace Netptune.AppHost;
@@ -13,17 +14,16 @@ public static class ClusterParityExtensions
     {
         // The launch profiles pin Development and the dev ports, so cluster-parity services skip them and
         // declare their own endpoint instead.
-        public IResourceBuilder<ProjectResource> AddNetptuneProject<TProject>(string name, int? clusterPort = null)
-            where TProject : IProjectMetadata, new()
+        public IResourceBuilder<DotnetProjectResource> AddNetptuneProject(string name, string projectPath, int? clusterPort = null)
         {
             var clusterParity = ClusterParity.IsEnabled(builder);
 
             if (!clusterParity)
             {
-                return builder.AddProject<TProject>(name);
+                return builder.AddDotnetProject(name, projectPath);
             }
 
-            var project = builder.AddProject<TProject>(name, launchProfileName: null);
+            var project = builder.AddDotnetProject(name, projectPath, options => options.ExcludeLaunchProfile = true);
 
             if (clusterPort is { } port)
             {
@@ -33,7 +33,7 @@ public static class ClusterParityExtensions
             return project.WithHttpEndpoint();
         }
 
-        public IResourceBuilder<ProjectResource>? AddSeedData(IResourceBuilder<PostgresDatabaseResource> database)
+        public IResourceBuilder<DotnetProjectResource>? AddSeedData(IResourceBuilder<PostgresDatabaseResource> database)
         {
             var clusterParity = ClusterParity.IsEnabled(builder);
 
@@ -43,7 +43,7 @@ public static class ClusterParityExtensions
             }
 
             return builder
-                .AddProject<Projects.Netptune_SeedData>("seed-data")
+                .AddDotnetProject("seed-data", "../Netptune.SeedData/Netptune.SeedData.csproj")
                 .WithPostgres(database)
                 .WithParentRelationship(database);
         }
@@ -68,7 +68,7 @@ public static class ClusterParityExtensions
 
     extension<T>(IResourceBuilder<T> builder) where T : IResourceWithWaitSupport
     {
-        public IResourceBuilder<T> WaitForSeedData(IResourceBuilder<ProjectResource>? seedData)
+        public IResourceBuilder<T> WaitForSeedData(IResourceBuilder<DotnetProjectResource>? seedData)
         {
             if (seedData is null)
             {
@@ -79,11 +79,11 @@ public static class ClusterParityExtensions
         }
     }
 
-    extension(IResourceBuilder<ProjectResource> builder)
+    extension(IResourceBuilder<DotnetProjectResource> builder)
     {
         // A pod's memory limit caps the GC heap at 75% of it. A host process has no cgroup for the runtime
         // to read, so the cap is set explicitly to make memory regressions fail the same way.
-        public IResourceBuilder<ProjectResource> WithProductionRuntime(int memoryLimitMebibytes)
+        public IResourceBuilder<DotnetProjectResource> WithProductionRuntime(int memoryLimitMebibytes)
         {
             var heapHardLimit = memoryLimitMebibytes * Mebibyte * 3 / 4;
             var heapHardLimitHex = $"0x{heapHardLimit:X}";
@@ -96,7 +96,7 @@ public static class ClusterParityExtensions
                 .WithEnvironment("DOTNET_GCHeapHardLimit", heapHardLimitHex);
         }
 
-        public IResourceBuilder<ProjectResource> WithServerConfig(IResourceBuilder<ParameterResource> edgeSecret)
+        public IResourceBuilder<DotnetProjectResource> WithServerConfig(IResourceBuilder<ParameterResource> edgeSecret)
         {
             return builder
                 .WithEnvironment("TrustedProxies__EdgeAuthorizationHeader", ClusterParity.EdgeAuthorizationHeader)
@@ -104,7 +104,7 @@ public static class ClusterParityExtensions
                 .WithEnvironment("Turnstile__SecretKey", ClusterParity.TurnstileTestSecretKey);
         }
 
-        public IResourceBuilder<ProjectResource> WithTrustedProxies()
+        public IResourceBuilder<DotnetProjectResource> WithTrustedProxies()
         {
             return builder.WithEnvironment(context =>
             {
@@ -119,7 +119,7 @@ public static class ClusterParityExtensions
             });
         }
 
-        public IResourceBuilder<ProjectResource> WithClientOrigin()
+        public IResourceBuilder<DotnetProjectResource> WithClientOrigin()
         {
             return builder.WithEnvironment("Origin", $"{ClusterParity.AppOrigin}/");
         }

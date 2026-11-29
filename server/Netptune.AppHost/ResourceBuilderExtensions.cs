@@ -1,3 +1,5 @@
+using Aspire.Hosting.Dotnet;
+
 namespace Netptune.AppHost;
 
 public static class ResourceBuilderExtensions
@@ -26,7 +28,7 @@ public static class ResourceBuilderExtensions
                 .WithReference(nats);
         }
 
-        public IResourceBuilder<T> WithJobServer(IResourceBuilder<ProjectResource> jobs)
+        public IResourceBuilder<T> WithJobServer(IResourceBuilder<DotnetProjectResource> jobs)
         {
             return builder
                 .WaitFor(jobs)
