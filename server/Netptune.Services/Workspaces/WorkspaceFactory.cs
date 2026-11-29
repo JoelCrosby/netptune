@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Options;
+
 using Netptune.Core.Authorization;
 using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
@@ -6,23 +8,36 @@ using Netptune.Core.Models.Options;
 using Netptune.Core.Onboarding.Templates;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
+using Netptune.Core.Services.Onboarding;
+using Netptune.Core.Services.Workspaces;
 using Netptune.Core.Storage;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Workspace;
-using Netptune.Services.Onboarding;
 
 namespace Netptune.Services.Workspaces;
 
-public static class WorkspaceFactory
+public sealed class WorkspaceFactory : IWorkspaceFactory
 {
-    public static Task<ClientResponse<WorkspaceViewModel>> CreateAsync(
+    private readonly INetptuneUnitOfWork UnitOfWork;
+    private readonly IWorkspaceSetupTemplateApplicator TemplateApplicator;
+    private readonly WorkspaceStorageOptions StorageOptions;
+
+    public WorkspaceFactory(
+        INetptuneUnitOfWork unitOfWork,
+        IWorkspaceSetupTemplateApplicator templateApplicator,
+        IOptions<WorkspaceStorageOptions> storageOptions)
+    {
+        UnitOfWork = unitOfWork;
+        TemplateApplicator = templateApplicator;
+        StorageOptions = storageOptions.Value;
+    }
+
+    public Task<ClientResponse<WorkspaceViewModel>> CreateAsync(
         AddWorkspaceRequest request,
         AppUser user,
-        INetptuneUnitOfWork unitOfWork,
-        WorkspaceStorageOptions storageOptions,
         CancellationToken cancellationToken = default)
     {
-        return unitOfWork.Transaction(async () =>
+        return UnitOfWork.Transaction(async () =>
         {
             var template = WorkspaceSetupTemplateCatalog.Find(request.TemplateKey);
 
@@ -39,35 +54,29 @@ public static class WorkspaceFactory
                 OwnerId = user.Id,
                 Slug = request.Slug.ToUrlSlug(),
                 MetaInfo = request.MetaInfo,
-                StorageLimitBytes = Math.Max(0, storageOptions.DefaultWorkspaceLimitBytes),
-                MaxUploadBytes = UploadLimits.Clamp(storageOptions.DefaultMaxUploadBytes),
+                StorageLimitBytes = Math.Max(0, StorageOptions.DefaultWorkspaceLimitBytes),
+                MaxUploadBytes = UploadLimits.Clamp(StorageOptions.DefaultMaxUploadBytes),
             };
 
-            var workspace = await unitOfWork.Workspaces.AddAsync(entity, cancellationToken);
+            var workspace = await UnitOfWork.Workspaces.AddAsync(entity, cancellationToken);
 
-            await unitOfWork.CompleteAsync(cancellationToken);
-            await WorkspaceSetupTemplateApplicator.ApplyWorkspaceDefaultsAsync(
-                template,
-                workspace.Id,
-                user.Id,
-                unitOfWork,
-                cancellationToken);
+            await UnitOfWork.CompleteAsync(cancellationToken);
+            await TemplateApplicator.ApplyWorkspaceDefaultsAsync(template, workspace.Id, user.Id, cancellationToken);
 
-            var defaultStatus = await unitOfWork.Statuses.GetTaskStatusByKey(
+            var defaultStatus = await UnitOfWork.Statuses.GetTaskStatusByKey(
                                     workspace.Id,
                                     WorkspaceSetupTemplateCatalog.NewStatusKey,
                                     cancellationToken)
-                                ?? await unitOfWork.Statuses.GetFirstTaskStatus(workspace.Id, cancellationToken);
+                                ?? await UnitOfWork.Statuses.GetFirstTaskStatus(workspace.Id, cancellationToken);
 
             if (defaultStatus is null)
             {
                 return ClientResponse<WorkspaceViewModel>.Failed(AppText.ErrorDefaultTaskStatusNotFound);
             }
 
-            var boardGroups = await WorkspaceSetupTemplateApplicator.ResolveBoardGroupsAsync(
+            var boardGroups = await TemplateApplicator.ResolveBoardGroupsAsync(
                 template,
                 workspace.Id,
-                unitOfWork,
                 cancellationToken);
 
             var permissions = WorkspaceRolePermissions
@@ -82,7 +91,10 @@ public static class WorkspaceFactory
                 Permissions = permissions,
             });
 
-            var projectKey = await unitOfWork.Projects.GenerateProjectKey(workspace.Slug, workspace.Id, cancellationToken);
+            var projectKey = await UnitOfWork.Projects.GenerateProjectKey(
+                workspace.Slug,
+                workspace.Id,
+                cancellationToken);
 
             var project = Project.Create(new()
             {
@@ -101,7 +113,7 @@ public static class WorkspaceFactory
 
             workspace.Projects.Add(project);
 
-            await unitOfWork.CompleteAsync(cancellationToken);
+            await UnitOfWork.CompleteAsync(cancellationToken);
 
             return ClientResponse<WorkspaceViewModel>.Success(workspace.ToViewModel());
         });

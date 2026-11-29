@@ -10,6 +10,7 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Projects;
 using Netptune.Handlers.Projects.Commands;
+using Netptune.Services.Onboarding;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -28,7 +29,7 @@ public class CreateProjectCommandHandlerTests
 
     public CreateProjectCommandHandlerTests()
     {
-        Handler = new(UnitOfWork, Identity, Activity);
+        Handler = new(UnitOfWork, Identity, Activity, new WorkspaceSetupTemplateApplicator(UnitOfWork));
         UnitOfWork.Statuses
             .GetAllInWorkspace(Arg.Any<int>(), Arg.Any<bool>(), Arg.Any<bool>(), Arg.Any<CancellationToken>())
             .Returns([]);

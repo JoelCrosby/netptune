@@ -10,6 +10,7 @@ using Netptune.Core.Events;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
+using Netptune.Services.Notifications;
 
 using NSubstitute;
 
@@ -116,7 +117,17 @@ public class ActivityHandlerTests
 
         UnitOfWork.InvokeTransaction();
 
-        Handler = new(UnitOfWork, NotificationEvents, RefreshQueue, Options.Create(new ActivityMergeOptions()));
+        var recipientResolver = new NotificationRecipientResolver(UnitOfWork);
+        var subscriptionMatcher = new NotificationSubscriptionMatcher(UnitOfWork);
+        var mergeOptions = Options.Create(new ActivityMergeOptions());
+
+        Handler = new(
+            UnitOfWork,
+            NotificationEvents,
+            RefreshQueue,
+            recipientResolver,
+            subscriptionMatcher,
+            mergeOptions);
     }
 
     private ActivityEvent BuildEvent(string? userId = null, int? workspaceId = null) =>

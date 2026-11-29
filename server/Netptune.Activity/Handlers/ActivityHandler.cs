@@ -12,11 +12,11 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Models.Activity;
+using Netptune.Core.Models.Notifications;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.Services.Realtime;
 using Netptune.Core.UnitOfWork;
 using Netptune.Data.Contexts;
-using Netptune.Services.Notifications;
 
 namespace Netptune.Activity.Handlers;
 
@@ -30,6 +30,8 @@ public sealed class ActivityHandler :
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly INotificationEventPublisher NotificationEvents;
     private readonly IWorkspaceRefreshQueue RefreshQueue;
+    private readonly INotificationRecipientResolver RecipientResolver;
+    private readonly INotificationSubscriptionMatcher SubscriptionMatcher;
     private readonly ActivityMergeOptions Merge;
     private readonly DataContext? Context;
 
@@ -37,12 +39,16 @@ public sealed class ActivityHandler :
         INetptuneUnitOfWork unitOfWork,
         INotificationEventPublisher notificationEvents,
         IWorkspaceRefreshQueue refreshQueue,
+        INotificationRecipientResolver recipientResolver,
+        INotificationSubscriptionMatcher subscriptionMatcher,
         IOptions<ActivityMergeOptions> merge,
         DataContext? context = null)
     {
         UnitOfWork = unitOfWork;
         NotificationEvents = notificationEvents;
         RefreshQueue = refreshQueue;
+        RecipientResolver = recipientResolver;
+        SubscriptionMatcher = subscriptionMatcher;
         Merge = merge.Value;
         Context = context;
     }
@@ -468,7 +474,7 @@ public sealed class ActivityHandler :
 
         var notifiable = records.Where(record => ActivityNotificationPolicy.IsNotifiable(record.Event.Type)).ToList();
         var matchRequests = notifiable.Select(ToMatchRequest).ToList();
-        var fanOut = await NotificationSubscriptionFanOut.Build(UnitOfWork, matchRequests, cancellationToken);
+        var fanOut = await SubscriptionMatcher.Build(matchRequests, cancellationToken);
 
         var allNotifications = new List<Notification>();
 
@@ -485,8 +491,7 @@ public sealed class ActivityHandler :
             var addressedUserIds = activity.RecipientUserIds ?? [];
             var candidateUserIds = addressedUserIds.Concat(subscribedUserIds).Distinct().ToList();
 
-            var recipients = await NotificationRecipientResolver.Resolve(
-                UnitOfWork,
+            var recipients = await RecipientResolver.Resolve(
                 new NotificationRecipientRequest
                 {
                     RequestedUserIds = candidateUserIds,

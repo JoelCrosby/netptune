@@ -6,18 +6,21 @@ using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Automations;
+using Netptune.Core.Models.Notifications;
+using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
-using Netptune.Services.Notifications;
 
 namespace Netptune.Automation.Persistence.Actions;
 
 internal sealed class NotifyTaskAssigneesHandler : IActionExecutionHandler
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
+    private readonly INotificationRecipientResolver RecipientResolver;
 
-    public NotifyTaskAssigneesHandler(INetptuneUnitOfWork unitOfWork)
+    public NotifyTaskAssigneesHandler(INetptuneUnitOfWork unitOfWork, INotificationRecipientResolver recipientResolver)
     {
         UnitOfWork = unitOfWork;
+        RecipientResolver = recipientResolver;
     }
 
     public AutomationActionType Type => AutomationActionType.NotifyTaskAssignees;
@@ -57,8 +60,7 @@ internal sealed class NotifyTaskAssigneesHandler : IActionExecutionHandler
         var task = action.Execution.Task;
         var actorUserId = action.Execution.ExecutionUserId!;
         var audience = await ResolveAudience(task, contribution, cancellationToken);
-        var recipients = await NotificationRecipientResolver.Resolve(
-            UnitOfWork,
+        var recipients = await RecipientResolver.Resolve(
             new NotificationRecipientRequest
             {
                 RequestedUserIds = audience,

@@ -10,9 +10,9 @@ using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Onboarding;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Boards;
-using Netptune.Services.Onboarding;
 
 namespace Netptune.Handlers.Boards.Commands;
 
@@ -23,12 +23,18 @@ public sealed class CreateBoardCommandHandler : IRequestHandler<CreateBoardComma
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IActivityLogger Activity;
     private readonly IIdentityService Identity;
+    private readonly IWorkspaceSetupTemplateApplicator TemplateApplicator;
 
-    public CreateBoardCommandHandler(INetptuneUnitOfWork unitOfWork, IActivityLogger activity, IIdentityService identity)
+    public CreateBoardCommandHandler(
+        INetptuneUnitOfWork unitOfWork,
+        IActivityLogger activity,
+        IIdentityService identity,
+        IWorkspaceSetupTemplateApplicator templateApplicator)
     {
         UnitOfWork = unitOfWork;
         Activity = activity;
         Identity = identity;
+        TemplateApplicator = templateApplicator;
     }
 
     public async ValueTask<ClientResponse<BoardViewModel>> Handle(CreateBoardCommand request, CancellationToken cancellationToken)
@@ -65,7 +71,7 @@ public sealed class CreateBoardCommandHandler : IRequestHandler<CreateBoardComma
         };
 
         var groups = request.SeedDefaultGroups
-            ? await WorkspaceSetupTemplateApplicator.ResolveBoardGroupsAsync(template, workspaceId, UnitOfWork, cancellationToken)
+            ? await TemplateApplicator.ResolveBoardGroupsAsync(template, workspaceId, cancellationToken)
             : [];
 
         foreach (var group in groups)

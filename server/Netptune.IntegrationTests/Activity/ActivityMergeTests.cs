@@ -5,15 +5,14 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
+using Netptune.Activity.Services;
 using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Events.Tasks;
 using Netptune.Core.Models.Activity;
-using Netptune.Core.Services.Notifications;
 using Netptune.Core.Services.Realtime;
-using Netptune.Core.UnitOfWork;
 using Netptune.Data.Contexts;
 
 using NSubstitute;
@@ -553,16 +552,13 @@ public class ActivityMergeTests(ActivityMergeFixture fixture) : IClassFixture<Ac
 
             scopes.Add(scope);
 
-            var unitOfWork = scope.ServiceProvider.GetRequiredService<INetptuneUnitOfWork>();
-            var events = scope.ServiceProvider.GetRequiredService<INotificationEventPublisher>();
-
-            var sweeper = fixture.CreateSweeper();
+            var sweeper = scope.ServiceProvider.GetRequiredService<ActivityMergeSweeper>();
 
             return Task.Run(async () =>
             {
                 await gate.Task;
 
-                await sweeper.SweepAsync(unitOfWork, events, CancellationToken);
+                await sweeper.SweepAsync(CancellationToken);
             });
         }).ToList();
 

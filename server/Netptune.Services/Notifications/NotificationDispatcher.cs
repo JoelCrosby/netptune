@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 
 using Netptune.Core.Entities;
+using Netptune.Core.Models.Notifications;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
 
@@ -10,15 +11,18 @@ public sealed class NotificationDispatcher : INotificationDispatcher
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly INotificationEventPublisher NotificationEvents;
+    private readonly INotificationRecipientResolver RecipientResolver;
     private readonly ILogger<NotificationDispatcher> Logger;
 
     public NotificationDispatcher(
         INetptuneUnitOfWork unitOfWork,
         INotificationEventPublisher notificationEvents,
+        INotificationRecipientResolver recipientResolver,
         ILogger<NotificationDispatcher> logger)
     {
         UnitOfWork = unitOfWork;
         NotificationEvents = notificationEvents;
+        RecipientResolver = recipientResolver;
         Logger = logger;
     }
 
@@ -26,8 +30,7 @@ public sealed class NotificationDispatcher : INotificationDispatcher
     {
         var workspaceUserIds = await UnitOfWork.WorkspaceUsers.GetWorkspaceUserIds(request.WorkspaceId, cancellationToken);
 
-        var recipients = await NotificationRecipientResolver.Resolve(
-            UnitOfWork,
+        var recipients = await RecipientResolver.Resolve(
             new NotificationRecipientRequest
             {
                 RequestedUserIds = [request.UserId],

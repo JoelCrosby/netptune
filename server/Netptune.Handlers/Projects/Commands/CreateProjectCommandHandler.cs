@@ -9,9 +9,9 @@ using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Onboarding;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Projects;
-using Netptune.Services.Onboarding;
 
 namespace Netptune.Handlers.Projects.Commands;
 
@@ -22,12 +22,18 @@ public sealed class CreateProjectCommandHandler : IRequestHandler<CreateProjectC
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
     private readonly IActivityLogger Activity;
+    private readonly IWorkspaceSetupTemplateApplicator TemplateApplicator;
 
-    public CreateProjectCommandHandler(INetptuneUnitOfWork unitOfWork, IIdentityService identity, IActivityLogger activity)
+    public CreateProjectCommandHandler(
+        INetptuneUnitOfWork unitOfWork,
+        IIdentityService identity,
+        IActivityLogger activity,
+        IWorkspaceSetupTemplateApplicator templateApplicator)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
+        TemplateApplicator = templateApplicator;
     }
 
     public async ValueTask<ClientResponse<ProjectViewModel>> Handle(CreateProjectCommand request, CancellationToken cancellationToken)
@@ -75,10 +81,9 @@ public sealed class CreateProjectCommandHandler : IRequestHandler<CreateProjectC
                 return ClientResponse<ProjectViewModel>.Failed(AppText.ErrorDefaultTaskStatusNotFound);
             }
 
-            var boardGroups = await WorkspaceSetupTemplateApplicator.ResolveBoardGroupsAsync(
+            var boardGroups = await TemplateApplicator.ResolveBoardGroupsAsync(
                 template,
                 workspace.Id,
-                UnitOfWork,
                 cancellationToken);
 
             var project = Project.Create(new()

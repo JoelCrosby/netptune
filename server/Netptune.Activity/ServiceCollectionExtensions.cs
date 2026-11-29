@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 
 using Netptune.Activity.Realtime;
 using Netptune.Activity.Services;
-using Netptune.Core.Services.Realtime;
+using Netptune.Services.Configuration;
 
 using ActivityMergeOptions = Netptune.Core.Models.Activity.ActivityMergeOptions;
 
@@ -18,7 +18,9 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton(Options.Create(BuildMergeOptions(_ => { })));
 
         services.AddTransient<AuditRetentionJob>();
+        services.AddNetptuneNotificationRecipients();
 
+        services.AddScoped<ActivityMergeSweeper>();
         services.AddHostedService<ActivityMergeWindowJob>();
 
         services.AddSingleton<WorkspaceRefreshQueue>();

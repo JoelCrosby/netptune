@@ -14,6 +14,7 @@ using Netptune.Core.UnitOfWork;
 using Netptune.Data.Configuration;
 using Netptune.Data.Contexts;
 using Netptune.Repositories.Configuration;
+using Netptune.Services.Configuration;
 
 using NSubstitute;
 
@@ -64,6 +65,7 @@ public sealed class NotificationSubscriptionFixture : IAsyncLifetime
         services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Warning));
         services.AddNetptuneData(options => options.ConnectionString = connectionString);
         services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
+        services.AddNetptuneNotificationRecipients();
         services.AddSingleton<INotificationEventPublisher>(NotificationEvents);
 
         Provider = services.BuildServiceProvider();
@@ -86,6 +88,8 @@ public sealed class NotificationSubscriptionFixture : IAsyncLifetime
             scope.ServiceProvider.GetRequiredService<INetptuneUnitOfWork>(),
             scope.ServiceProvider.GetRequiredService<INotificationEventPublisher>(),
             Substitute.For<IWorkspaceRefreshQueue>(),
+            scope.ServiceProvider.GetRequiredService<INotificationRecipientResolver>(),
+            scope.ServiceProvider.GetRequiredService<INotificationSubscriptionMatcher>(),
             Options.Create(new ActivityMergeOptions()),
             scope.ServiceProvider.GetRequiredService<DataContext>());
 

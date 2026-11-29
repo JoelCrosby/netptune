@@ -14,6 +14,8 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Workspace;
 using Netptune.Handlers.Workspaces.Commands;
+using Netptune.Services.Onboarding;
+using Netptune.Services.Workspaces;
 
 using NSubstitute;
 
@@ -31,7 +33,11 @@ public class CreateWorkspaceCommandHandlerTests
 
     public CreateWorkspaceCommandHandlerTests()
     {
-        Handler = new(UnitOfWork, Identity, Activity, Options.Create(new WorkspaceStorageOptions()));
+        var templateApplicator = new WorkspaceSetupTemplateApplicator(UnitOfWork);
+        var storageOptions = Options.Create(new WorkspaceStorageOptions());
+        var workspaceFactory = new WorkspaceFactory(UnitOfWork, templateApplicator, storageOptions);
+
+        Handler = new(Identity, Activity, workspaceFactory);
         ConfigureTemplateRepositories();
     }
 

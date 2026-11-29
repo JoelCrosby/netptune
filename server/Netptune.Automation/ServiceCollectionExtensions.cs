@@ -17,6 +17,7 @@ using Netptune.Automation.Scheduling;
 using Netptune.Core.Extensions;
 using Netptune.Core.Services.Automations;
 using Netptune.Core.Services.ProjectTasks;
+using Netptune.Services.Configuration;
 using Netptune.Services.ProjectTasks;
 
 namespace Netptune.Automation;
@@ -114,6 +115,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IExecutionService>(provider => provider.GetRequiredService<ExecutionService>());
 
         services.AddScoped<IActionExecutionHandler, NotifyTaskAssigneesHandler>();
+        services.AddNetptuneNotificationRecipients();
         services.AddScoped<IActionExecutionHandler, FlagTaskHandler>();
         services.AddScoped<IActionExecutionHandler, UpdateTaskHandler>();
         services.AddScoped<IActionExecutionHandler, AddCommentHandler>();

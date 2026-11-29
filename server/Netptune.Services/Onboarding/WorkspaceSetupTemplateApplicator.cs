@@ -1,18 +1,25 @@
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Onboarding.Templates;
+using Netptune.Core.Services.Onboarding;
 using Netptune.Core.Tags;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Services.Onboarding;
 
-public static class WorkspaceSetupTemplateApplicator
+public sealed class WorkspaceSetupTemplateApplicator : IWorkspaceSetupTemplateApplicator
 {
-    public static async Task ApplyWorkspaceDefaultsAsync(
+    private readonly INetptuneUnitOfWork UnitOfWork;
+
+    public WorkspaceSetupTemplateApplicator(INetptuneUnitOfWork unitOfWork)
+    {
+        UnitOfWork = unitOfWork;
+    }
+
+    public async Task ApplyWorkspaceDefaultsAsync(
         WorkspaceSetupTemplateDefinition template,
         int workspaceId,
         string ownerId,
-        INetptuneUnitOfWork unitOfWork,
         CancellationToken cancellationToken)
     {
         var statuses = template.Statuses.Select((status, index) => new Status
@@ -48,20 +55,19 @@ public static class WorkspaceSetupTemplateApplicator
             Name = TagNames.Normalize(tag),
         });
 
-        await unitOfWork.Statuses.AddRangeAsync(statuses, cancellationToken);
-        await unitOfWork.RelationTypes.AddRangeAsync(relationTypes, cancellationToken);
-        await unitOfWork.Tags.AddRangeAsync(tags, cancellationToken);
+        await UnitOfWork.Statuses.AddRangeAsync(statuses, cancellationToken);
+        await UnitOfWork.RelationTypes.AddRangeAsync(relationTypes, cancellationToken);
+        await UnitOfWork.Tags.AddRangeAsync(tags, cancellationToken);
 
-        await unitOfWork.CompleteAsync(cancellationToken);
+        await UnitOfWork.CompleteAsync(cancellationToken);
     }
 
-    public static async Task<IReadOnlyList<CreateBoardGroupOptions>> ResolveBoardGroupsAsync(
+    public async Task<IReadOnlyList<CreateBoardGroupOptions>> ResolveBoardGroupsAsync(
         WorkspaceSetupTemplateDefinition template,
         int workspaceId,
-        INetptuneUnitOfWork unitOfWork,
         CancellationToken cancellationToken)
     {
-        var statuses = await unitOfWork.Statuses.GetAllInWorkspace(
+        var statuses = await UnitOfWork.Statuses.GetAllInWorkspace(
             workspaceId,
             includeDeleted: false,
             isReadonly: true,

@@ -10,6 +10,7 @@ using Netptune.Core.Events;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
+using Netptune.Services.Notifications;
 
 using NSubstitute;
 
@@ -82,8 +83,14 @@ public class ActivityHandlerMergeTests
         UnitOfWork.InvokeTransaction();
     }
 
-    private ActivityHandler Handler(ActivityMergeOptions? merge = null) =>
-        new(UnitOfWork, NotificationEvents, RefreshQueue, Options.Create(merge ?? new ActivityMergeOptions()));
+    private ActivityHandler Handler(ActivityMergeOptions? merge = null)
+    {
+        var recipientResolver = new NotificationRecipientResolver(UnitOfWork);
+        var subscriptionMatcher = new NotificationSubscriptionMatcher(UnitOfWork);
+        var mergeOptions = Options.Create(merge ?? new ActivityMergeOptions());
+
+        return new(UnitOfWork, NotificationEvents, RefreshQueue, recipientResolver, subscriptionMatcher, mergeOptions);
+    }
 
     [Fact]
     public async Task Handle_ShouldNotNotify_ForMergeableTypes()

@@ -5,10 +5,11 @@ using FluentAssertions;
 using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Requests;
-using Netptune.Core.Services.Activity;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Handlers.Boards.Commands;
+using Netptune.Services.Onboarding;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -27,7 +28,7 @@ public class CreateBoardCommandHandlerTests
 
     public CreateBoardCommandHandlerTests()
     {
-        Handler = new(UnitOfWork, Activity, Identity);
+        Handler = new(UnitOfWork, Activity, Identity, new WorkspaceSetupTemplateApplicator(UnitOfWork));
         UnitOfWork.Statuses
             .GetAllInWorkspace(Arg.Any<int>(), Arg.Any<bool>(), Arg.Any<bool>(), Arg.Any<CancellationToken>())
             .Returns([]);

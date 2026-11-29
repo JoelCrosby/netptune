@@ -4,6 +4,7 @@ using FluentAssertions;
 
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
+using Netptune.Core.Models.Notifications;
 using Netptune.Core.Preferences;
 using Netptune.Core.UnitOfWork;
 using Netptune.Services.Notifications;
@@ -21,6 +22,8 @@ public sealed class NotificationRecipientResolverTests
     private const string RecipientUserId = "recipient";
 
     private readonly INetptuneUnitOfWork UnitOfWork = Substitute.For<INetptuneUnitOfWork>();
+
+    private NotificationRecipientResolver Resolver => new(UnitOfWork);
 
     [Fact]
     public async Task Resolve_ReturnsExplicitRecipient_WhenNoPreferenceIsStored()
@@ -54,8 +57,7 @@ public sealed class NotificationRecipientResolverTests
     [Fact]
     public async Task Resolve_ReturnsNoRecipients_WhenRecipientListIsMissing()
     {
-        var recipients = await NotificationRecipientResolver.Resolve(
-            UnitOfWork,
+        var recipients = await Resolver.Resolve(
             new NotificationRecipientRequest
             {
                 RequestedUserIds = null,
@@ -84,8 +86,7 @@ public sealed class NotificationRecipientResolverTests
                 TestContext.Current.CancellationToken)
             .Returns(preferences);
 
-        return await NotificationRecipientResolver.Resolve(
-            UnitOfWork,
+        return await Resolver.Resolve(
             new NotificationRecipientRequest
             {
                 RequestedUserIds = [RecipientUserId],

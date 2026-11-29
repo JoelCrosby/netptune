@@ -5,6 +5,7 @@ using FluentAssertions;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Activity;
+using Netptune.Core.Models.Notifications;
 using Netptune.Core.Repositories;
 using Netptune.Core.UnitOfWork;
 using Netptune.Services.Notifications;
@@ -194,10 +195,8 @@ public sealed class NotificationSubscriptionMatcherTests
 
     private async Task<IReadOnlyList<string>> Match(NotificationSubscriptionMatchRequest request)
     {
-        var fanOut = await NotificationSubscriptionFanOut.Build(
-            UnitOfWork,
-            [request],
-            TestContext.Current.CancellationToken);
+        var matcher = new NotificationSubscriptionMatcher(UnitOfWork);
+        var fanOut = await matcher.Build([request], TestContext.Current.CancellationToken);
 
         return fanOut.Recipients(request);
     }

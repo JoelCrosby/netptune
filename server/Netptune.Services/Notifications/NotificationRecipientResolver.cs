@@ -1,33 +1,23 @@
 using System.Text.Json;
 
 using Netptune.Core.Entities;
-using Netptune.Core.Enums;
+using Netptune.Core.Models.Notifications;
 using Netptune.Core.Preferences;
+using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Services.Notifications;
 
-public sealed record NotificationRecipientRequest
+public sealed class NotificationRecipientResolver : INotificationRecipientResolver
 {
-    public IEnumerable<string>? RequestedUserIds { get; init; }
+    private readonly INetptuneUnitOfWork UnitOfWork;
 
-    public required IReadOnlyCollection<string> WorkspaceUserIds { get; init; }
+    public NotificationRecipientResolver(INetptuneUnitOfWork unitOfWork)
+    {
+        UnitOfWork = unitOfWork;
+    }
 
-    public required string? ActorUserId { get; init; }
-
-    public int WorkspaceId { get; init; }
-
-    public ActivityType ActivityType { get; init; }
-
-    public bool ExcludeActor { get; init; } = true;
-}
-
-public static class NotificationRecipientResolver
-{
-    public static async Task<List<string>> Resolve(
-        INetptuneUnitOfWork unitOfWork,
-        NotificationRecipientRequest request,
-        CancellationToken cancellationToken)
+    public async Task<List<string>> Resolve(NotificationRecipientRequest request, CancellationToken cancellationToken)
     {
         var candidates = request.RequestedUserIds?
             .Where(userId => request.WorkspaceUserIds.Contains(userId))
@@ -41,7 +31,11 @@ public static class NotificationRecipientResolver
         }
 
         var key = PreferenceKeys.NotificationEvent(request.ActivityType);
-        var values = await unitOfWork.UserPreferences.GetValues(candidates, key, request.WorkspaceId, cancellationToken);
+        var values = await UnitOfWork.UserPreferences.GetValues(
+            candidates,
+            key,
+            request.WorkspaceId,
+            cancellationToken);
         var valuesByUser = values.ToLookup(value => value.UserId);
 
         return candidates
