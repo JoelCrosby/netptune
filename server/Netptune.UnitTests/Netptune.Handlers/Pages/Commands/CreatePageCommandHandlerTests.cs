@@ -14,6 +14,7 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -59,7 +60,15 @@ public class CreatePageCommandHandlerTests
 
         Grant(NetptunePermissions.Sprints.Read, NetptunePermissions.Tasks.Read);
 
-        Handler = new CreatePageCommandHandler(UnitOfWork, Identity, Activity, EventPublisher, PermissionCache);
+        var placement = new PagePlacement(UnitOfWork);
+
+        Handler = new CreatePageCommandHandler(
+            UnitOfWork,
+            Identity,
+            Activity,
+            EventPublisher,
+            PermissionCache,
+            placement);
     }
 
     [Fact]

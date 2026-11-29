@@ -1,5 +1,6 @@
+using Netptune.Ai.Execution;
 using Netptune.Core.Enums;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.ViewModels.Usage;
 
 namespace Netptune.Ai.Tools;

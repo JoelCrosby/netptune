@@ -1,7 +1,7 @@
 using System.Globalization;
 
 using Netptune.Core.Localization;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 
 namespace Netptune.Ai.Tools;
 

@@ -1,7 +1,6 @@
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
 using Netptune.Core.Models;
-using Netptune.Core.Relationships;
 using Netptune.Core.Repositories.Common;
 using Netptune.Core.Requests;
 using Netptune.Core.ViewModels.Users;

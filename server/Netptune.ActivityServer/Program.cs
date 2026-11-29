@@ -4,7 +4,7 @@ using Netptune.Activity.Services;
 using Netptune.Cache;
 using Netptune.Core.Events;
 using Netptune.Core.Extensions;
-using Netptune.Entities.Configuration;
+using Netptune.Data.Configuration;
 using Netptune.Events;
 using Netptune.Repositories.Configuration;
 using Netptune.ServiceDefaults;
@@ -24,7 +24,7 @@ builder.AddNetptuneCache(options =>
 });
 
 builder.Services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
-builder.Services.AddNetptuneEntities(options => options.ConnectionString = connectionString);
+builder.Services.AddNetptuneData(options => options.ConnectionString = connectionString);
 
 builder.Services.AddS3StorageService();
 

@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 using Netptune.Core.Entities;
 using Netptune.Core.Services;
 using Netptune.Core.Storage;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.Activity.Services;
 

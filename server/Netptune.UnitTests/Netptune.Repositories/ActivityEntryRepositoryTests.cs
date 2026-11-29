@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 
 using Netptune.Core.Entities;
-using Netptune.Entities.Contexts;
-using Netptune.Entities.EntityMaps;
+using Netptune.Data.Contexts;
+using Netptune.Data.EntityMaps;
 using Netptune.Repositories.Sql;
 
 using Xunit;

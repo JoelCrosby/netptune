@@ -1,21 +1,13 @@
 using Mediator;
 
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Tags;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Tags.Queries;
 
 public sealed record ResolveTagIdsByNameQuery(IReadOnlyCollection<string?> Names) : IRequest<TagNameResolution>;
-
-public sealed record TagNameResolution
-{
-    public List<int> Ids { get; init; } = [];
-
-    public List<string> UnknownNames { get; init; } = [];
-
-    public string? Error { get; init; }
-}
 
 public sealed class ResolveTagIdsByNameQueryHandler : IRequestHandler<ResolveTagIdsByNameQuery, TagNameResolution>
 {

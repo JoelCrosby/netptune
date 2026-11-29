@@ -10,6 +10,7 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -50,7 +51,11 @@ public class RestorePageVersionCommandHandlerTests
             .GetViewModel(PageId, WorkspaceId, UserId, Arg.Any<CancellationToken>())
             .Returns(new PageViewModel { Id = PageId, Title = "Old title", Slug = "rfc", Revision = 8 });
 
-        Handler = new RestorePageVersionCommandHandler(UnitOfWork, Identity, Activity, EventPublisher);
+        var searchIndex = new PageSearchIndex(UnitOfWork, EventPublisher);
+        var versionRecorder = new PageVersionRecorder(UnitOfWork);
+        var contentWriter = new PageContentWriter(UnitOfWork, versionRecorder);
+
+        Handler = new RestorePageVersionCommandHandler(UnitOfWork, Identity, Activity, searchIndex, contentWriter);
     }
 
     [Fact]

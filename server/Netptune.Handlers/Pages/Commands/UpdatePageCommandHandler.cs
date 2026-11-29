@@ -1,9 +1,9 @@
 using Mediator;
 
+using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Search;
-using Netptune.Core.Relationships;
 using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;

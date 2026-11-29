@@ -10,30 +10,11 @@ using Netptune.Transfer;
 using Netptune.Transfer.Entities;
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Repositories;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.Services;
 using Netptune.Transfer.ViewModels;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record ImportUpload
-{
-    public required Stream Content { get; init; }
-
-    public required string FileName { get; init; }
-
-    public required string ContentType { get; init; }
-
-    public required long Length { get; init; }
-}
-
-public sealed record ImportDestination
-{
-    public string RecordType { get; init; } = EntityRefTypes.Task;
-
-    public string? ProjectKey { get; init; }
-
-    public string? BoardIdentifier { get; init; }
-}
 
 public sealed record CreateImportSessionCommand(ImportUpload Upload, ImportDestination Destination)
     : IRequest<ClientResponse<ImportSessionViewModel>>;

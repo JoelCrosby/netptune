@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Netptune.Core.Entities;
 using Netptune.Core.Events;
 using Netptune.Core.Services.Activity;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.JobServer.Services;
 

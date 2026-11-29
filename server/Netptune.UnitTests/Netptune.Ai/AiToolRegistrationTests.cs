@@ -6,6 +6,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using Netptune.Ai.Configuration;
+using Netptune.Ai.Execution.ChangeHandlers;
+using Netptune.Ai.Tools;
 using Netptune.Core.Authorization;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;

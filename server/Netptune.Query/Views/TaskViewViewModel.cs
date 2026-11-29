@@ -1,4 +1,3 @@
-
 namespace Netptune.Query.Views;
 
 public sealed record TaskViewViewModel

@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 using FluentAssertions;
@@ -7,7 +6,7 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Ai.Tools;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
@@ -26,7 +25,7 @@ using Netptune.Core.ViewModels.Boards;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.ServiceAccounts;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 
 using Xunit;

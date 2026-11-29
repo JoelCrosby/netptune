@@ -1,10 +1,10 @@
 using System.Text;
 using System.Text.Json;
 
+using Netptune.Ai.Providers;
 using Netptune.Core.Encoding;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 using Netptune.Transfer;
 using Netptune.Transfer.Mapping;
 using Netptune.Transfer.Services;

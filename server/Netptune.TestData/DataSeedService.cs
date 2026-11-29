@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.TestData.Seeders;
 
 namespace Netptune.TestData;

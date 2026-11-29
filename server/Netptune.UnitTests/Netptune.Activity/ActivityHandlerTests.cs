@@ -3,12 +3,12 @@ using AutoFixture;
 using Microsoft.Extensions.Options;
 
 using Netptune.Activity.Handlers;
+using Netptune.Activity.Realtime;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Services.Notifications;
-using Netptune.Core.Services.Realtime;
 using Netptune.Core.UnitOfWork;
 
 using NSubstitute;

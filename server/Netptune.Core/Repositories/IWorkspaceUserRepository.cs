@@ -1,6 +1,6 @@
 using Netptune.Core.Authorization;
+using Netptune.Core.Entities;
 using Netptune.Core.Models;
-using Netptune.Core.Relationships;
 using Netptune.Core.Repositories.Common;
 
 namespace Netptune.Core.Repositories;

@@ -2,6 +2,7 @@ using FluentAssertions;
 
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
+using Netptune.Core.Localization;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Models.Pages;
 using Netptune.Core.Models.Search;
@@ -12,8 +13,8 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Core.ViewModels.ProjectTasks;
-using Netptune.Handlers.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -53,7 +54,9 @@ public class ImportPagesCommandHandlerTests
             .AddRangeAsync(Arg.Do<IEnumerable<PageLink>>(links => AddedLinks = links.ToList()), Arg.Any<CancellationToken>())
             .Returns(Task.CompletedTask);
 
-        Handler = new ImportPagesCommandHandler(UnitOfWork, Identity, Activity, EventPublisher);
+        var placement = new PagePlacement(UnitOfWork);
+
+        Handler = new ImportPagesCommandHandler(UnitOfWork, Identity, Activity, EventPublisher, placement);
     }
 
     [Fact]
@@ -84,7 +87,7 @@ public class ImportPagesCommandHandlerTests
         var result = await Send(new ImportPagesRequest { ParentId = 999 }, File("a.md", "A"));
 
         result.IsSuccess.Should().BeFalse();
-        result.Message.Should().Be(PagePlacement.ParentMissingMessage);
+        result.Message.Should().Be(AppText.ErrorParentPageDoesNotExist);
         await UnitOfWork.Pages.DidNotReceive().AddRangeAsync(Arg.Any<IEnumerable<Page>>(), Arg.Any<CancellationToken>());
     }
 

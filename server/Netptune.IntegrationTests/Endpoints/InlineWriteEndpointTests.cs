@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 using FluentAssertions;
@@ -15,7 +14,7 @@ using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Ai;
 using Netptune.Core.ViewModels.Pages;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 using Netptune.TestData;
 

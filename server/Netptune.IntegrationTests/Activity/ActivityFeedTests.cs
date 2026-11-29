@@ -12,7 +12,7 @@ using Netptune.Core.Events;
 using Netptune.Core.Models.Audit;
 using Netptune.Core.Requests;
 using Netptune.Core.ViewModels.Activity;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

@@ -8,12 +8,14 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Ai;
+using Netptune.Core.Models.Pages;
 using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Ai;
 
 using NSubstitute;
 
@@ -70,7 +72,16 @@ public class TransformPageTextCommandHandlerTests
 
         var credentials = new AiCredentialResolver(UnitOfWork, Protector, Options.Create(new AiOptions()));
 
-        Handler = new TransformPageTextCommandHandler(UnitOfWork, Identity, Transformer, Protector, Spend, credentials);
+        var usageRecorder = new AiUsageRecorder(UnitOfWork);
+
+        Handler = new TransformPageTextCommandHandler(
+            UnitOfWork,
+            Identity,
+            Transformer,
+            Protector,
+            Spend,
+            credentials,
+            usageRecorder);
     }
 
     [Fact]

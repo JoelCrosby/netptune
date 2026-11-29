@@ -1,12 +1,13 @@
 using Mediator;
 
-using Netptune.Core.Cache;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
+using Netptune.Core.Localization;
 using Netptune.Core.Models.Search;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 
@@ -18,22 +19,22 @@ public sealed class RestorePageCommandHandler : IRequestHandler<RestorePageComma
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
     private readonly IActivityLogger Activity;
     private readonly IEventPublisher EventPublisher;
+    private readonly IPagePermissions PagePermissions;
 
     public RestorePageCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IEventPublisher eventPublisher,
+        IPagePermissions pagePermissions)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
-        PermissionCache = permissionCache;
         Activity = activity;
         EventPublisher = eventPublisher;
+        PagePermissions = pagePermissions;
     }
 
     public async ValueTask<ClientResponse<PageViewModel>> Handle(RestorePageCommand request, CancellationToken cancellationToken)
@@ -48,7 +49,7 @@ public sealed class RestorePageCommandHandler : IRequestHandler<RestorePageComma
             return ClientResponse<PageViewModel>.NotFound;
         }
 
-        var rights = await PagePermissions.GetArchiveRights(PermissionCache, Identity, userId, workspaceKey);
+        var rights = await PagePermissions.GetArchiveRights(userId, workspaceKey);
         var isOwnPage = page.CreatedByUserId == userId;
         var mayRestoreRoot = rights.Any || (rights.Own && isOwnPage);
 
@@ -65,7 +66,7 @@ public sealed class RestorePageCommandHandler : IRequestHandler<RestorePageComma
 
             if (holdsOthersPages)
             {
-                return ClientResponse<PageViewModel>.Failed(PagePermissions.OthersPagesInsideMessage);
+                return ClientResponse<PageViewModel>.Failed(AppText.ErrorPagesInsideCreatedOtherPeopleOnlyThey);
             }
         }
 

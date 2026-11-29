@@ -6,14 +6,15 @@ using Mediator;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using Netptune.Ai.Execution;
 using Netptune.Ai.Tools;
 using Netptune.Automation.Actions;
 using Netptune.Core.Authorization;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
-using Netptune.Core.Services.Ai;
 using Netptune.Core.Services.Automations;
 using Netptune.Core.ViewModels.Automations;
 using Netptune.Core.ViewModels.ServiceAccounts;

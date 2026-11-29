@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Text;
 
+using Netptune.Ai.Providers;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
@@ -10,7 +11,6 @@ using Netptune.Core.Requests.Ai;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.Ai;
 
 namespace Netptune.Ai.Execution;
 
@@ -55,6 +55,7 @@ public sealed class AiInlineWriter : IAiInlineWriter
     private readonly IAiSpendService Spend;
     private readonly IAiChatProviderFactory ProviderFactory;
     private readonly IAiCredentialResolver Credentials;
+    private readonly IAiUsageRecorder AiUsageRecorder;
 
     public AiInlineWriter(
         INetptuneUnitOfWork unitOfWork,
@@ -62,7 +63,8 @@ public sealed class AiInlineWriter : IAiInlineWriter
         IAiCredentialProtector protector,
         IAiSpendService spend,
         IAiChatProviderFactory providerFactory,
-        IAiCredentialResolver credentials)
+        IAiCredentialResolver credentials,
+        IAiUsageRecorder aiUsageRecorder)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
@@ -70,6 +72,7 @@ public sealed class AiInlineWriter : IAiInlineWriter
         Spend = spend;
         ProviderFactory = providerFactory;
         Credentials = credentials;
+        AiUsageRecorder = aiUsageRecorder;
     }
 
     public IAsyncEnumerable<AiStreamEvent> WriteTaskDescription(
@@ -305,7 +308,7 @@ public sealed class AiInlineWriter : IAiInlineWriter
             return;
         }
 
-        await AiUsageRecorder.Record(UnitOfWork, origin, credential, request.Model, usage, CancellationToken.None);
+        await AiUsageRecorder.Record(origin, credential, request.Model, usage, CancellationToken.None);
         await Credentials.MarkUsed(credential, CancellationToken.None);
         await UnitOfWork.CompleteAsync(CancellationToken.None);
     }

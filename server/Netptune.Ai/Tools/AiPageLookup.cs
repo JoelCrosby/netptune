@@ -2,9 +2,9 @@ using System.Text.RegularExpressions;
 
 using Mediator;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
-using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Handlers.Pages.Queries;
 

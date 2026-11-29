@@ -8,12 +8,9 @@ using Netptune.Core.Constants;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Meta;
-using Netptune.Core.Relationships;
-using Netptune.Core.SourceControl;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Transfer;
 using Netptune.Transfer.Entities;
-using Netptune.Transfer.Enums;
 
 namespace Netptune.IntegrationTests.Endpoints;
 

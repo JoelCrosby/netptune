@@ -1,6 +1,6 @@
 using Mediator;
 
-using Netptune.Core.Services.Ai;
+using Netptune.Ai.Execution;
 
 namespace Netptune.Ai.Tools;
 

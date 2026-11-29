@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -11,8 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Netptune.Core.Models.Authentication;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
-using Netptune.Entities.Contexts;
-using Netptune.IntegrationTests.TestServices;
+using Netptune.Data.Contexts;
 using Netptune.TestData;
 
 using Xunit;

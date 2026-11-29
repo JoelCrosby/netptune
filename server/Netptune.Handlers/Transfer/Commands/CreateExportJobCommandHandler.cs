@@ -18,16 +18,10 @@ using Netptune.Transfer.Entities;
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Messages;
 using Netptune.Transfer.Repositories;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.ViewModels;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record CreateExportJobRequest
-{
-    public required ExportDefinitionModel Definition { get; init; }
-
-    public string? Name { get; init; }
-}
 
 public sealed record CreateExportJobCommand(CreateExportJobRequest Request) : IRequest<ClientResponse<ExportJobViewModel>>;
 

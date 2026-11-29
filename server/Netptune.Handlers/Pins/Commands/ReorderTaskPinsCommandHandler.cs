@@ -1,20 +1,14 @@
 using Mediator;
 
-using Netptune.Core.Cache;
 using Netptune.Core.Enums;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Pins;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Pins.Commands;
-
-public sealed record TaskPinOrder(int Id, double SortOrder);
-
-public sealed record ReorderTaskPinsRequest
-{
-    public required List<TaskPinOrder> Items { get; init; }
-}
 
 public sealed record ReorderTaskPinsCommand(ReorderTaskPinsRequest Request) : IRequest<ClientResponse>;
 
@@ -23,18 +17,18 @@ public sealed class ReorderTaskPinsCommandHandler : IRequestHandler<ReorderTaskP
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly ITaskPinRepository TaskPins;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
+    private readonly IPinsPermissions PinsPermissions;
 
     public ReorderTaskPinsCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         ITaskPinRepository taskPins,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache)
+        IPinsPermissions pinsPermissions)
     {
         UnitOfWork = unitOfWork;
         TaskPins = taskPins;
         Identity = identity;
-        PermissionCache = permissionCache;
+        PinsPermissions = pinsPermissions;
     }
 
     public async ValueTask<ClientResponse> Handle(ReorderTaskPinsCommand request, CancellationToken cancellationToken)
@@ -63,7 +57,7 @@ public sealed class ReorderTaskPinsCommandHandler : IRequestHandler<ReorderTaskP
         }
 
         var workspaceKey = Identity.TryGetWorkspaceKey();
-        var rights = await PinsPermissions.GetWriteRights(PermissionCache, userId, workspaceKey);
+        var rights = await PinsPermissions.GetWriteRights(userId, workspaceKey);
         var ownsEveryPersonalPin = pins.All(pin => pin.Scope != TaskPinScope.User || pin.CreatedByUserId == userId);
         var canWriteEveryScope = pins.All(pin => rights.For(pin.Scope));
 

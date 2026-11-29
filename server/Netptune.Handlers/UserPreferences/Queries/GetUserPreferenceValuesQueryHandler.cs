@@ -2,6 +2,7 @@ using Mediator;
 
 using Netptune.Core.Preferences;
 using Netptune.Core.Services;
+using Netptune.Services.Preferences;
 
 namespace Netptune.Handlers.UserPreferences.Queries;
 

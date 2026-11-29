@@ -2,8 +2,8 @@ using System.Text.Json;
 
 using Mediator;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Services;
-using Netptune.Core.Services.Ai;
 
 namespace Netptune.Ai.Tools;
 

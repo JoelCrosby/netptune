@@ -2,8 +2,8 @@ using AngleSharp.Html.Parser;
 
 using FluentAssertions;
 
-using Netptune.Core.Services.Integration;
 using Netptune.Services;
+using Netptune.Services.Integration;
 
 using NSubstitute;
 

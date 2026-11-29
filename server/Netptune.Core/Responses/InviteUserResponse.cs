@@ -1,4 +1,3 @@
-
 namespace Netptune.Core.Responses;
 
 public class InviteUserResponse

@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.IntegrationTests.TestServices;
 

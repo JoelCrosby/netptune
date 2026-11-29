@@ -24,7 +24,7 @@ async function generateSchema(): Promise<string> {
   const path = `${dir}/schema.sql`;
 
   console.log("Generating schema from the EF model...");
-  await run("dotnet", ["ef", "dbcontext", "script", "-p", "Netptune.Entities", "-s", "Netptune.Entities", "-o", path], SERVER_DIR);
+  await run("dotnet", ["ef", "dbcontext", "script", "-p", "Netptune.Data", "-s", "Netptune.Data", "-o", path], SERVER_DIR);
 
   const sql = await Deno.readTextFile(path);
   await Deno.writeTextFile(path, sql.replace(/^\uFEFF/, ""));

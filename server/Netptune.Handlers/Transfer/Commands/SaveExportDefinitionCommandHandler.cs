@@ -11,22 +11,10 @@ using Netptune.Core.UnitOfWork;
 using Netptune.Transfer.Definitions;
 using Netptune.Transfer.Entities;
 using Netptune.Transfer.Repositories;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.ViewModels;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record SaveExportDefinitionRequest
-{
-    public int? Id { get; init; }
-
-    public required string Name { get; init; }
-
-    public string? Description { get; init; }
-
-    public bool IsShared { get; init; }
-
-    public required ExportDefinitionModel Definition { get; init; }
-}
 
 public sealed record SaveExportDefinitionCommand(SaveExportDefinitionRequest Request) : IRequest<ClientResponse<ExportDefinitionViewModel>>;
 

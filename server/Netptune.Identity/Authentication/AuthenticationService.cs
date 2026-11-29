@@ -35,9 +35,6 @@ using Netptune.Core.Services;
 using Netptune.Core.SourceControl;
 using Netptune.Core.UnitOfWork;
 
-using WorkspaceAppUser = Netptune.Core.Relationships.WorkspaceAppUser;
-using WorkspaceInviteEntity = Netptune.Core.Relationships.WorkspaceInvite;
-
 namespace Netptune.Identity.Authentication;
 
 public class NetptuneAuthService : INetptuneAuthService
@@ -542,7 +539,7 @@ public class NetptuneAuthService : INetptuneAuthService
         return creation!;
     }
 
-    private async Task<Workspace?> JoinInvitedWorkspace(AppUser user, WorkspaceInviteEntity invite)
+    private async Task<Workspace?> JoinInvitedWorkspace(AppUser user, WorkspaceInvite invite)
     {
         var workspace = await UnitOfWork.Workspaces.GetAsync(invite.WorkspaceId, true);
 
@@ -916,13 +913,13 @@ public class NetptuneAuthService : INetptuneAuthService
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    public async Task<WorkspaceInvite?> ValidateInviteCode(string code)
+    public async Task<ValidatedWorkspaceInvite?> ValidateInviteCode(string code)
     {
         var invite = await UnitOfWork.WorkspaceInvites.GetByCode(code);
 
         if (invite is null) return null;
 
-        return new WorkspaceInvite
+        return new ValidatedWorkspaceInvite
         {
             Email = invite.Email,
             WorkspaceId = invite.WorkspaceId,
@@ -969,7 +966,7 @@ public class NetptuneAuthService : INetptuneAuthService
 
         public UserLoginInfo? Login { get; init; }
 
-        public WorkspaceInviteEntity? Invite { get; init; }
+        public WorkspaceInvite? Invite { get; init; }
     }
 
     private sealed record UserCreation

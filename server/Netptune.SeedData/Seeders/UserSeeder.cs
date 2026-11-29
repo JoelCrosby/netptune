@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 
 using Netptune.Core.Entities;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.SeedData.Seeders;
 

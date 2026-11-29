@@ -7,6 +7,7 @@ using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 
@@ -21,18 +22,21 @@ public sealed class SavePageCommandHandler : IRequestHandler<SavePageCommand, Cl
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
     private readonly IActivityLogger Activity;
-    private readonly IEventPublisher EventPublisher;
+    private readonly IPageSearchIndex PageSearchIndex;
+    private readonly IPageContentWriter PageContentWriter;
 
     public SavePageCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IPageSearchIndex pageSearchIndex,
+        IPageContentWriter pageContentWriter)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
-        EventPublisher = eventPublisher;
+        PageSearchIndex = pageSearchIndex;
+        PageContentWriter = pageContentWriter;
     }
 
     public async ValueTask<ClientResponse<PageViewModel>> Handle(SavePageCommand request, CancellationToken cancellationToken)
@@ -84,7 +88,7 @@ public sealed class SavePageCommandHandler : IRequestHandler<SavePageCommand, Cl
             UserId = userId,
         };
 
-        var saved = await PageContentWriter.TryWrite(UnitOfWork, update, cancellationToken);
+        var saved = await PageContentWriter.TryWrite(update, cancellationToken);
         var viewModel = await UnitOfWork.Pages.GetViewModel(page.Id, workspaceId, userId, cancellationToken);
 
         if (viewModel is null)
@@ -100,7 +104,7 @@ public sealed class SavePageCommandHandler : IRequestHandler<SavePageCommand, Cl
         var indexScope = new PageIndexScope(page.Id, workspaceId, workspaceKey);
         var renamed = page.Title != title;
 
-        await PageSearchIndex.IndexAfterSave(UnitOfWork, EventPublisher, indexScope, renamed, cancellationToken);
+        await PageSearchIndex.IndexAfterSave(indexScope, renamed, cancellationToken);
 
         Activity.Log(options =>
         {

@@ -13,7 +13,7 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Sprints;
 using Netptune.Core.ViewModels.Users;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 
 namespace Netptune.Repositories;

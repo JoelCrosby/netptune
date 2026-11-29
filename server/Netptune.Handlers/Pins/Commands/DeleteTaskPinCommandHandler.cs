@@ -1,10 +1,10 @@
 using Mediator;
 
-using Netptune.Core.Cache;
 using Netptune.Core.Enums;
 using Netptune.Core.Repositories;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Pins;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Pins.Commands;
@@ -16,18 +16,18 @@ public sealed class DeleteTaskPinCommandHandler : IRequestHandler<DeleteTaskPinC
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly ITaskPinRepository TaskPins;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
+    private readonly IPinsPermissions PinsPermissions;
 
     public DeleteTaskPinCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         ITaskPinRepository taskPins,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache)
+        IPinsPermissions pinsPermissions)
     {
         UnitOfWork = unitOfWork;
         TaskPins = taskPins;
         Identity = identity;
-        PermissionCache = permissionCache;
+        PinsPermissions = pinsPermissions;
     }
 
     public async ValueTask<ClientResponse> Handle(DeleteTaskPinCommand request, CancellationToken cancellationToken)
@@ -55,7 +55,7 @@ public sealed class DeleteTaskPinCommandHandler : IRequestHandler<DeleteTaskPinC
         }
 
         var workspaceKey = Identity.TryGetWorkspaceKey();
-        var canWrite = await PinsPermissions.CanWrite(PermissionCache, userId, workspaceKey, pin.Scope);
+        var canWrite = await PinsPermissions.CanWrite(userId, workspaceKey, pin.Scope);
 
         if (!canWrite)
         {

@@ -7,7 +7,7 @@ using Netptune.Core.Enums;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Repositories;
 using Netptune.Core.Repositories.Common;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 using Netptune.Repositories.Sql;
 

@@ -4,7 +4,6 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Extensions;
 using Netptune.Core.Localization;
-using Netptune.Core.Relationships;
 using Netptune.Core.Responses;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;

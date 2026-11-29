@@ -4,21 +4,13 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Notifications;
 
 namespace Netptune.Handlers.NotificationSubscriptions.Commands;
-
-public sealed record UpsertNotificationSubscriptionRequest
-{
-    public required NotificationScope Scope { get; init; }
-
-    public required int ScopeEntityId { get; init; }
-
-    public required NotificationSubscriptionEvents Events { get; init; }
-}
 
 public sealed record UpsertNotificationSubscriptionCommand(UpsertNotificationSubscriptionRequest Request)
     : IRequest<ClientResponse<NotificationSubscriptionViewModel>>;

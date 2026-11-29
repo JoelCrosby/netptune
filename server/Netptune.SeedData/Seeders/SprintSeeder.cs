@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.SeedData.Seeders;
 

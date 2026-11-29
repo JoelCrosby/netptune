@@ -14,7 +14,7 @@ using Netptune.Core.Models.Activity;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.Services.Realtime;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using NSubstitute;
 

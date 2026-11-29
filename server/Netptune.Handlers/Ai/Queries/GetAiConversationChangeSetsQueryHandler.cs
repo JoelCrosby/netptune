@@ -16,17 +16,20 @@ public sealed class GetAiConversationChangeSetsQueryHandler
     private readonly IIdentityService Identity;
     private readonly IAiUndoCatalog UndoCatalog;
     private readonly IAiChangeEditCatalog EditCatalog;
+    private readonly IAiChangeRouteIdReader AiChangeRouteIdReader;
 
     public GetAiConversationChangeSetsQueryHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IAiUndoCatalog undoCatalog,
-        IAiChangeEditCatalog editCatalog)
+        IAiChangeEditCatalog editCatalog,
+        IAiChangeRouteIdReader aiChangeRouteIdReader)
     {
         UndoCatalog = undoCatalog;
         EditCatalog = editCatalog;
         UnitOfWork = unitOfWork;
         Identity = identity;
+        AiChangeRouteIdReader = aiChangeRouteIdReader;
     }
 
     public async ValueTask<List<AiChangeSetViewModel>> Handle(
@@ -51,7 +54,7 @@ public sealed class GetAiConversationChangeSetsQueryHandler
         var changesByChangeSet = changes
             .GroupBy(change => change.ChangeSetId)
             .ToDictionary(group => group.Key, group => group.ToList());
-        var routeIds = await AiChangeRouteIdReader.Read(UnitOfWork, changes, cancellationToken);
+        var routeIds = await AiChangeRouteIdReader.Read(changes, cancellationToken);
         var models = new List<AiChangeSetViewModel>(changeSets.Count);
 
         foreach (var changeSet in changeSets)

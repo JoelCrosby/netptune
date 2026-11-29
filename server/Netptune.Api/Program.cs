@@ -6,7 +6,7 @@ using Netptune.Api.Middleware;
 using Netptune.Automation.Actions;
 using Netptune.Cache;
 using Netptune.Core.Extensions;
-using Netptune.Entities.Configuration;
+using Netptune.Data.Configuration;
 using Netptune.Events;
 using Netptune.Handlers;
 using Netptune.Identity.Authentication;
@@ -61,7 +61,7 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString, name: "redis", tags: ["ready"]);
 
 builder.Services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
-builder.Services.AddNetptuneEntities(options => options.ConnectionString = connectionString);
+builder.Services.AddNetptuneData(options => options.ConnectionString = connectionString);
 builder.Services.AddNetptuneServices(options =>
 {
     options.ClientOrigin = configuration.GetRequiredValue("Origin");

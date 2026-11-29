@@ -10,6 +10,7 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Handlers.Pins.Commands;
+using Netptune.Services.Pins;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -37,7 +38,9 @@ public class DeleteTaskPinCommandHandlerTests
 
         GrantRole(WorkspaceRole.Member);
 
-        Handler = new DeleteTaskPinCommandHandler(UnitOfWork, TaskPins, Identity, PermissionCache);
+        var pinsPermissions = new PinsPermissions(PermissionCache);
+
+        Handler = new DeleteTaskPinCommandHandler(UnitOfWork, TaskPins, Identity, pinsPermissions);
     }
 
     [Fact]

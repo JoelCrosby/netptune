@@ -12,6 +12,7 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -48,7 +49,11 @@ public class SavePageCommandHandlerTests
 
         UnitOfWork.Pages.TrySaveContent(Arg.Any<PageContentUpdate>(), Arg.Any<CancellationToken>()).Returns(true);
 
-        Handler = new SavePageCommandHandler(UnitOfWork, Identity, Activity, EventPublisher);
+        var searchIndex = new PageSearchIndex(UnitOfWork, EventPublisher);
+        var versionRecorder = new PageVersionRecorder(UnitOfWork);
+        var contentWriter = new PageContentWriter(UnitOfWork, versionRecorder);
+
+        Handler = new SavePageCommandHandler(UnitOfWork, Identity, Activity, searchIndex, contentWriter);
     }
 
     [Fact]

@@ -3,17 +3,16 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 using Netptune.Activity.Handlers;
+using Netptune.Activity.Realtime;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Meta;
 using Netptune.Core.Models.Activity;
-using Netptune.Core.Relationships;
 using Netptune.Core.Services.Notifications;
-using Netptune.Core.Services.Realtime;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Configuration;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Configuration;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Configuration;
 
 using NSubstitute;
@@ -63,7 +62,7 @@ public sealed class NotificationSubscriptionFixture : IAsyncLifetime
         var services = new ServiceCollection();
 
         services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Warning));
-        services.AddNetptuneEntities(options => options.ConnectionString = connectionString);
+        services.AddNetptuneData(options => options.ConnectionString = connectionString);
         services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
         services.AddSingleton<INotificationEventPublisher>(NotificationEvents);
 

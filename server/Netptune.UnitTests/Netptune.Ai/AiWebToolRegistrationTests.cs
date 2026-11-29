@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 using Netptune.Ai.Configuration;
+using Netptune.Ai.Tools;
 using Netptune.Ai.Web;
 using Netptune.Core.Enums;
 using Netptune.Core.Services;

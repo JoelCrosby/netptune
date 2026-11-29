@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Netptune.App.Services;
 using Netptune.Core.Authorization;
 using Netptune.Core.Enums;
+using Netptune.Core.Models.Files;
 using Netptune.Core.Services.Realtime;
 using Netptune.Core.Storage;
 using Netptune.Handlers.Storage.Commands;

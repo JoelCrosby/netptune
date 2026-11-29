@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -20,8 +19,7 @@ using Netptune.Core.ViewModels.Pins;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Users;
 using Netptune.Core.ViewModels.Workspace;
-using Netptune.Entities.Contexts;
-using Netptune.Handlers.Pins.Commands;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

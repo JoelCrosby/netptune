@@ -4,13 +4,12 @@ using FluentAssertions;
 
 using Mediator;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
 using Netptune.Core.Responses.Common;
-using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Sprints;
 using Netptune.Core.ViewModels.Users;

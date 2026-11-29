@@ -1,5 +1,6 @@
 using Mediator;
 
+using Netptune.Core.Models.Tags;
 using Netptune.Core.ViewModels.Tags;
 using Netptune.Handlers.Tags.Queries;
 

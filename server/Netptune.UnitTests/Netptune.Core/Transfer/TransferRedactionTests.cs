@@ -3,7 +3,7 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 
 using Netptune.Core.Entities;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Transfer;
 
 using Xunit;

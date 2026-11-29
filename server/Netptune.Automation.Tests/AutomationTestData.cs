@@ -8,9 +8,8 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Meta;
 using Netptune.Core.Models.Automations;
-using Netptune.Core.Relationships;
 using Netptune.Core.Statuses;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.Automation.Tests;
 

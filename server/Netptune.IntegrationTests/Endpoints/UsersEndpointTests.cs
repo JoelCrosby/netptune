@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -11,14 +10,13 @@ using Netptune.Core.Authorization;
 using Netptune.Core.Cache;
 using Netptune.Core.Entities;
 using Netptune.Core.Localization;
-using Netptune.Core.Relationships;
 using Netptune.Core.Requests;
 using Netptune.Core.Requests.ServiceAccounts;
 using Netptune.Core.Responses;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.ServiceAccounts;
 using Netptune.Core.ViewModels.Users;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 using Netptune.TestData;
 

@@ -2,7 +2,6 @@ using System.Text.Json.Serialization;
 
 using Netptune.Core.BaseEntities;
 using Netptune.Core.Meta;
-using Netptune.Core.Relationships;
 using Netptune.Core.Storage;
 using Netptune.Core.ViewModels.Workspace;
 

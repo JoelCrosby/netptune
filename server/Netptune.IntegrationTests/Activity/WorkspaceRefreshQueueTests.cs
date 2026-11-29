@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 using Netptune.Activity.Realtime;
 using Netptune.Core.Services.Realtime;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

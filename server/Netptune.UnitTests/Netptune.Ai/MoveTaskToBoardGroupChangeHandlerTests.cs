@@ -4,11 +4,10 @@ using FluentAssertions;
 
 using Mediator;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Responses.Common;
-using Netptune.Core.Services.Ai;
 using Netptune.Handlers.Tasks.Commands;
 
 using NSubstitute;

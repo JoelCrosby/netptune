@@ -2,8 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using Netptune.Core.Entities;
-using Netptune.Entities.Configuration;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Configuration;
+using Netptune.Data.Contexts;
 using Netptune.Repositories;
 using Netptune.Repositories.ConnectionFactories;
 
@@ -34,7 +34,7 @@ public sealed class ActivityFeedFixture : IAsyncLifetime
         var services = new ServiceCollection();
 
         services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Warning));
-        services.AddNetptuneEntities(options => options.ConnectionString = ConnectionString);
+        services.AddNetptuneData(options => options.ConnectionString = ConnectionString);
 
         Provider = services.BuildServiceProvider();
 

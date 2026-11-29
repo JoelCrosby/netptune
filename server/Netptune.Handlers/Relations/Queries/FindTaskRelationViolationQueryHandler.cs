@@ -2,6 +2,7 @@ using Mediator;
 
 using Netptune.Core.Relations;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Relations;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Relations.Queries;
@@ -12,11 +13,16 @@ public sealed class FindTaskRelationViolationQueryHandler : IRequestHandler<Find
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
+    private readonly ITaskRelationRules TaskRelationRules;
 
-    public FindTaskRelationViolationQueryHandler(INetptuneUnitOfWork unitOfWork, IIdentityService identity)
+    public FindTaskRelationViolationQueryHandler(
+        INetptuneUnitOfWork unitOfWork,
+        IIdentityService identity,
+        ITaskRelationRules taskRelationRules)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
+        TaskRelationRules = taskRelationRules;
     }
 
     public async ValueTask<string?> Handle(FindTaskRelationViolationQuery request, CancellationToken cancellationToken)
@@ -32,6 +38,6 @@ public sealed class FindTaskRelationViolationQueryHandler : IRequestHandler<Find
 
         var (source, target) = RelationTypeRules.Orient(relationType.Category, request.TaskId, request.OtherTaskId);
 
-        return await TaskRelationRules.FindViolation(UnitOfWork, relationType, source, target, cancellationToken);
+        return await TaskRelationRules.FindViolation(relationType, source, target, cancellationToken);
     }
 }

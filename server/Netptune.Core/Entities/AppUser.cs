@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Identity;
 
 using Netptune.Core.Authorization;
 using Netptune.Core.BaseEntities;
-using Netptune.Core.Relationships;
 using Netptune.Core.ViewModels.Users;
 
 namespace Netptune.Core.Entities;

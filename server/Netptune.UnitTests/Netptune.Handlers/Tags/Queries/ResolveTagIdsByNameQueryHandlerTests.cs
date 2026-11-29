@@ -1,5 +1,6 @@
 using FluentAssertions;
 
+using Netptune.Core.Models.Tags;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Tags;

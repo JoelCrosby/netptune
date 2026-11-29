@@ -1,10 +1,10 @@
 using FluentAssertions;
 
 using Netptune.Ai.Execution;
+using Netptune.Ai.Providers;
 using Netptune.Core.Constants;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 using Netptune.Transfer;
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Mapping;

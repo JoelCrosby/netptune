@@ -6,9 +6,9 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Repositories;
 using Netptune.Core.Repositories.Common;
-using Netptune.Core.ViewModels.Notifications;
 using Netptune.Core.Requests;
-using Netptune.Entities.Contexts;
+using Netptune.Core.ViewModels.Notifications;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 using Netptune.Repositories.Sql;
 

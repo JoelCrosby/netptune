@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Netptune.Automation.Common;
 using Netptune.Core.Services.Automations;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.Automation.Tests;
 

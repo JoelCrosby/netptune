@@ -11,14 +11,10 @@ using Netptune.Core.UnitOfWork;
 using Netptune.Transfer;
 using Netptune.Transfer.Definitions;
 using Netptune.Transfer.Enums;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.Services;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record RunExportInlineRequest
-{
-    public required ExportDefinitionModel Definition { get; init; }
-}
 
 public sealed record RunExportInlineCommand(RunExportInlineRequest Request) : IRequest<ClientResponse<ExportRunResult>>;
 

@@ -12,6 +12,7 @@ using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 
@@ -26,19 +27,22 @@ public sealed class CreatePageCommandHandler : IRequestHandler<CreatePageCommand
     private readonly IActivityLogger Activity;
     private readonly IEventPublisher EventPublisher;
     private readonly IWorkspacePermissionCache PermissionCache;
+    private readonly IPagePlacement PagePlacement;
 
     public CreatePageCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IActivityLogger activity,
         IEventPublisher eventPublisher,
-        IWorkspacePermissionCache permissionCache)
+        IWorkspacePermissionCache permissionCache,
+        IPagePlacement pagePlacement)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
         EventPublisher = eventPublisher;
         PermissionCache = permissionCache;
+        PagePlacement = pagePlacement;
     }
 
     public async ValueTask<ClientResponse<PageViewModel>> Handle(CreatePageCommand request, CancellationToken cancellationToken)
@@ -86,7 +90,7 @@ public sealed class CreatePageCommandHandler : IRequestHandler<CreatePageCommand
         var workspaceId = await Identity.GetWorkspaceId();
         var userId = Identity.GetCurrentUserId();
         var placementRequest = new PagePlacementRequest(input.ParentId, input.ProjectId, workspaceId);
-        var placement = await PagePlacement.Resolve(UnitOfWork, placementRequest, cancellationToken);
+        var placement = await PagePlacement.Resolve(placementRequest, cancellationToken);
 
         if (placement.Error is not null)
         {
@@ -127,7 +131,7 @@ public sealed class CreatePageCommandHandler : IRequestHandler<CreatePageCommand
                 UserId = userId,
             };
 
-            var version = PageVersionRecorder.ToVersion(firstVersion, DateTime.UtcNow);
+            var version = firstVersion.ToVersion(DateTime.UtcNow);
 
             await UnitOfWork.PageVersions.AddAsync(version, cancellationToken);
 

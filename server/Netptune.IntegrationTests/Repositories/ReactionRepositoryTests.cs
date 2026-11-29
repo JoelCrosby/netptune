@@ -1,5 +1,3 @@
-using System.Net.Http.Json;
-
 using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +9,7 @@ using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Comments;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Npgsql;
 

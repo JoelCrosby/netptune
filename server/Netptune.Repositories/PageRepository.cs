@@ -11,7 +11,7 @@ using Netptune.Core.Repositories;
 using Netptune.Core.Repositories.Common;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Pages;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 using Netptune.Repositories.RowMaps;
 using Netptune.Repositories.Sql;

@@ -1,4 +1,5 @@
 using Netptune.Core.Enums;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Services.Ai;
 
 namespace Netptune.Core.ViewModels.Ai;

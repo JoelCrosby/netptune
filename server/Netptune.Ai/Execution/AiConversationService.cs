@@ -5,12 +5,15 @@ using System.Text.Json;
 using Microsoft.Extensions.Options;
 
 using Netptune.Ai.Configuration;
+using Netptune.Ai.Providers;
+using Netptune.Ai.Tools;
 using Netptune.Ai.Web;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Ai;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests.Ai;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;

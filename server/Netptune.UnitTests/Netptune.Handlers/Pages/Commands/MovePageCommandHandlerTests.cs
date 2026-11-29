@@ -10,6 +10,7 @@ using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -51,7 +52,9 @@ public class MovePageCommandHandlerTests
             .GetViewModel(PageId, WorkspaceId, UserId, Arg.Any<CancellationToken>())
             .Returns(new PageViewModel { Id = PageId, Title = "RFC-014", Slug = "rfc-014" });
 
-        Handler = new MovePageCommandHandler(UnitOfWork, Identity, Activity, EventPublisher);
+        var searchIndex = new PageSearchIndex(UnitOfWork, EventPublisher);
+
+        Handler = new MovePageCommandHandler(UnitOfWork, Identity, Activity, searchIndex);
     }
 
     [Fact]

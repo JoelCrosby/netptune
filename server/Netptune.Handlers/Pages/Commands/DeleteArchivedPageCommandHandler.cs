@@ -1,11 +1,12 @@
 using Mediator;
 
-using Netptune.Core.Cache;
 using Netptune.Core.Enums;
+using Netptune.Core.Localization;
 using Netptune.Core.Models.Search;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Pages.Commands;
@@ -16,22 +17,22 @@ public sealed class DeleteArchivedPageCommandHandler : IRequestHandler<DeleteArc
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
     private readonly IActivityLogger Activity;
     private readonly IEventPublisher EventPublisher;
+    private readonly IPagePermissions PagePermissions;
 
     public DeleteArchivedPageCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IEventPublisher eventPublisher,
+        IPagePermissions pagePermissions)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
-        PermissionCache = permissionCache;
         Activity = activity;
         EventPublisher = eventPublisher;
+        PagePermissions = pagePermissions;
     }
 
     public async ValueTask<ClientResponse> Handle(DeleteArchivedPageCommand request, CancellationToken cancellationToken)
@@ -46,7 +47,7 @@ public sealed class DeleteArchivedPageCommandHandler : IRequestHandler<DeleteArc
             return ClientResponse.NotFound;
         }
 
-        var rights = await PagePermissions.GetArchiveRights(PermissionCache, Identity, userId, workspaceKey);
+        var rights = await PagePermissions.GetArchiveRights(userId, workspaceKey);
         var isOwnPage = page.CreatedByUserId == userId;
         var mayDeleteRoot = rights.Any || (rights.Own && isOwnPage);
 
@@ -63,7 +64,7 @@ public sealed class DeleteArchivedPageCommandHandler : IRequestHandler<DeleteArc
 
             if (holdsOthersPages)
             {
-                return ClientResponse.Failed(PagePermissions.OthersPagesInsideMessage);
+                return ClientResponse.Failed(AppText.ErrorPagesInsideCreatedOtherPeopleOnlyThey);
             }
         }
 

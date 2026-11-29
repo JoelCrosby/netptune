@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 using FluentAssertions;
@@ -13,7 +12,7 @@ using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Notifications;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

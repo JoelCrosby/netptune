@@ -2,7 +2,7 @@ using FluentAssertions;
 
 using Netptune.Ai.Tools;
 using Netptune.Core.Localization;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 
 using Xunit;
 

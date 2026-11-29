@@ -3,16 +3,17 @@ using System.Text.Json.Nodes;
 
 using Mediator;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution;
+using Netptune.Ai.Execution.ChangeHandlers;
 
 using Netptune.Core.Authorization;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Models.ProjectTasks;
 using Netptune.Core.Requests;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.ProjectTasks;
-using Netptune.Core.ViewModels.Statuses;
 using Netptune.Handlers.BoardGroups.Queries;
 using Netptune.Handlers.Statuses.Queries;
 using Netptune.Handlers.Tasks.Queries;

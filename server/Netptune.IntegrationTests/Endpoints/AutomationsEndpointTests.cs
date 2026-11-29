@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -19,7 +18,7 @@ using Netptune.Core.ViewModels.Projects;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.ServiceAccounts;
 using Netptune.Core.ViewModels.Statuses;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

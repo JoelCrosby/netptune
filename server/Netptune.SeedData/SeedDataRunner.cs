@@ -3,8 +3,8 @@ using System.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 
 using Netptune.Core.Authorization;
-using Netptune.Entities;
-using Netptune.Entities.Contexts;
+using Netptune.Data;
+using Netptune.Data.Contexts;
 
 namespace Netptune.SeedData;
 

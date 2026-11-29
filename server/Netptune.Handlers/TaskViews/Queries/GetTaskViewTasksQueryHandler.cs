@@ -5,22 +5,12 @@ using Mediator;
 using Netptune.Core.Encoding;
 using Netptune.Core.Localization;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Query.Views;
 
 namespace Netptune.Handlers.TaskViews.Queries;
-
-public sealed record GetTaskViewTasksRequest
-{
-    public int? Page { get; init; }
-
-    public int? PageSize { get; init; }
-
-    public string? SortBy { get; init; }
-
-    public string? SortDirection { get; init; }
-}
 
 public sealed record GetTaskViewTasksQuery(string Slug, GetTaskViewTasksRequest Request) : IRequest<ClientResponse<TaskViewResultViewModel>>;
 

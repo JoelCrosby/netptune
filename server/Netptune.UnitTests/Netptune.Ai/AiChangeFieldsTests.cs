@@ -1,5 +1,7 @@
 using FluentAssertions;
 
+using Netptune.Ai.Execution;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Services.Ai;
 
 using Xunit;

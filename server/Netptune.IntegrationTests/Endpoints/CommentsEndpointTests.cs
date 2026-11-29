@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -12,7 +11,7 @@ using Netptune.Core.Events;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Comments;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

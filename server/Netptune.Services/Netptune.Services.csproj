@@ -5,6 +5,7 @@
 
   <ItemGroup>
     <PackageReference Include="AngleSharp" />
+    <PackageReference Include="Microsoft.Security.AntiSSRF" />
   </ItemGroup>
 
   <ItemGroup>

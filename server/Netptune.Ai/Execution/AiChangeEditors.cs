@@ -1,8 +1,8 @@
 using System.Text.Json;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Ai.Tools;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 
 namespace Netptune.Ai.Execution;
 

@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 
+using Netptune.Ai.Providers;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 
 namespace Netptune.IntegrationTests.TestServices;
 

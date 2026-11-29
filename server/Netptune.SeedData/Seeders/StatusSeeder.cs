@@ -1,5 +1,5 @@
 using Netptune.Core.Statuses;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.SeedData.Seeders;
 

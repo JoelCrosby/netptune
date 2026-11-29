@@ -4,7 +4,6 @@ using Netptune.Core.Entities;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Options;
 using Netptune.Core.Onboarding.Templates;
-using Netptune.Core.Relationships;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Storage;

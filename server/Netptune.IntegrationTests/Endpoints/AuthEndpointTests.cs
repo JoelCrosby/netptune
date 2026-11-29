@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -13,12 +12,10 @@ using Netptune.Core.Localization;
 using Netptune.Core.Models.Authentication;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 
 using Xunit;
-
-using WorkspaceInviteEntity = Netptune.Core.Relationships.WorkspaceInvite;
 
 namespace Netptune.IntegrationTests.Endpoints;
 
@@ -632,7 +629,7 @@ public sealed class AuthEndpointTests
 
         response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
 
-        var result = await response.Content.ReadFromJsonAsync<WorkspaceInvite>();
+        var result = await response.Content.ReadFromJsonAsync<ValidatedWorkspaceInvite>();
 
         result!.Email.Should().Be(email);
         result.Code.Should().Be(code);
@@ -740,7 +737,7 @@ public sealed class AuthEndpointTests
         return await context.Users.AnyAsync(user => user.Email == email, cancellationToken);
     }
 
-    private async Task<WorkspaceInviteEntity> GetInvite(string code, CancellationToken cancellationToken)
+    private async Task<WorkspaceInvite> GetInvite(string code, CancellationToken cancellationToken)
     {
         using var scope = Fixture.CreateScope();
 

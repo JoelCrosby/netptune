@@ -2,15 +2,15 @@ using Dapper;
 
 using Microsoft.EntityFrameworkCore;
 
+using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Automations;
-using Netptune.Core.Relationships;
 using Netptune.Core.Repositories;
 using Netptune.Core.Repositories.Common;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Relations;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 using Netptune.Repositories.RowMaps;
 using Netptune.Repositories.Sql;

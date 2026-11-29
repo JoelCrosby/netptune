@@ -6,11 +6,13 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pins;
 using Netptune.Handlers.Pins.Commands;
+using Netptune.Services.Pins;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -59,7 +61,10 @@ public class CreateTaskPinCommandHandlerTests
 
         TaskPins.AddAsync(Arg.Any<TaskPin>(), Arg.Any<CancellationToken>()).Returns(call => call.Arg<TaskPin>());
 
-        Handler = new CreateTaskPinCommandHandler(UnitOfWork, TaskPins, Identity, PermissionCache);
+        var pinsPermissions = new PinsPermissions(PermissionCache);
+        var projection = new PinnedTaskProjection(UnitOfWork);
+
+        Handler = new CreateTaskPinCommandHandler(UnitOfWork, TaskPins, Identity, pinsPermissions, projection);
     }
 
     [Fact]

@@ -8,6 +8,7 @@ using Netptune.Core.Preferences;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
+using Netptune.Services.Preferences;
 
 namespace Netptune.Handlers.UserPreferences.Commands;
 

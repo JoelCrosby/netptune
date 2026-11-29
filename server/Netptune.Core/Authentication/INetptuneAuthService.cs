@@ -34,7 +34,7 @@ public interface INetptuneAuthService
 
     Task<CurrentUserResponse?> CurrentUser();
 
-    Task<WorkspaceInvite?> ValidateInviteCode(string code);
+    Task<ValidatedWorkspaceInvite?> ValidateInviteCode(string code);
 
     Task<LoginMethods> GetLoginMethods();
 }

@@ -17,21 +17,6 @@ using Netptune.Query.Views;
 
 namespace Netptune.Handlers.TaskViews.Commands;
 
-public sealed record SaveTaskViewRequest
-{
-    public int? Id { get; init; }
-
-    public required string Name { get; init; }
-
-    public string? Description { get; init; }
-
-    public string? Icon { get; init; }
-
-    public bool IsShared { get; init; }
-
-    public required TaskViewDefinition Definition { get; init; }
-}
-
 public sealed record SaveTaskViewCommand(SaveTaskViewRequest Request) : IRequest<ClientResponse<TaskViewViewModel>>;
 
 public sealed class SaveTaskViewCommandHandler : IRequestHandler<SaveTaskViewCommand, ClientResponse<TaskViewViewModel>>

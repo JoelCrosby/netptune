@@ -5,6 +5,7 @@ using Mediator;
 using Microsoft.AspNetCore.Mvc;
 
 using Netptune.Core.Preferences;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Handlers.UserPreferences.Commands;
 using Netptune.Handlers.UserPreferences.Queries;

@@ -1,7 +1,6 @@
 using Netptune.Core.Entities;
 using Netptune.Core.Models.Authentication;
 using Netptune.Core.Models.Automations;
-using Netptune.Core.Relationships;
 using Netptune.Core.Repositories.Common;
 using Netptune.Core.ViewModels.ServiceAccounts;
 

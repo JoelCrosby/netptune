@@ -10,7 +10,6 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Automations;
 using Netptune.Core.Models.ProjectTasks;
-using Netptune.Core.Relationships;
 using Netptune.Core.Services.ProjectTasks;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.ProjectTasks;

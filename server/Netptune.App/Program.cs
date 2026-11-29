@@ -11,7 +11,7 @@ using Netptune.Automation.Actions;
 using Netptune.Cache;
 using Netptune.Core.Extensions;
 using Netptune.Core.Preferences;
-using Netptune.Entities.Configuration;
+using Netptune.Data.Configuration;
 using Netptune.Events;
 using Netptune.Export;
 using Netptune.Handlers;
@@ -102,7 +102,7 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString, name: "redis", tags: ["ready"]);
 
 builder.Services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
-builder.Services.AddNetptuneEntities(options => options.ConnectionString = connectionString);
+builder.Services.AddNetptuneData(options => options.ConnectionString = connectionString);
 
 builder.Services.AddNetptuneServices(options =>
 {

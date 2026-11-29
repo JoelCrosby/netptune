@@ -1,14 +1,15 @@
 using Mediator;
 
+using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events.Relations;
 using Netptune.Core.Localization;
 using Netptune.Core.Relations;
-using Netptune.Core.Relationships;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Relations;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Relations;
 
@@ -22,17 +23,20 @@ public sealed class CreateTaskRelationCommandHandler : IRequestHandler<CreateTas
     private readonly IIdentityService Identity;
     private readonly IActivityLogger Activity;
     private readonly IEventPublisher EventPublisher;
+    private readonly ITaskRelationRules TaskRelationRules;
 
     public CreateTaskRelationCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IEventPublisher eventPublisher,
+        ITaskRelationRules taskRelationRules)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
         EventPublisher = eventPublisher;
+        TaskRelationRules = taskRelationRules;
     }
 
     public async ValueTask<ClientResponse<TaskRelationViewModel>> Handle(CreateTaskRelationCommand request, CancellationToken cancellationToken)
@@ -69,7 +73,7 @@ public sealed class CreateTaskRelationCommandHandler : IRequestHandler<CreateTas
 
         var response = await UnitOfWork.Transaction(async () =>
         {
-            var violation = await TaskRelationRules.FindViolation(UnitOfWork, relationType, source, target, cancellationToken);
+            var violation = await TaskRelationRules.FindViolation(relationType, source, target, cancellationToken);
 
             if (violation is not null)
             {

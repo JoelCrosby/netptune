@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 
 using Netptune.Ai.Configuration;
 using Netptune.Ai.Providers;
+using Netptune.Ai.Tools;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events;
@@ -16,7 +17,6 @@ using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Ai;
-using Netptune.Handlers.Ai;
 
 namespace Netptune.Ai.Execution.Reviews;
 
@@ -40,6 +40,7 @@ public sealed class AiReviewer : IAiReviewer
     private readonly IAiCredentialResolver Credentials;
     private readonly AiOptions Options;
     private readonly ILogger<AiReviewer> Logger;
+    private readonly IAiUsageRecorder AiUsageRecorder;
 
     public AiReviewer(
         INetptuneUnitOfWork unitOfWork,
@@ -51,7 +52,8 @@ public sealed class AiReviewer : IAiReviewer
         IEnumerable<IAiReviewSubject> subjects,
         IAiCredentialResolver credentials,
         IOptions<AiOptions> options,
-        ILogger<AiReviewer> logger)
+        ILogger<AiReviewer> logger,
+        IAiUsageRecorder aiUsageRecorder)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
@@ -63,6 +65,7 @@ public sealed class AiReviewer : IAiReviewer
         Credentials = credentials;
         Options = options.Value;
         Logger = logger;
+        AiUsageRecorder = aiUsageRecorder;
     }
 
     public async IAsyncEnumerable<AiReviewStreamEvent> Review(
@@ -654,7 +657,7 @@ public sealed class AiReviewer : IAiReviewer
 
         var usage = SumUsage(turns);
 
-        await AiUsageRecorder.Record(UnitOfWork, origin, credential, model, usage, CancellationToken.None);
+        await AiUsageRecorder.Record(origin, credential, model, usage, CancellationToken.None);
         await Credentials.MarkUsed(credential, CancellationToken.None);
         await UnitOfWork.CompleteAsync(CancellationToken.None);
     }

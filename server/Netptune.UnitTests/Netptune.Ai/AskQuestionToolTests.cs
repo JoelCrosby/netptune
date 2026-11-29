@@ -5,7 +5,7 @@ using FluentAssertions;
 using Netptune.Ai.Execution;
 using Netptune.Ai.Tools;
 using Netptune.Core.Enums;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 
 using Xunit;
 

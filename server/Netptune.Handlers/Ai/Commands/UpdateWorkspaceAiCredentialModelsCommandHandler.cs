@@ -1,10 +1,12 @@
 using Mediator;
 
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Requests.Ai;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
+using Netptune.Services.Ai;
 
 namespace Netptune.Handlers.Ai.Commands;
 

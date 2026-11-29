@@ -4,8 +4,10 @@ using System.Text.Json.Nodes;
 
 using Mediator;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Handlers.Users.Queries;

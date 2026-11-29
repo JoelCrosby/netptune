@@ -2,10 +2,12 @@ using System.Text.Json;
 
 using Mediator;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Authorization;
 using Netptune.Core.Encoding;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Requests;
 using Netptune.Core.Services.Ai;
 using Netptune.Handlers.Statuses.Queries;

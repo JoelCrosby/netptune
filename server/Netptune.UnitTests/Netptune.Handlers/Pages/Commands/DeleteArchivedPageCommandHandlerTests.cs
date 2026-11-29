@@ -3,6 +3,7 @@ using FluentAssertions;
 using Netptune.Core.Authorization;
 using Netptune.Core.Cache;
 using Netptune.Core.Entities;
+using Netptune.Core.Localization;
 using Netptune.Core.Models;
 using Netptune.Core.Models.Activity;
 using Netptune.Core.Models.Search;
@@ -10,8 +11,8 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.Pages;
 using Netptune.Handlers.Pages.Commands;
+using Netptune.Services.Pages;
 
 using NSubstitute;
 
@@ -46,7 +47,9 @@ public class DeleteArchivedPageCommandHandlerTests
 
         GrantMember([NetptunePermissions.Pages.Delete]);
 
-        Handler = new DeleteArchivedPageCommandHandler(UnitOfWork, Identity, PermissionCache, Activity, EventPublisher);
+        var pagePermissions = new PagePermissions(PermissionCache, Identity);
+
+        Handler = new DeleteArchivedPageCommandHandler(UnitOfWork, Identity, Activity, EventPublisher, pagePermissions);
     }
 
     [Fact]
@@ -93,7 +96,7 @@ public class DeleteArchivedPageCommandHandlerTests
         var result = await Send();
 
         result.IsSuccess.Should().BeFalse();
-        result.Message.Should().Be(PagePermissions.OthersPagesInsideMessage);
+        result.Message.Should().Be(AppText.ErrorPagesInsideCreatedOtherPeopleOnlyThey);
         await UnitOfWork.Pages.DidNotReceive().DeleteArchived(Arg.Any<IReadOnlyCollection<int>>(), Arg.Any<int>(), Arg.Any<CancellationToken>());
     }
 
@@ -131,7 +134,7 @@ public class DeleteArchivedPageCommandHandlerTests
 
         var result = await Send();
 
-        result.Message.Should().Be(PagePermissions.OthersPagesInsideMessage);
+        result.Message.Should().Be(AppText.ErrorPagesInsideCreatedOtherPeopleOnlyThey);
         await UnitOfWork.Pages.DidNotReceive().DeleteArchived(Arg.Any<IReadOnlyCollection<int>>(), Arg.Any<int>(), Arg.Any<CancellationToken>());
     }
 

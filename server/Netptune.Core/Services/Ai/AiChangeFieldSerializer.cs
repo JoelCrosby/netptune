@@ -1,5 +1,6 @@
 using System.Text.Json;
 
+using Netptune.Core.Models.Ai;
 using Netptune.Core.ViewModels.Ai;
 
 namespace Netptune.Core.Services.Ai;

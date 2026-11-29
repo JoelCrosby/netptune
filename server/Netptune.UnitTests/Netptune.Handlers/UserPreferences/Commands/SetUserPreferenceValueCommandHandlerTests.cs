@@ -7,8 +7,8 @@ using Netptune.Core.Enums;
 using Netptune.Core.Preferences;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.UserPreferences;
 using Netptune.Handlers.UserPreferences.Commands;
+using Netptune.Services.Preferences;
 
 using NSubstitute;
 

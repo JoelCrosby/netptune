@@ -5,29 +5,16 @@ using Mediator;
 using Netptune.Core.Encoding;
 using Netptune.Core.Entities;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.Ai;
 using Netptune.Transfer.Mapping;
 using Netptune.Transfer.Repositories;
 using Netptune.Transfer.Services;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record ImproveImportMappingResult
-{
-    public required ImportMappingModel Mapping { get; init; }
-
-    public int DiscardedBindings { get; init; }
-
-    public IReadOnlyList<string> DiscardReasons { get; init; } = [];
-
-    public string? Notes { get; init; }
-
-    public bool UsedDataSampling { get; init; }
-}
 
 public sealed record ImproveImportMappingCommand(Guid PublicId) : IRequest<ClientResponse<ImproveImportMappingResult>>;
 
@@ -42,6 +29,7 @@ public sealed class ImproveImportMappingCommandHandler
     private readonly IAiCredentialProtector Protector;
     private readonly IAiSpendService Spend;
     private readonly IAiCredentialResolver Credentials;
+    private readonly IAiUsageRecorder AiUsageRecorder;
 
     public ImproveImportMappingCommandHandler(
         INetptuneUnitOfWork unitOfWork,
@@ -51,7 +39,8 @@ public sealed class ImproveImportMappingCommandHandler
         IAiCredentialProtector protector,
         IAiSpendService spend,
         IImportSessionRepository importSessions,
-        IAiCredentialResolver credentials)
+        IAiCredentialResolver credentials,
+        IAiUsageRecorder aiUsageRecorder)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
@@ -61,6 +50,7 @@ public sealed class ImproveImportMappingCommandHandler
         Spend = spend;
         ImportSessions = importSessions;
         Credentials = credentials;
+        AiUsageRecorder = aiUsageRecorder;
     }
 
     public async ValueTask<ClientResponse<ImproveImportMappingResult>> Handle(
@@ -122,7 +112,7 @@ public sealed class ImproveImportMappingCommandHandler
         var origin = new AiUsageOrigin(workspaceId, userId, AiUsagePurposes.ImportMapping);
 
         // Booked whatever came back: the tokens were spent either way.
-        await AiUsageRecorder.Record(UnitOfWork, origin, credential, suggestion.Model, suggestion.Usage, cancellationToken);
+        await AiUsageRecorder.Record(origin, credential, suggestion.Model, suggestion.Usage, cancellationToken);
         await Credentials.MarkUsed(credential, cancellationToken);
         await UnitOfWork.CompleteAsync(cancellationToken);
 

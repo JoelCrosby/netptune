@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Netptune.Core.Localization;
 using Netptune.Core.SourceControl;
 using Netptune.Core.SourceControl.Checks;
+using Netptune.SourceControl.Credentials;
 using Netptune.SourceControl.Providers.AzureDevOps.Dtos;
 
 namespace Netptune.SourceControl.Providers.AzureDevOps;

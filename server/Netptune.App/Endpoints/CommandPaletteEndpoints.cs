@@ -1,6 +1,6 @@
 using Mediator;
 
-using Netptune.Core.Preferences;
+using Netptune.Core.Requests;
 using Netptune.Handlers.CommandPalette.Commands;
 using Netptune.Handlers.CommandPalette.Queries;
 

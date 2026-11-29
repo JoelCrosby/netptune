@@ -10,6 +10,7 @@ using Netptune.Transfer.Definitions;
 using Netptune.Transfer.Entities;
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Repositories;
+using Netptune.Transfer.Requests;
 
 using NSubstitute;
 

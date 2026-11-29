@@ -6,6 +6,7 @@ using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
+using Netptune.Activity.Realtime;
 using Netptune.Activity.Services;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
@@ -14,7 +15,7 @@ using Netptune.Core.Models.Activity;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.Services.Realtime;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Services.Notifications;
 
 namespace Netptune.Activity.Handlers;

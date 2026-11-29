@@ -17,17 +17,20 @@ public sealed class GetAiChangeSetQueryHandler
     private readonly IIdentityService Identity;
     private readonly IAiUndoCatalog UndoCatalog;
     private readonly IAiChangeEditCatalog EditCatalog;
+    private readonly IAiChangeRouteIdReader AiChangeRouteIdReader;
 
     public GetAiChangeSetQueryHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IAiUndoCatalog undoCatalog,
-        IAiChangeEditCatalog editCatalog)
+        IAiChangeEditCatalog editCatalog,
+        IAiChangeRouteIdReader aiChangeRouteIdReader)
     {
         UndoCatalog = undoCatalog;
         EditCatalog = editCatalog;
         UnitOfWork = unitOfWork;
         Identity = identity;
+        AiChangeRouteIdReader = aiChangeRouteIdReader;
     }
 
     public async ValueTask<ClientResponse<AiChangeSetViewModel>> Handle(
@@ -48,7 +51,7 @@ public sealed class GetAiChangeSetQueryHandler
         }
 
         var changes = await UnitOfWork.AiChangeSets.GetChanges(changeSet.Id, cancellationToken);
-        var routeIds = await AiChangeRouteIdReader.Read(UnitOfWork, changes, cancellationToken);
+        var routeIds = await AiChangeRouteIdReader.Read(changes, cancellationToken);
         var model = AiChangeSetMapper.ToViewModel(changeSet, changes, routeIds, UndoCatalog, EditCatalog);
 
         return ClientResponse<AiChangeSetViewModel>.Success(model);

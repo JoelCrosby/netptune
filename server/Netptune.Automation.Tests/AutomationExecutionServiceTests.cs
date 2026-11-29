@@ -14,8 +14,7 @@ using Netptune.Core.Events.Tasks;
 using Netptune.Core.Meta;
 using Netptune.Core.Models.Automations;
 using Netptune.Core.Models.ProjectTasks;
-using Netptune.Core.Relationships;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

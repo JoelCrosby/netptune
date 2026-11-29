@@ -10,18 +10,10 @@ using Netptune.Core.UnitOfWork;
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Mapping;
 using Netptune.Transfer.Repositories;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.Services;
 
 namespace Netptune.Handlers.Transfer.Commands;
-
-public sealed record InspectImportSessionRequest
-{
-    public string? Delimiter { get; init; }
-
-    public bool? HasHeaderRow { get; init; }
-
-    public string? SelectedSheet { get; init; }
-}
 
 public sealed record InspectImportSessionCommand(Guid PublicId, InspectImportSessionRequest? Request)
     : IRequest<ClientResponse<ImportSourceProfile>>;

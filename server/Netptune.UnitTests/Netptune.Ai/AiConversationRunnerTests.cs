@@ -6,12 +6,12 @@ using Microsoft.Extensions.Options;
 
 using Netptune.Ai.Configuration;
 using Netptune.Ai.Execution;
+using Netptune.Ai.Providers;
 using Netptune.Ai.Tools;
 using Netptune.Core.Authorization;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 
 using NSubstitute;
 

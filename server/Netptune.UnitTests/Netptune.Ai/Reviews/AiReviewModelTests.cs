@@ -4,7 +4,7 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
 using Netptune.Core.ViewModels.Ai;
-using Netptune.Handlers.Ai.Commands;
+using Netptune.Services.Ai;
 
 using Xunit;
 

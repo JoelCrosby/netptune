@@ -2,6 +2,7 @@ using Mediator;
 
 using Netptune.App.Utility;
 using Netptune.Core.Authorization;
+using Netptune.Core.Requests;
 using Netptune.Handlers.TaskViews.Commands;
 using Netptune.Handlers.TaskViews.Queries;
 using Netptune.Query.Views;

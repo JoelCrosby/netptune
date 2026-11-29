@@ -1,4 +1,4 @@
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 
 namespace Netptune.Core.Requests.Ai;
 

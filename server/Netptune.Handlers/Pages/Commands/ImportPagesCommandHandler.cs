@@ -9,6 +9,7 @@ using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 
@@ -22,17 +23,20 @@ public sealed class ImportPagesCommandHandler : IRequestHandler<ImportPagesComma
     private readonly IIdentityService Identity;
     private readonly IActivityLogger Activity;
     private readonly IEventPublisher EventPublisher;
+    private readonly IPagePlacement PagePlacement;
 
     public ImportPagesCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IEventPublisher eventPublisher,
+        IPagePlacement pagePlacement)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
         EventPublisher = eventPublisher;
+        PagePlacement = pagePlacement;
     }
 
     public async ValueTask<ClientResponse<ImportPagesResultViewModel>> Handle(ImportPagesCommand request, CancellationToken cancellationToken)
@@ -53,7 +57,7 @@ public sealed class ImportPagesCommandHandler : IRequestHandler<ImportPagesComma
         var workspaceId = await Identity.GetWorkspaceId();
         var userId = Identity.GetCurrentUserId();
         var placementRequest = new PagePlacementRequest(request.Request.ParentId, request.Request.ProjectId, workspaceId);
-        var placement = await PagePlacement.Resolve(UnitOfWork, placementRequest, cancellationToken);
+        var placement = await PagePlacement.Resolve(placementRequest, cancellationToken);
 
         if (placement.Error is not null)
         {
@@ -162,7 +166,7 @@ public sealed class ImportPagesCommandHandler : IRequestHandler<ImportPagesComma
             UserId = userId,
         };
 
-        return PageVersionRecorder.ToVersion(snapshot, DateTime.UtcNow);
+        return snapshot.ToVersion(DateTime.UtcNow);
     }
 
     private sealed record ImportOrigin

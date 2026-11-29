@@ -2,10 +2,10 @@ using System.Text.Json;
 
 using FluentAssertions;
 
+using Netptune.Ai.Execution;
 using Netptune.Ai.Execution.Reviews;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 
 using Xunit;
 

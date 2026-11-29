@@ -8,7 +8,6 @@ using Netptune.Core.Enums;
 using Netptune.Core.Events;
 using Netptune.Core.Models.Automations;
 using Netptune.Core.Relations;
-using Netptune.Core.Relationships;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 

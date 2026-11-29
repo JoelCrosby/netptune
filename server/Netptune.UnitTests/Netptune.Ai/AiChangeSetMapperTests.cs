@@ -1,6 +1,8 @@
 using FluentAssertions;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Entities;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.Ai;
 

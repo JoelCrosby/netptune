@@ -3,7 +3,6 @@ using System.Runtime.InteropServices;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Relations;
-using Netptune.Core.Relationships;
 using Netptune.Core.UnitOfWork;
 using Netptune.Transfer.Entities;
 using Netptune.Transfer.Enums;

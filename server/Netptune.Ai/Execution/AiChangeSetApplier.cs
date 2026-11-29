@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
+using Netptune.Ai.Tools;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;

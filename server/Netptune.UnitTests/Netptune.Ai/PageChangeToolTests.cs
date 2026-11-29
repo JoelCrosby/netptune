@@ -5,12 +5,12 @@ using FluentAssertions;
 using Mediator;
 
 using Netptune.Ai.Execution;
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Ai.Tools;
 using Netptune.Core.Authorization;
 using Netptune.Core.Enums;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.Responses.Common;
-using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.Pages;
 using Netptune.Core.ViewModels.Tags;
 using Netptune.Handlers.Pages.Queries;

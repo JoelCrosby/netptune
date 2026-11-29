@@ -4,12 +4,11 @@ using FluentAssertions;
 
 using Mediator;
 
-using Netptune.Ai.Execution.Handlers;
+using Netptune.Ai.Execution.ChangeHandlers;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
-using Netptune.Core.Services.Ai;
 using Netptune.Core.ViewModels.Boards;
 using Netptune.Handlers.BoardGroups.Commands;
 using Netptune.Handlers.BoardGroups.Queries;

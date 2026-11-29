@@ -1,8 +1,8 @@
 using System.Text.Json;
 
+using Netptune.Ai.Execution;
 using Netptune.Core.Authorization;
 using Netptune.Core.Models.Ai;
-using Netptune.Core.Services.Ai;
 
 namespace Netptune.Ai.Tools;
 

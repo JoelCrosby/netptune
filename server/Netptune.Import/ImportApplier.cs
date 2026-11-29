@@ -9,7 +9,6 @@ using Netptune.Core.Events.Sprints;
 using Netptune.Core.Events.Tasks;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Search;
-using Netptune.Core.Relationships;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
 using Netptune.Core.UnitOfWork;

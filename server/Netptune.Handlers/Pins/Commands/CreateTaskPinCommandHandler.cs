@@ -1,25 +1,18 @@
 using Mediator;
 
-using Netptune.Core.Cache;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Pins;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Pins;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pins;
 
 namespace Netptune.Handlers.Pins.Commands;
-
-public sealed record CreateTaskPinRequest
-{
-    public required int TaskId { get; init; }
-
-    public required TaskPinScope Scope { get; init; }
-
-    public int? ScopeEntityId { get; init; }
-}
 
 public sealed record CreateTaskPinCommand(CreateTaskPinRequest Request) : IRequest<ClientResponse<TaskPinViewModel>>;
 
@@ -28,18 +21,21 @@ public sealed class CreateTaskPinCommandHandler : IRequestHandler<CreateTaskPinC
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly ITaskPinRepository TaskPins;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
+    private readonly IPinsPermissions PinsPermissions;
+    private readonly IPinnedTaskProjection PinnedTaskProjection;
 
     public CreateTaskPinCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         ITaskPinRepository taskPins,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache)
+        IPinsPermissions pinsPermissions,
+        IPinnedTaskProjection pinnedTaskProjection)
     {
         UnitOfWork = unitOfWork;
         TaskPins = taskPins;
         Identity = identity;
-        PermissionCache = permissionCache;
+        PinsPermissions = pinsPermissions;
+        PinnedTaskProjection = pinnedTaskProjection;
     }
 
     public async ValueTask<ClientResponse<TaskPinViewModel>> Handle(CreateTaskPinCommand request, CancellationToken cancellationToken)
@@ -75,7 +71,7 @@ public sealed class CreateTaskPinCommandHandler : IRequestHandler<CreateTaskPinC
         }
 
         var workspaceKey = Identity.TryGetWorkspaceKey();
-        var canWrite = await PinsPermissions.CanWrite(PermissionCache, userId, workspaceKey, input.Scope);
+        var canWrite = await PinsPermissions.CanWrite(userId, workspaceKey, input.Scope);
 
         if (!canWrite)
         {
@@ -86,8 +82,8 @@ public sealed class CreateTaskPinCommandHandler : IRequestHandler<CreateTaskPinC
 
         await UnitOfWork.CompleteAsync(cancellationToken);
 
-        var rights = await PinsPermissions.GetWriteRights(PermissionCache, userId, workspaceKey);
-        var names = await PinnedTaskProjection.ResolveScopeNames(UnitOfWork, [pin], workspaceId, cancellationToken);
+        var rights = await PinsPermissions.GetWriteRights(userId, workspaceKey);
+        var names = await PinnedTaskProjection.ResolveScopeNames([pin], workspaceId, cancellationToken);
         var scope = new PinProjectionScope
         {
             WorkspaceId = workspaceId,

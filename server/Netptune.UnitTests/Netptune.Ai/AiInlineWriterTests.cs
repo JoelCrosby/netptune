@@ -6,11 +6,12 @@ using Microsoft.Extensions.Options;
 
 using Netptune.Ai.Configuration;
 using Netptune.Ai.Execution;
+using Netptune.Ai.Providers;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
+using Netptune.Core.Enums;
 using Netptune.Core.Localization;
 using Netptune.Core.Models;
-using Netptune.Core.Enums;
 using Netptune.Core.Models.Ai;
 using Netptune.Core.Requests.Ai;
 using Netptune.Core.Services;
@@ -18,6 +19,7 @@ using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Users;
+using Netptune.Services.Ai;
 
 using NSubstitute;
 
@@ -94,7 +96,16 @@ public class AiInlineWriterTests
 
         var credentials = new AiCredentialResolver(UnitOfWork, Protector, Options.Create(new AiOptions()));
 
-        Writer = new AiInlineWriter(UnitOfWork, Identity, Protector, Spend, ProviderFactory, credentials);
+        var usageRecorder = new AiUsageRecorder(UnitOfWork);
+
+        Writer = new AiInlineWriter(
+            UnitOfWork,
+            Identity,
+            Protector,
+            Spend,
+            ProviderFactory,
+            credentials,
+            usageRecorder);
     }
 
     [Fact]

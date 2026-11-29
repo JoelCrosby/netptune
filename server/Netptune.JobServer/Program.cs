@@ -2,7 +2,7 @@ using Netptune.Automation;
 using Netptune.Cache;
 using Netptune.Core.Events;
 using Netptune.Core.Extensions;
-using Netptune.Entities.Configuration;
+using Netptune.Data.Configuration;
 using Netptune.Events;
 using Netptune.Export;
 using Netptune.Import;
@@ -12,8 +12,8 @@ using Netptune.Repositories.Configuration;
 using Netptune.Search;
 using Netptune.ServiceDefaults;
 using Netptune.ServiceDefaults.Middleware;
-using Netptune.SourceControl.Configuration;
 using Netptune.Services.Configuration;
+using Netptune.SourceControl.Configuration;
 using Netptune.Storage;
 using Netptune.Transfer;
 
@@ -30,7 +30,7 @@ builder.AddNetptuneCache(options =>
 });
 
 builder.Services.AddNetptuneRepository(options => options.ConnectionString = connectionString);
-builder.Services.AddNetptuneEntities(options => options.ConnectionString = connectionString);
+builder.Services.AddNetptuneData(options => options.ConnectionString = connectionString);
 builder.Services.AddNetptuneEventRecording();
 builder.Services.AddNetptuneNotifications();
 builder.Services.AddNetptuneBackgroundIdentity();

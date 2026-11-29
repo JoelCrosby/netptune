@@ -3,7 +3,7 @@ using Mediator;
 using Netptune.App.Configuration;
 using Netptune.Core.SourceControl;
 using Netptune.Core.SourceControl.Webhooks;
-using Netptune.Handlers.SourceControl.Webhooks;
+using Netptune.Handlers.SourceControl.Commands;
 
 namespace Netptune.App.Endpoints;
 

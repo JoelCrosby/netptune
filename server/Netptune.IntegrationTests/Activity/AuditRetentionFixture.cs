@@ -8,8 +8,8 @@ using Netptune.Core.Responses;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Storage;
-using Netptune.Entities.Configuration;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Configuration;
+using Netptune.Data.Contexts;
 
 using Testcontainers.PostgreSql;
 
@@ -41,7 +41,7 @@ public sealed class AuditRetentionFixture : IAsyncLifetime
         var services = new ServiceCollection();
 
         services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Warning));
-        services.AddNetptuneEntities(options => options.ConnectionString = DbContainer.GetConnectionString());
+        services.AddNetptuneData(options => options.ConnectionString = DbContainer.GetConnectionString());
         services.AddSingleton<IStorageService>(Storage);
 
         Provider = services.BuildServiceProvider();

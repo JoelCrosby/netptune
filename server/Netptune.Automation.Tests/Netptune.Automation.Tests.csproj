@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Netptune.Automation\Netptune.Automation.csproj" />
-    <ProjectReference Include="..\Netptune.Entities\Netptune.Entities.csproj" />
+    <ProjectReference Include="..\Netptune.Data\Netptune.Data.csproj" />
     <ProjectReference Include="..\Netptune.Repositories\Netptune.Repositories.csproj" />
   </ItemGroup>
 

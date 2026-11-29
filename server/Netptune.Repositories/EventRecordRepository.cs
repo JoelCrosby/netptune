@@ -18,7 +18,7 @@ using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Activity;
 using Netptune.Core.ViewModels.Audit;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 using Netptune.Repositories.RowMaps;
 using Netptune.Repositories.Sql;

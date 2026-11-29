@@ -2,10 +2,12 @@ using Mediator;
 
 using Netptune.Core.Enums;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Pages;
 using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
+using Netptune.Core.Services.Pages;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pages;
 
@@ -18,18 +20,18 @@ public sealed class MovePageCommandHandler : IRequestHandler<MovePageCommand, Cl
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
     private readonly IActivityLogger Activity;
-    private readonly IEventPublisher EventPublisher;
+    private readonly IPageSearchIndex PageSearchIndex;
 
     public MovePageCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IActivityLogger activity,
-        IEventPublisher eventPublisher)
+        IPageSearchIndex pageSearchIndex)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Activity = activity;
-        EventPublisher = eventPublisher;
+        PageSearchIndex = pageSearchIndex;
     }
 
     public async ValueTask<ClientResponse<PageViewModel>> Handle(MovePageCommand request, CancellationToken cancellationToken)
@@ -89,7 +91,7 @@ public sealed class MovePageCommandHandler : IRequestHandler<MovePageCommand, Cl
         {
             var indexScope = new PageIndexScope(page.Id, workspaceId, workspaceKey);
 
-            await PageSearchIndex.IndexSubtree(UnitOfWork, EventPublisher, indexScope, cancellationToken);
+            await PageSearchIndex.IndexSubtree(indexScope, cancellationToken);
         }
 
         var viewModel = await UnitOfWork.Pages.GetViewModel(page.Id, workspaceId, userId, cancellationToken);

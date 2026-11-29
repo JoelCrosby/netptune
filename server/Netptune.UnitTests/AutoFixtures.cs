@@ -4,7 +4,6 @@ using AutoFixture.Dsl;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models.Activity;
-using Netptune.Core.Relationships;
 using Netptune.Core.ViewModels.Boards;
 using Netptune.Core.ViewModels.Projects;
 using Netptune.Core.ViewModels.ProjectTasks;

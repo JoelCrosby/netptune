@@ -3,6 +3,7 @@ using Mediator;
 using Netptune.Core.Enums;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Storage;
 using Netptune.Core.UnitOfWork;
 
 namespace Netptune.Handlers.Storage.Commands;
@@ -13,19 +14,25 @@ public sealed class RemoveBrandingImageCommandHandler : IRequestHandler<RemoveBr
 {
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
-    private readonly IStorageService Storage;
+    private readonly IBrandingSlots BrandingSlots;
+    private readonly IBrandingFileRelease BrandingFileRelease;
 
-    public RemoveBrandingImageCommandHandler(INetptuneUnitOfWork unitOfWork, IIdentityService identity, IStorageService storage)
+    public RemoveBrandingImageCommandHandler(
+        INetptuneUnitOfWork unitOfWork,
+        IIdentityService identity,
+        IBrandingSlots brandingSlots,
+        IBrandingFileRelease brandingFileRelease)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
-        Storage = storage;
+        BrandingSlots = brandingSlots;
+        BrandingFileRelease = brandingFileRelease;
     }
 
     public async ValueTask<ClientResponse> Handle(RemoveBrandingImageCommand request, CancellationToken cancellationToken)
     {
         var workspaceId = await Identity.GetWorkspaceId();
-        var slot = await BrandingSlots.Resolve(UnitOfWork, request.Target, request.TargetId, workspaceId, cancellationToken);
+        var slot = await BrandingSlots.Resolve(request.Target, request.TargetId, workspaceId, cancellationToken);
 
         if (slot is null)
         {
@@ -48,7 +55,7 @@ public sealed class RemoveBrandingImageCommandHandler : IRequestHandler<RemoveBr
 
         var userId = Identity.GetCurrentUserId();
 
-        await BrandingFileRelease.Release(UnitOfWork, Storage, file, userId, cancellationToken);
+        await BrandingFileRelease.Release(file, userId, cancellationToken);
 
         return ClientResponse.Success;
     }

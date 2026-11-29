@@ -5,7 +5,7 @@ using Netptune.Core.Enums;
 using Netptune.Core.Extensions;
 using Netptune.Core.Localization;
 using Netptune.Core.Models.Activity;
-using Netptune.Core.Relationships;
+using Netptune.Core.Models.Files;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
@@ -15,17 +15,6 @@ using Netptune.Core.ViewModels.Files;
 using Netptune.Storage;
 
 namespace Netptune.Handlers.Storage.Commands;
-
-public sealed record TaskFileUpload
-{
-    public required Stream Content { get; init; }
-
-    public required string FileName { get; init; }
-
-    public required string ContentType { get; init; }
-
-    public required long Length { get; init; }
-}
 
 public sealed record UploadTaskFileCommand(string SystemId, TaskFileUpload File) : IRequest<ClientResponse<FileUploadResult>>;
 

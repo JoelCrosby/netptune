@@ -1,4 +1,4 @@
-using Netptune.Entities.EntityMaps;
+using Netptune.Data.EntityMaps;
 
 namespace Netptune.Repositories.Sql;
 

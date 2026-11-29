@@ -10,8 +10,8 @@ using Netptune.Core.Services;
 using Netptune.Core.Services.Activity;
 using Netptune.Core.Services.Notifications;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Contexts;
-using Netptune.Entities.Interceptors;
+using Netptune.Data.Contexts;
+using Netptune.Data.Interceptors;
 using Netptune.Repositories.ConnectionFactories;
 using Netptune.Repositories.UnitOfWork;
 

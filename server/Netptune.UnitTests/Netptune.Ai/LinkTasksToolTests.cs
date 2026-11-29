@@ -7,7 +7,7 @@ using Mediator;
 using Netptune.Ai.Execution;
 using Netptune.Ai.Tools;
 using Netptune.Core.Enums;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.RelationTypes;
 using Netptune.Handlers.Relations.Queries;

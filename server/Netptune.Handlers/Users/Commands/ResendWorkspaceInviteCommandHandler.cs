@@ -8,6 +8,7 @@ using Netptune.Core.Extensions;
 using Netptune.Core.Localization;
 using Netptune.Core.Messaging;
 using Netptune.Core.Models.Messaging;
+using Netptune.Core.Models.Workspaces;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Localization;

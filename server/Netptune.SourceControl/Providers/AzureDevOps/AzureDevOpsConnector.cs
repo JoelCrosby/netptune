@@ -6,6 +6,7 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.SourceControl;
 using Netptune.Core.SourceControl.Checks;
 using Netptune.Core.SourceControl.Connect;
+using Netptune.SourceControl.Credentials;
 
 namespace Netptune.SourceControl.Providers.AzureDevOps;
 

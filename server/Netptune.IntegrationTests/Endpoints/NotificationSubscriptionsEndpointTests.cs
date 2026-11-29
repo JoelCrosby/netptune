@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -7,10 +6,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 using Netptune.Core.Enums;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.ViewModels.Notifications;
-using Netptune.Entities.Contexts;
-using Netptune.Handlers.NotificationSubscriptions.Commands;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

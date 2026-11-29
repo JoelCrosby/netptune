@@ -5,6 +5,7 @@ using Netptune.Core.Enums;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Handlers.Relations.Queries;
+using Netptune.Services.Relations;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -24,7 +25,7 @@ public class FindTaskRelationViolationQueryHandlerTests
 
     public FindTaskRelationViolationQueryHandlerTests()
     {
-        Handler = new(UnitOfWork, Identity);
+        Handler = new(UnitOfWork, Identity, new TaskRelationRules(UnitOfWork));
 
         Identity.GetWorkspaceKey().Returns("workspace");
 

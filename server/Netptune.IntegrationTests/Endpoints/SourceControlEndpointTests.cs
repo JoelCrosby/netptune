@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
 using System.Text.Json;
 
 using FluentAssertions;
@@ -17,7 +16,7 @@ using Netptune.Core.SourceControl;
 using Netptune.Core.SourceControl.Checks;
 using Netptune.Core.SourceControl.Connect;
 using Netptune.Core.ViewModels.SourceControl;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 using Netptune.TestData;
 

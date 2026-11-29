@@ -1,5 +1,5 @@
-using Netptune.Core.Relationships;
-using Netptune.Entities.Contexts;
+using Netptune.Core.Entities;
+using Netptune.Data.Contexts;
 
 namespace Netptune.SeedData.Seeders;
 

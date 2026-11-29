@@ -6,8 +6,8 @@ using Netptune.Core.Entities;
 using Netptune.Core.Preferences;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.UserPreferences;
 using Netptune.Handlers.UserPreferences.Queries;
+using Netptune.Services.Preferences;
 
 using NSubstitute;
 

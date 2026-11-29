@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 
+using Netptune.Core.Entities;
 using Netptune.Core.Extensions;
-using Netptune.Core.Relationships;
 using Netptune.Core.Repositories;
 using Netptune.Core.Repositories.Common;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.Repositories.Common;
 
 namespace Netptune.Repositories;

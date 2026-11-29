@@ -6,14 +6,10 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Transfer;
 using Netptune.Transfer.Definitions;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.Services;
 
 namespace Netptune.Handlers.Transfer.Queries;
-
-public sealed record ExportPreviewRequest
-{
-    public required ExportDefinitionModel Definition { get; init; }
-}
 
 public sealed record GetExportPreviewQuery(ExportPreviewRequest Request) : IRequest<ClientResponse<ExportPreviewResult>>;
 

@@ -21,17 +21,20 @@ public sealed class UpdateAiProposedChangeCommandHandler
     private readonly IIdentityService Identity;
     private readonly IAiUndoCatalog UndoCatalog;
     private readonly IAiChangeEditCatalog EditCatalog;
+    private readonly IAiChangeRouteIdReader AiChangeRouteIdReader;
 
     public UpdateAiProposedChangeCommandHandler(
         INetptuneUnitOfWork unitOfWork,
         IIdentityService identity,
         IAiUndoCatalog undoCatalog,
-        IAiChangeEditCatalog editCatalog)
+        IAiChangeEditCatalog editCatalog,
+        IAiChangeRouteIdReader aiChangeRouteIdReader)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         UndoCatalog = undoCatalog;
         EditCatalog = editCatalog;
+        AiChangeRouteIdReader = aiChangeRouteIdReader;
     }
 
     public async ValueTask<ClientResponse<AiChangeSetViewModel>> Handle(
@@ -86,7 +89,7 @@ public sealed class UpdateAiProposedChangeCommandHandler
 
         await UnitOfWork.CompleteAsync(cancellationToken);
 
-        var routeIds = await AiChangeRouteIdReader.Read(UnitOfWork, changes, cancellationToken);
+        var routeIds = await AiChangeRouteIdReader.Read(changes, cancellationToken);
         var model = AiChangeSetMapper.ToViewModel(changeSet, changes, routeIds, UndoCatalog, EditCatalog);
 
         return ClientResponse<AiChangeSetViewModel>.Success(model);

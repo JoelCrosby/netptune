@@ -126,13 +126,6 @@ public sealed record ResolvedPreferenceValue
     public required string Source { get; init; }
 }
 
-public sealed class UpdatePreferenceValueRequest
-{
-    public required string Scope { get; init; }
-
-    public JsonElement Value { get; init; }
-}
-
 public sealed record CommandPaletteRecentItemResponse
 {
     public required string Type { get; init; }
@@ -151,15 +144,4 @@ public sealed record CommandPaletteRecentItemsResponse
     public required string Scope { get; init; }
 
     public IReadOnlyList<CommandPaletteRecentItemResponse> Items { get; init; } = [];
-}
-
-public sealed record UpsertCommandPaletteRecentItemRequest
-{
-    public required string Type { get; init; }
-
-    public string? EntityId { get; init; }
-
-    public required string Title { get; init; }
-
-    public required string Url { get; init; }
 }

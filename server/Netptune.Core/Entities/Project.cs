@@ -5,7 +5,6 @@ using Netptune.Core.Encoding;
 using Netptune.Core.Enums;
 using Netptune.Core.Meta;
 using Netptune.Core.Onboarding.Templates;
-using Netptune.Core.Relationships;
 using Netptune.Core.ViewModels.Projects;
 
 namespace Netptune.Core.Entities;

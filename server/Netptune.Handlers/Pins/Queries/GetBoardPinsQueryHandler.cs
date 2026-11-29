@@ -1,9 +1,10 @@
 using Mediator;
 
-using Netptune.Core.Cache;
+using Netptune.Core.Models.Pins;
 using Netptune.Core.Repositories;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Pins;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Pins;
 
@@ -16,18 +17,21 @@ public sealed class GetBoardPinsQueryHandler : IRequestHandler<GetBoardPinsQuery
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly ITaskPinRepository TaskPins;
     private readonly IIdentityService Identity;
-    private readonly IWorkspacePermissionCache PermissionCache;
+    private readonly IPinsPermissions PinsPermissions;
+    private readonly IPinnedTaskProjection PinnedTaskProjection;
 
     public GetBoardPinsQueryHandler(
         INetptuneUnitOfWork unitOfWork,
         ITaskPinRepository taskPins,
         IIdentityService identity,
-        IWorkspacePermissionCache permissionCache)
+        IPinsPermissions pinsPermissions,
+        IPinnedTaskProjection pinnedTaskProjection)
     {
         UnitOfWork = unitOfWork;
         TaskPins = taskPins;
         Identity = identity;
-        PermissionCache = permissionCache;
+        PinsPermissions = pinsPermissions;
+        PinnedTaskProjection = pinnedTaskProjection;
     }
 
     public async ValueTask<ClientResponse<List<PinnedTaskViewModel>>> Handle(GetBoardPinsQuery request, CancellationToken cancellationToken)
@@ -42,7 +46,7 @@ public sealed class GetBoardPinsQueryHandler : IRequestHandler<GetBoardPinsQuery
 
         var userId = Identity.TryGetCurrentUserId();
         var workspaceKey = Identity.TryGetWorkspaceKey();
-        var rights = await PinsPermissions.GetWriteRights(PermissionCache, userId, workspaceKey);
+        var rights = await PinsPermissions.GetWriteRights(userId, workspaceKey);
         var pins = await TaskPins.GetForBoard(board.Id, board.ProjectId, workspaceId, userId, cancellationToken);
         var scope = new PinProjectionScope
         {
@@ -50,7 +54,7 @@ public sealed class GetBoardPinsQueryHandler : IRequestHandler<GetBoardPinsQuery
             UserId = userId,
             Rights = rights,
         };
-        var pinnedTasks = await PinnedTaskProjection.Build(UnitOfWork, pins, scope, cancellationToken);
+        var pinnedTasks = await PinnedTaskProjection.Build(pins, scope, cancellationToken);
 
         return ClientResponse<List<PinnedTaskViewModel>>.Success(pinnedTasks);
     }

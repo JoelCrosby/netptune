@@ -1,5 +1,5 @@
 using Netptune.Core.Extensions;
-using Netptune.Entities.Configuration;
+using Netptune.Data.Configuration;
 using Netptune.SeedData;
 using Netptune.ServiceDefaults;
 
@@ -9,7 +9,7 @@ builder.AddServiceDefaults();
 
 var connectionString = builder.Configuration.GetNetptuneConnectionString("netptune");
 
-builder.Services.AddNetptuneEntities(options =>
+builder.Services.AddNetptuneData(options =>
 {
     options.ConnectionString = connectionString;
     options.EnsureCreatedOnStartup = false;

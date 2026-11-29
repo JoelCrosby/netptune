@@ -4,7 +4,6 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Events.Relations;
 using Netptune.Core.Models.Activity;
-using Netptune.Core.Relationships;
 using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
@@ -13,6 +12,7 @@ using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Relations;
 using Netptune.Handlers.Relations.Commands;
+using Netptune.Services.Relations;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -35,7 +35,7 @@ public class CreateTaskRelationCommandHandlerTests
 
     public CreateTaskRelationCommandHandlerTests()
     {
-        Handler = new(UnitOfWork, Identity, Activity, EventPublisher);
+        Handler = new(UnitOfWork, Identity, Activity, EventPublisher, new TaskRelationRules(UnitOfWork));
     }
 
     [Fact]

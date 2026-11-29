@@ -12,6 +12,7 @@ using Netptune.Handlers.Transfer.Commands;
 using Netptune.Handlers.Transfer.Queries;
 using Netptune.Transfer.Archive;
 using Netptune.Transfer.Mapping;
+using Netptune.Transfer.Requests;
 using Netptune.Transfer.Services;
 
 namespace Netptune.App.Endpoints;

@@ -10,7 +10,7 @@ using Netptune.Core.Models.Reporting;
 using Netptune.Core.Repositories;
 using Netptune.Core.Services.Reporting;
 using Netptune.Core.Utilities;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 namespace Netptune.Repositories;
 

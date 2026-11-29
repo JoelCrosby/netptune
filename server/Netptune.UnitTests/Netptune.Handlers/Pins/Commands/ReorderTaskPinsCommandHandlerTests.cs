@@ -6,10 +6,12 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Models;
 using Netptune.Core.Repositories;
+using Netptune.Core.Requests;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.UnitOfWork;
 using Netptune.Handlers.Pins.Commands;
+using Netptune.Services.Pins;
 
 using NSubstitute;
 using NSubstitute.ReturnsExtensions;
@@ -36,7 +38,9 @@ public class ReorderTaskPinsCommandHandlerTests
 
         GrantRole(WorkspaceRole.Member);
 
-        Handler = new ReorderTaskPinsCommandHandler(UnitOfWork, TaskPins, Identity, PermissionCache);
+        var pinsPermissions = new PinsPermissions(PermissionCache);
+
+        Handler = new ReorderTaskPinsCommandHandler(UnitOfWork, TaskPins, Identity, pinsPermissions);
     }
 
     [Fact]

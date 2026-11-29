@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using Netptune.Core.Requests;
 using Netptune.Core.UnitOfWork;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 
 using Xunit;
 

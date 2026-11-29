@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 using FluentAssertions;
 
@@ -11,7 +10,7 @@ using Netptune.Core.Responses.Common;
 using Netptune.Core.SourceControl;
 using Netptune.Core.SourceControl.Reading;
 using Netptune.Core.ViewModels.SourceControl;
-using Netptune.Entities.Contexts;
+using Netptune.Data.Contexts;
 using Netptune.IntegrationTests.TestServices;
 
 using Xunit;

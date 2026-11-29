@@ -35,9 +35,6 @@ using NSubstitute.ReturnsExtensions;
 
 using Xunit;
 
-using RelationshipInvite = Netptune.Core.Relationships.WorkspaceInvite;
-using WorkspaceAppUser = Netptune.Core.Relationships.WorkspaceAppUser;
-
 namespace Netptune.UnitTests.Netptune.Identity.Authentication;
 
 public class AuthenticationServiceTests
@@ -931,7 +928,7 @@ public class AuthenticationServiceTests
     public async Task Register_ShouldAddToWorkspace_WhenInviteCodeIsValid()
     {
         var user = AutoFixtures.AppUser;
-        var invite = new RelationshipInvite { Email = user.Email!, WorkspaceId = 42, Code = "valid-code" };
+        var invite = new WorkspaceInvite { Email = user.Email!, WorkspaceId = 42, Code = "valid-code" };
         var request = new RegisterRequest
         {
             Email = user.Email!,
@@ -966,7 +963,7 @@ public class AuthenticationServiceTests
     [Fact]
     public async Task Register_ShouldReturnFailure_WhenTheInvitedWorkspaceWasDeleted()
     {
-        var invite = new RelationshipInvite { Email = "invited@example.com", WorkspaceId = 42, Code = "valid-code" };
+        var invite = new WorkspaceInvite { Email = "invited@example.com", WorkspaceId = 42, Code = "valid-code" };
         var request = new RegisterRequest
         {
             Email = "invited@example.com",
@@ -992,7 +989,7 @@ public class AuthenticationServiceTests
     [Fact]
     public async Task Register_ShouldReturnFailure_WhenTheInviteWasSentToAnotherEmail()
     {
-        var invite = new RelationshipInvite { Email = "invited@example.com", WorkspaceId = 42, Code = "valid-code" };
+        var invite = new WorkspaceInvite { Email = "invited@example.com", WorkspaceId = 42, Code = "valid-code" };
         var request = new RegisterRequest
         {
             Email = "someone-else@example.com",
@@ -1354,7 +1351,7 @@ public class AuthenticationServiceTests
     [Fact]
     public async Task ValidateInviteCode_ShouldReturnInvite_WhenCodeIsValid()
     {
-        var invite = new RelationshipInvite { Email = "user@example.com", WorkspaceId = 1, Code = "valid-code" };
+        var invite = new WorkspaceInvite { Email = "user@example.com", WorkspaceId = 1, Code = "valid-code" };
 
         UnitOfWork.WorkspaceInvites.GetByCode("valid-code", Arg.Any<CancellationToken>()).Returns(invite);
 

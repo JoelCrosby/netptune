@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 
 using Netptune.Core.BaseEntities;
-using Netptune.Core.Relationships;
 using Netptune.Core.ViewModels.Tags;
 
 namespace Netptune.Core.Entities;

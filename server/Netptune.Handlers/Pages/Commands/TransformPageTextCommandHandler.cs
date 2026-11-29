@@ -4,19 +4,15 @@ using Mediator;
 
 using Netptune.Core.Entities;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Ai;
+using Netptune.Core.Models.Pages;
 using Netptune.Core.Requests.Pages;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
 using Netptune.Core.Services.Ai;
 using Netptune.Core.UnitOfWork;
-using Netptune.Handlers.Ai;
 
 namespace Netptune.Handlers.Pages.Commands;
-
-public sealed record TransformPageTextResult
-{
-    public required string Text { get; init; }
-}
 
 public sealed record TransformPageTextCommand(TransformPageTextRequest Request) : IRequest<ClientResponse<TransformPageTextResult>>;
 
@@ -40,6 +36,7 @@ public sealed partial class TransformPageTextCommandHandler
     private readonly IAiCredentialProtector Protector;
     private readonly IAiSpendService Spend;
     private readonly IAiCredentialResolver Credentials;
+    private readonly IAiUsageRecorder AiUsageRecorder;
 
     public TransformPageTextCommandHandler(
         INetptuneUnitOfWork unitOfWork,
@@ -47,7 +44,8 @@ public sealed partial class TransformPageTextCommandHandler
         IAiPageTransformer transformer,
         IAiCredentialProtector protector,
         IAiSpendService spend,
-        IAiCredentialResolver credentials)
+        IAiCredentialResolver credentials,
+        IAiUsageRecorder aiUsageRecorder)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
@@ -55,6 +53,7 @@ public sealed partial class TransformPageTextCommandHandler
         Protector = protector;
         Spend = spend;
         Credentials = credentials;
+        AiUsageRecorder = aiUsageRecorder;
     }
 
     public async ValueTask<ClientResponse<TransformPageTextResult>> Handle(
@@ -137,7 +136,7 @@ public sealed partial class TransformPageTextCommandHandler
         var origin = new AiUsageOrigin(workspaceId, userId, AiUsagePurposes.PageTransform);
 
         // Booked whatever came back: the tokens were spent either way.
-        await AiUsageRecorder.Record(UnitOfWork, origin, credential, result.Model, result.Usage, cancellationToken);
+        await AiUsageRecorder.Record(origin, credential, result.Model, result.Usage, cancellationToken);
         await Credentials.MarkUsed(credential, cancellationToken);
         await UnitOfWork.CompleteAsync(cancellationToken);
 

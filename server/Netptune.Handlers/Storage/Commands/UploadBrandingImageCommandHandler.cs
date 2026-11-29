@@ -4,28 +4,15 @@ using Netptune.Core.Entities;
 using Netptune.Core.Enums;
 using Netptune.Core.Extensions;
 using Netptune.Core.Localization;
+using Netptune.Core.Models.Files;
 using Netptune.Core.Responses.Common;
 using Netptune.Core.Services;
+using Netptune.Core.Services.Storage;
 using Netptune.Core.Storage;
 using Netptune.Core.UnitOfWork;
 using Netptune.Core.ViewModels.Branding;
 
 namespace Netptune.Handlers.Storage.Commands;
-
-public sealed record BrandingImageUpload
-{
-    public required BrandingImageTarget Target { get; init; }
-
-    public required Stream Content { get; init; }
-
-    public required string FileName { get; init; }
-
-    public required string ContentType { get; init; }
-
-    public required long Length { get; init; }
-
-    public int? TargetId { get; init; }
-}
 
 public sealed record UploadBrandingImageCommand(BrandingImageUpload Upload) : IRequest<ClientResponse<BrandingImageViewModel>>;
 
@@ -47,12 +34,21 @@ public sealed class UploadBrandingImageCommandHandler : IRequestHandler<UploadBr
     private readonly INetptuneUnitOfWork UnitOfWork;
     private readonly IIdentityService Identity;
     private readonly IStorageService Storage;
+    private readonly IBrandingSlots BrandingSlots;
+    private readonly IBrandingFileRelease BrandingFileRelease;
 
-    public UploadBrandingImageCommandHandler(INetptuneUnitOfWork unitOfWork, IIdentityService identity, IStorageService storage)
+    public UploadBrandingImageCommandHandler(
+        INetptuneUnitOfWork unitOfWork,
+        IIdentityService identity,
+        IStorageService storage,
+        IBrandingSlots brandingSlots,
+        IBrandingFileRelease brandingFileRelease)
     {
         UnitOfWork = unitOfWork;
         Identity = identity;
         Storage = storage;
+        BrandingSlots = brandingSlots;
+        BrandingFileRelease = brandingFileRelease;
     }
 
     public async ValueTask<ClientResponse<BrandingImageViewModel>> Handle(UploadBrandingImageCommand request, CancellationToken cancellationToken)
@@ -90,7 +86,7 @@ public sealed class UploadBrandingImageCommandHandler : IRequestHandler<UploadBr
 
         var workspaceKey = Identity.GetWorkspaceKey();
         var workspaceId = await Identity.GetWorkspaceId();
-        var slot = await BrandingSlots.Resolve(UnitOfWork, upload.Target, upload.TargetId, workspaceId, cancellationToken);
+        var slot = await BrandingSlots.Resolve(upload.Target, upload.TargetId, workspaceId, cancellationToken);
 
         if (slot is null)
         {
@@ -148,7 +144,7 @@ public sealed class UploadBrandingImageCommandHandler : IRequestHandler<UploadBr
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
-            await BrandingFileRelease.Release(UnitOfWork, Storage, entity, userId, cancellationToken);
+            await BrandingFileRelease.Release(entity, userId, cancellationToken);
 
             return ClientResponse<BrandingImageViewModel>.Failed(AppText.ErrorImageCouldNotUploaded);
         }
@@ -220,6 +216,6 @@ public sealed class UploadBrandingImageCommandHandler : IRequestHandler<UploadBr
             return;
         }
 
-        await BrandingFileRelease.Release(UnitOfWork, Storage, previous, userId, cancellationToken);
+        await BrandingFileRelease.Release(previous, userId, cancellationToken);
     }
 }

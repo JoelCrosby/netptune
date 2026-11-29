@@ -1,6 +1,5 @@
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
-using Netptune.Core.Relationships;
 
 namespace Netptune.TestData.Seeders;
 

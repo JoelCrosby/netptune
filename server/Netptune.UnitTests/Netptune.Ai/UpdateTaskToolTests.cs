@@ -9,7 +9,7 @@ using Netptune.Ai.Tools;
 using Netptune.Core.Authorization;
 using Netptune.Core.Entities;
 using Netptune.Core.Enums;
-using Netptune.Core.Services.Ai;
+using Netptune.Core.Models.Ai;
 using Netptune.Core.ViewModels.Boards;
 using Netptune.Core.ViewModels.ProjectTasks;
 using Netptune.Core.ViewModels.Statuses;

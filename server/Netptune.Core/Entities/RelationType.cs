@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 using Netptune.Core.BaseEntities;
 using Netptune.Core.Colors;
 using Netptune.Core.Enums;
-using Netptune.Core.Relationships;
 using Netptune.Core.ViewModels.RelationTypes;
 
 namespace Netptune.Core.Entities;

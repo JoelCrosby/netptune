@@ -1,8 +1,8 @@
 using AngleSharp.Dom;
 
 using Netptune.Core.Services;
-using Netptune.Core.Services.Integration;
 using Netptune.Core.ViewModels.Web;
+using Netptune.Services.Integration;
 
 namespace Netptune.Services;
 
