@@ -3,4 +3,5 @@ export const environment = {
   apiEndpoint: '/',
   production: true,
   turnstileSitekey: '1x00000000000000000000AA',
+  webAnalyticsToken: '',
 };

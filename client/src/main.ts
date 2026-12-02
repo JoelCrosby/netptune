@@ -14,6 +14,7 @@ import { authInterceptor } from './app/core/http-interceptors/auth.interceptor';
 import { provideAppLoader } from './app/core/services/app-loader.service';
 import { provideNavigationService } from './app/core/services/navigation.service';
 import { provideVersionCheck } from './app/core/services/version-check.service';
+import { provideWebAnalytics } from './app/core/services/web-analytics.service';
 import { provideWorkspaceBranding } from './app/core/services/workspace-branding.service';
 import { provideNotificationEvents } from './app/core/sse/notification-sse.service';
 import { provideWorkspaceEvents } from './app/core/sse/workspace-events.service';
@@ -31,6 +32,7 @@ bootstrapApplication(AppComponent, {
     provideNavigationService(),
     provideAppLoader(),
     provideVersionCheck(),
+    provideWebAnalytics(),
     provideWorkspaceBranding(),
     provideWorkspaceEvents(),
     provideNotificationEvents(),

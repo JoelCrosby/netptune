@@ -1,6 +1,6 @@
 ---
 title: 'Privacy policy'
-description: 'Last updated 1 November 2026'
+description: 'Last updated 2 December 2026'
 ---
 
 This policy explains what personal data Netptune collects, why, who it's shared with and what your rights are. It covers the app at app.netptune.co.uk and this website.
@@ -18,7 +18,7 @@ Questions and requests go to [support@netptune.co.uk](mailto:support@netptune.co
 - **Assistant conversations.** Your messages, the assistant's replies, and a record of the changes it proposed and you applied. API keys you add are stored encrypted.
 - **Activity and security records.** Who changed what and when, including the IP address the change came from, your last sign-in time, and server logs that help us find errors and abuse.
 - **Source control data.** If your workspace connects GitHub, we store details of linked repositories, branches, commits, pull requests and check results, and the GitHub usernames on them.
-- **Website visits.** Cloudflare Web Analytics counts page views on this website. It doesn't use cookies or track you across sites.
+- **Website and app visits.** Cloudflare Web Analytics counts page views and measures loading speed on this website and in the app. In the app, the page addresses it records can include workspace names and page titles. It doesn't use cookies or track you across sites.
 
 ## How we use it
 
@@ -34,14 +34,14 @@ We don't sell your data, show ads, or use your content to train AI models.
 
 We use these providers to run Netptune. They only process data on our instructions.
 
-| Provider                  | What for                                                             |
-| ------------------------- | -------------------------------------------------------------------- |
-| Vultr                     | Servers and databases, in Manchester, UK                             |
-| Amazon Web Services       | File storage and database backups                                    |
-| Cloudflare                | Network delivery, security, bot checks at sign-in, website analytics |
-| Twilio SendGrid           | Sending email                                                        |
-| GitHub, Google, Microsoft | Signing you in, if you choose that option                            |
-| GitHub                    | Linking code to tasks, if your workspace connects it                 |
+| Provider                  | What for                                                     |
+| ------------------------- | ------------------------------------------------------------ |
+| Vultr                     | Servers and databases, in Manchester, UK                     |
+| Amazon Web Services       | File storage and database backups                            |
+| Cloudflare                | Network delivery, security, bot checks at sign-in, analytics |
+| Twilio SendGrid           | Sending email                                                |
+| GitHub, Google, Microsoft | Signing you in, if you choose that option                    |
+| GitHub                    | Linking code to tasks, if your workspace connects it         |
 
 Some services only receive data when you or your workspace switch them on:
 

@@ -80,7 +80,7 @@ http:
         customResponseHeaders:
           Strict-Transport-Security: "max-age=31536000; includeSubDomains"
           Permissions-Policy: "camera=(), microphone=(), geolocation=()"
-          Content-Security-Policy: "default-src 'self'; script-src 'self' '{{ env "CSP_INLINE_SCRIPT_HASH" }}' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' {{ env "APP_ORIGIN" }}; img-src 'self' data: https: {{ env "STORAGE_ORIGIN" }}; font-src 'self' https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none';"
+          Content-Security-Policy: "default-src 'self'; script-src 'self' '{{ env "CSP_INLINE_SCRIPT_HASH" }}' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' {{ env "APP_ORIGIN" }} https://cloudflareinsights.com; img-src 'self' data: https: {{ env "STORAGE_ORIGIN" }}; font-src 'self' https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none';"
     api-security-headers:
       headers:
         customResponseHeaders:

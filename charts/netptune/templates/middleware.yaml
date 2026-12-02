@@ -6,7 +6,7 @@ metadata:
   labels:
     app.kubernetes.io/name: "netptune-app"
     app.kubernetes.io/instance: "{{ .Release.Name }}"
-{{- $csp := printf "default-src 'self'; script-src 'self' '%s' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://%s; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none';" .Values.csp.inlineScriptHash .Values.ingress.appHost }}
+{{- $csp := printf "default-src 'self'; script-src 'self' '%s' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https://%s https://cloudflareinsights.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none';" .Values.csp.inlineScriptHash .Values.ingress.appHost }}
 spec:
   headers:
     customResponseHeaders:
