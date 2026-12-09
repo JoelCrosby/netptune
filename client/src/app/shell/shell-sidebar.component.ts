@@ -71,11 +71,17 @@ const maxSprintLinks = 2;
         class="custom-scroll flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
         appScrollOverflow
         #linksScroll="appScrollOverflow">
-        <app-shell-menu-link-list>
-          @for (link of links(); track link.value) {
-            <app-shell-menu-link [link]="link" />
+        @for (group of linkGroups(); track $index) {
+          @if (!$first) {
+            <div class="border-side-bar-border border-t"></div>
           }
-        </app-shell-menu-link-list>
+
+          <app-shell-menu-link-list>
+            @for (link of group; track link.value) {
+              <app-shell-menu-link [link]="link" />
+            }
+          </app-shell-menu-link-list>
+        }
 
         <div class="flex-1"></div>
 
@@ -152,7 +158,13 @@ export class ShellSidebarComponent {
   );
   canReadSourceControl = hasPermission(PERMISSIONS.sourceControl.read);
 
-  links = computed(() => {
+  linkGroups = computed(() => {
+    const groups = [this.workLinks(), this.viewLinks(), this.teamLinks()];
+
+    return groups.filter((group) => group.length > 0);
+  });
+
+  private workLinks = computed(() => {
     const links: ShellMenuLink[] = [];
 
     const canSeeDashboard = this.authenticated() || this.canReadTasks();
@@ -217,6 +229,12 @@ export class ShellSidebarComponent {
       icon: LucideChartNoAxesColumn,
     });
 
+    return links;
+  });
+
+  private viewLinks = computed(() => {
+    const links: ShellMenuLink[] = [];
+
     if (this.canReadPages()) {
       links.push({
         label: $localize`:Sidebar link to the workspace pages:Pages`,
@@ -267,6 +285,12 @@ export class ShellSidebarComponent {
         children: this.pinnedScopeLinks(),
       });
     }
+
+    return links;
+  });
+
+  private teamLinks = computed(() => {
+    const links: ShellMenuLink[] = [];
 
     if (this.canReadMembers()) {
       links.push({

@@ -37,20 +37,18 @@ export interface ShellMenuLink {
   template: `
     @if (link(); as link) {
       <div
-        class="outline-foreground focus-visible:ring-2:focus-visible ring-foreground hover:bg-side-bar-active/60 my-px flex w-full items-center rounded text-sm font-medium text-white/70 transition-colors select-none"
+        class="outline-foreground focus-visible:ring-2:focus-visible ring-foreground hover:bg-side-bar-active/60 my-px flex w-full items-center rounded text-sm text-white/70 transition-colors select-none"
         routerLinkActive="bg-side-bar-active text-white!"
         [routerLinkActiveOptions]="activeOptions()">
         @if (expandable()) {
           <button
             type="button"
-            class="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-4 overflow-hidden py-2 pl-5 text-left"
+            class="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2.5 overflow-hidden px-3 py-2 text-left"
             [attr.aria-expanded]="subMenuExpanded()"
             [attr.aria-label]="subMenuLabel()"
             (click)="toggleSubMenu()">
             @if (link.icon) {
-              <svg
-                [lucideIcon]="link.icon!"
-                class="h-4 w-4 flex-none opacity-70"></svg>
+              <svg [lucideIcon]="link.icon!" class="h-4 w-4 flex-none"></svg>
             }
 
             <ng-content />
@@ -68,19 +66,18 @@ export interface ShellMenuLink {
 
             <svg
               lucideChevronRight
-              class="mr-3 h-4 w-4 flex-none text-white/60 transition-transform"
+              class="h-4 w-4 flex-none text-white/50 transition-transform"
               [class.rotate-90]="subMenuExpanded()"></svg>
           </button>
         } @else {
           <a
-            class="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-4 overflow-hidden py-2 pl-5"
+            class="flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2.5 overflow-hidden py-2"
+            [class]="shell.sideNavExpanded() ? 'px-3' : 'pl-5'"
             [routerLink]="link.value"
             [appTooltip]="shell.sideNavExpanded() ? '' : link.label"
             appTooltipPosition="right">
             @if (link.icon) {
-              <svg
-                [lucideIcon]="link.icon!"
-                class="h-4 w-4 flex-none opacity-70"></svg>
+              <svg [lucideIcon]="link.icon!" class="h-4 w-4 flex-none"></svg>
             }
 
             <ng-content />
@@ -92,7 +89,7 @@ export interface ShellMenuLink {
 
               @if (link.count) {
                 <span
-                  class="bg-primary/18 text-primary mr-3 inline-flex h-[18px] min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums">
+                  class="bg-primary/18 text-primary inline-flex h-[18px] min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums">
                   {{ link.count }}
                 </span>
               }
@@ -106,7 +103,7 @@ export interface ShellMenuLink {
           class="grid transition-[grid-template-rows] duration-200 ease-out"
           [style.grid-template-rows]="subMenuExpanded() ? '1fr' : '0fr'">
           <div class="overflow-hidden">
-            <div class="mb-2 ml-6 flex flex-col border-l border-white/10 pl-2">
+            <div class="mb-2 ml-5 flex flex-col border-l border-white/10 pl-2">
               @for (child of childLinks(); track child.value) {
                 <app-shell-menu-link [link]="child" />
               }
