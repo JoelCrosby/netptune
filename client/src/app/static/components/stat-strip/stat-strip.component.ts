@@ -19,6 +19,15 @@ const columnClasses: Record<number, string> = {
   5: 'sm:grid-cols-5 sm:divide-x sm:divide-y-0',
 };
 
+export function statStripClass(columnCount: number): string {
+  const columns = columnClasses[columnCount] ?? columnClasses[3];
+
+  return cn(
+    'border-border divide-border grid grid-cols-1 divide-y border-t',
+    columns
+  );
+}
+
 @Component({
   selector: 'app-stat-strip',
   host: { class: 'block' },
@@ -51,12 +60,7 @@ export class StatStripComponent {
   readonly items = input.required<readonly StatStripItem[]>();
 
   protected readonly stripClass = computed(() => {
-    const columns = columnClasses[this.items().length] ?? columnClasses[3];
-
-    return cn(
-      'border-border divide-border grid grid-cols-1 divide-y border-t',
-      columns
-    );
+    return statStripClass(this.items().length);
   });
 
   protected noteClass(item: StatStripItem): string {

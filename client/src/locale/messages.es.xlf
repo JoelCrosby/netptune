@@ -350,7 +350,7 @@
         <note category="location">src/app/features/pages/views/pages-home-view/pages-home-view.component.ts:92</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:94</note>
         <note category="location">src/app/shell/place-commands.service.ts:14</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:222</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:240</note>
         <note category="location">src/app/workspace.routes.ts:108</note>
         <note category="description">Name of the pages permission group</note>
       </notes>
@@ -5132,7 +5132,7 @@
     </unit>
     <unit id="2069111017680252651">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:284</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:283</note>
         <note category="location">src/app/features/users/components/user-list/user-list.component.ts:125</note>
         <note category="description">Advice shown when filters exclude every row</note>
       </notes>
@@ -5359,7 +5359,7 @@
         <note category="location">src/app/features/notifications/views/notifications-view/notifications-view.component.ts:29,30</note>
         <note category="location">src/app/features/settings/settings.routes.ts:27</note>
         <note category="location">src/app/features/settings/views/personal-notification-settings-view/personal-notification-settings-view.component.ts:22,24</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:440</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:464</note>
         <note category="location">src/app/workspace.routes.ts:132</note>
         <note category="description">Name of the notifications permission group</note>
       </notes>
@@ -5583,7 +5583,7 @@
         <note category="location">src/app/features/pins/components/pin-scope-menu.component.ts:160</note>
         <note category="location">src/app/features/settings/components/preference-scope.ts:36</note>
         <note category="location">src/app/features/settings/settings.routes.ts:46</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:470</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:494</note>
         <note category="description">Name of the workspace permission group</note>
       </notes>
       <segment state="translated">
@@ -6713,7 +6713,7 @@
     </unit>
     <unit id="694553946899296600">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:145,146</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:156,157</note>
         <note category="description">Empty state when no sprint is running</note>
       </notes>
       <segment state="translated">
@@ -8780,7 +8780,7 @@
         <note category="location">src/app/features/settings/settings.routes.ts:103</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:72,73</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:260</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:373</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:397</note>
         <note category="description">Section heading for links between tasks</note>
       </notes>
       <segment state="translated">
@@ -8874,7 +8874,7 @@
         <note category="location">src/app/features/settings/views/tags-view/tags-view.component.ts:46</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:48</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:92</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:357</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:381</note>
         <note category="location">src/app/static/components/tag-filter/tag-filter.component.ts:41,42</note>
         <note category="location">src/app/static/components/tag-filter/tag-filter.component.ts:61,62</note>
         <note category="description">Name of the tags permission group</note>
@@ -10312,7 +10312,7 @@
     <unit id="1678559204833619774">
       <notes>
         <note category="location">src/app/features/audit/views/audit-view/audit-view.component.ts:27,28</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:421</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:445</note>
         <note category="location">src/app/workspace.routes.ts:144</note>
         <note category="description">Page title for the workspace audit log</note>
       </notes>
@@ -12156,7 +12156,7 @@
       <notes>
         <note category="location">src/app/core/transforms/activity-timeline.ts:691</note>
         <note category="location">src/app/core/util/pinned-task-filter.ts:40</note>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:253</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:252</note>
         <note category="location">src/app/features/automations/components/automation-run-history.component.ts:302</note>
         <note category="location">src/app/features/settings/components/notification-preferences/notification-preferences.component.ts:50</note>
         <note category="location">src/app/features/settings/components/notification-subscriptions/notification-subscriptions.component.ts:71</note>
@@ -12830,7 +12830,7 @@
     </unit>
     <unit id="4754052462239552170">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:431</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:430</note>
         <note category="description">Row action that deletes an automation</note>
       </notes>
       <segment state="translated">
@@ -13063,7 +13063,7 @@
     </unit>
     <unit id="4816216590591222133">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:258</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:257</note>
         <note category="location">src/app/features/automations/views/automation-form-view/automation-form-view.component.ts:168,169</note>
         <note category="description">Marks an automation that is switched on</note>
       </notes>
@@ -13124,7 +13124,7 @@
     </unit>
     <unit id="5769292297914455214">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:263</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:262</note>
         <note category="description">Marks an automation that is switched off</note>
       </notes>
       <segment state="translated">
@@ -13467,7 +13467,7 @@
       <notes>
         <note category="location">src/app/features/automations/components/automation-notify-editor.component.ts:45</note>
         <note category="location">src/app/features/users/views/users-view/users-view.component.html:6</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:273</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:297</note>
         <note category="location">src/app/workspace.routes.ts:138</note>
         <note category="description">Label of the users field</note>
       </notes>
@@ -13549,7 +13549,7 @@
     </unit>
     <unit id="4946687580398284029">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:89,95</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:100,106</note>
         <note category="location">src/app/features/sprints/components/sprint-progress-summary.component.ts:19,25</note>
         <note category="description">Sprint completion. PERCENT is a whole number</note>
       </notes>
@@ -14368,7 +14368,7 @@
     </unit>
     <unit id="6678152968885144111">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:211,214</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:210,213</note>
         <note category="location">src/app/features/automations/views/automation-detail-view/automation-detail-view.component.ts:318,319</note>
         <note category="description">Shown when an automation has never run</note>
       </notes>
@@ -14379,7 +14379,7 @@
     </unit>
     <unit id="1083429400694527107">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:421</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:420</note>
         <note category="description">Row action that edits an automation</note>
       </notes>
       <segment state="translated">
@@ -14409,7 +14409,7 @@
     </unit>
     <unit id="3021733521983397827">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:426</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:425</note>
         <note category="description">Row action that duplicates an automation</note>
       </notes>
       <segment state="translated">
@@ -14658,7 +14658,7 @@
     <unit id="5590086849807274701">
       <notes>
         <note category="location">src/app/core/util/ai-review-copy.ts:14</note>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:201</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:215</note>
         <note category="location">src/app/features/settings/components/appearance-preferences/appearance-preferences.component.ts:105</note>
         <note category="location">src/app/features/settings/components/preference-list/preference-list.component.ts:21</note>
         <note category="location">src/app/features/sprints/components/sprint-burndown-card.component.ts:27</note>
@@ -15856,7 +15856,7 @@
     </unit>
     <unit id="1609489409126655033">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:364</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:363</note>
         <note category="description">Tooltip on the switch that turns an automation off</note>
       </notes>
       <segment state="translated">
@@ -16456,7 +16456,8 @@
     </unit>
     <unit id="462619135400272658">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:35,38</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:45,46</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:61,64</note>
         <note category="description">Description of the dashboard card listing pinned tasks</note>
       </notes>
       <segment state="translated">
@@ -16584,7 +16585,7 @@
         <note category="location">src/app/entry/dialogs/task-detail-dialog/parts/fields/task-estimate-field.component.ts:40</note>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/shared/task-detail-property-chips.component.ts:169,171</note>
         <note category="location">src/app/features/automations/models/task-update-fields.ts:84</note>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:240</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:254</note>
         <note category="location">src/app/features/sprints/components/sprint-task-list.component.ts:92</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:46</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-field-editor.component.ts:140,143</note>
@@ -17407,7 +17408,7 @@
     </unit>
     <unit id="4497346320249564712">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:45,47</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:46,47</note>
         <note category="description">Accessible label while the current sprint loads</note>
       </notes>
       <segment state="translated">
@@ -18590,7 +18591,7 @@
     </unit>
     <unit id="8801934014151195584">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:275</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:274</note>
         <note category="description">Shown when no automations match the active filters</note>
       </notes>
       <segment state="initial">
@@ -19663,7 +19664,7 @@
     <unit id="4930506384627295710">
       <notes>
         <note category="location">src/app/features/automations/views/automation-form-view/automation-form-view.component.ts:606</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:484</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:508</note>
         <note category="location">src/app/workspace.routes.ts:156</note>
         <note category="description">Heading of the automation settings step</note>
       </notes>
@@ -19719,7 +19720,7 @@
         <note category="location">src/app/features/automations/views/automations-view/automations-view.component.ts:61,62</note>
         <note category="location">src/app/features/automations/views/automations-view/automations-view.component.ts:70,74</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:95</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:281</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:305</note>
         <note category="location">src/app/workspace.routes.ts:84</note>
         <note category="description">Name of the automations permission group</note>
       </notes>
@@ -19830,7 +19831,7 @@
     </unit>
     <unit id="9063742557685234950">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:278</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:277</note>
         <note category="location">src/app/features/automations/views/automations-view/automations-view.component.ts:98,100</note>
         <note category="description">Heading of the empty automation list</note>
       </notes>
@@ -20376,7 +20377,7 @@
         <note category="location">src/app/core/auth/permission-items.ts:610</note>
         <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:106,109</note>
         <note category="location">src/app/features/settings/settings.routes.ts:130</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:405</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:429</note>
         <note category="description">Name of the data permission group</note>
       </notes>
       <segment>
@@ -20406,7 +20407,7 @@
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:226</note>
         <note category="location">src/app/features/settings/views/tags-view/tags-view.component.ts:140</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:85</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:170</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:182</note>
         <note category="location">src/app/workspace.routes.ts:66</note>
         <note category="description">Name of the tasks permission group</note>
       </notes>
@@ -21165,7 +21166,7 @@
         <note category="location">src/app/features/boards/views/boards-view/boards-view.component.ts:64</note>
         <note category="location">src/app/features/data-transfer/components/export-steps/export-filter-step.component.ts:71,72</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:88</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:184</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:196</note>
         <note category="location">src/app/workspace.routes.ts:90</note>
         <note category="description">Name of the boards permission group</note>
       </notes>
@@ -22099,7 +22100,7 @@
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:619</note>
         <note category="location">src/app/features/calendar/views/calendar-view/calendar-view.component.ts:61,64</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:236</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:254</note>
         <note category="location">src/app/workspace.routes.ts:120</note>
         <note category="description">Name of the calendar permission group</note>
       </notes>
@@ -22293,7 +22294,7 @@
     </unit>
     <unit id="3154469957623598339">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:78,80</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:89,91</note>
         <note category="description">Link to the current sprint</note>
       </notes>
       <segment state="translated">
@@ -22313,7 +22314,7 @@
     </unit>
     <unit id="4557563402390787256">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:103,110</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:114,121</note>
         <note category="description">Sprint task progress. DONE is finished tasks and TOTAL the total</note>
       </notes>
       <segment state="translated">
@@ -22333,7 +22334,7 @@
     </unit>
     <unit id="3806717211639406056">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:134,136</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:145,147</note>
         <note category="description">Link to the sprint burndown report</note>
       </notes>
       <segment state="translated">
@@ -22343,7 +22344,7 @@
     </unit>
     <unit id="991066160113599649">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:193</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:207</note>
         <note category="location">src/app/features/dashboard/components/sprint-burndown-mini-chart.component.ts:42</note>
         <note category="location">src/app/features/reporting/components/sprint-burndown-table.component.ts:62</note>
         <note category="location">src/app/features/sprints/components/sprint-burndown-card.component.ts:24</note>
@@ -22359,7 +22360,7 @@
         <note category="location">src/app/features/automations/components/automation-run-history.component.ts:432</note>
         <note category="location">src/app/features/dashboard/components/charts/throughput-chart.component.ts:40</note>
         <note category="location">src/app/features/dashboard/components/charts/velocity-chart.component.ts:44</note>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:213</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:227</note>
         <note category="location">src/app/features/dashboard/components/dashboard-throughput-card.component.ts:86</note>
         <note category="location">src/app/features/reporting/components/flow-report.component.ts:192</note>
         <note category="location">src/app/features/reporting/components/flow-throughput-table.component.ts:63</note>
@@ -22534,7 +22535,7 @@
     <unit id="6570363013146073520">
       <notes>
         <note category="location">src/app/features/dashboard/views/dashboard-view/dashboard-view.component.ts:40,42</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:162</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:174</note>
         <note category="location">src/app/workspace.routes.ts:55</note>
         <note category="description">Page title for the dashboard</note>
       </notes>
@@ -23196,7 +23197,7 @@
     <unit id="4915431133669985304">
       <notes>
         <note category="location">src/app/features/profile/views/profile-view/profile-view.component.ts:32,35</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:117</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:123</note>
         <note category="location">src/app/workspace.routes.ts:162</note>
         <note category="description">Page title for the user profile</note>
       </notes>
@@ -23653,7 +23654,7 @@
         <note category="location">src/app/features/pages/views/pages-archive-view/pages-archive-view.component.ts:44</note>
         <note category="location">src/app/features/project-tasks/project-tasks.routes.ts:14</note>
         <note category="location">src/app/features/project-tasks/views/archive-view/archive-view.component.ts:29</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:176</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:188</note>
         <note category="description">Heading of the archive file panel</note>
       </notes>
       <segment state="translated">
@@ -23699,6 +23700,16 @@
       <segment state="translated">
         <source>Task Detail</source>
         <target>Detalle de la tarea</target>
+      </segment>
+    </unit>
+    <unit id="2386227416229319304">
+      <notes>
+        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:36,38</note>
+        <note category="description">Accessible label while the pinned tasks load</note>
+      </notes>
+      <segment state="translated">
+        <source>Loading pinned tasks</source>
+        <target>Cargando tareas fijadas</target>
       </segment>
     </unit>
     <unit id="2386418608135311898">
@@ -23940,7 +23951,7 @@
         <note category="location">src/app/features/projects/views/projects-view/projects-view.component.ts:58,59</note>
         <note category="location">src/app/features/projects/views/projects-view/projects-view.component.ts:67,71</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:86</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:215</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:227</note>
         <note category="location">src/app/workspace.routes.ts:60</note>
         <note category="description">Name of the projects permission group</note>
       </notes>
@@ -25456,7 +25467,7 @@
         <note category="location">src/app/core/auth/permission-items.ts:620</note>
         <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:67,71</note>
         <note category="location">src/app/shell/place-commands.service.ts:13</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:244</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:262</note>
         <note category="location">src/app/workspace.routes.ts:102</note>
         <note category="description">Name of the reports permission group</note>
       </notes>
@@ -26113,7 +26124,7 @@
     <unit id="6215048040341403789">
       <notes>
         <note category="location">src/app/features/roadmap/views/roadmap-view.component.ts:61,64</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:229</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:247</note>
         <note category="location">src/app/workspace.routes.ts:114</note>
         <note category="description">Page title for the roadmap</note>
       </notes>
@@ -26679,8 +26690,8 @@
         <note category="location">src/app/shell/ai-assistant/ai-assistant-button.component.ts:42,45</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-dialog.component.ts:155,158</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-dialog.component.ts:161,163</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:389</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:453</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:413</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:477</note>
         <note category="location">src/app/workspace.routes.ts:126</note>
         <note category="description">Name of the assistant permission group</note>
       </notes>
@@ -28439,7 +28450,7 @@
     </unit>
     <unit id="5715720410918886861">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:147,148</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:158,159</note>
         <note category="description">Advice shown when no sprint is running</note>
       </notes>
       <segment state="translated">
@@ -29184,7 +29195,7 @@
     </unit>
     <unit id="8678974395823422591">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:182,185</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:181,184</note>
         <note category="description">Shown when an automation has no actions</note>
       </notes>
       <segment state="translated">
@@ -30245,7 +30256,7 @@
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:608</note>
         <note category="location">src/app/features/queries/views/queries-view/queries-view.component.ts:48,49</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:252</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:270</note>
         <note category="location">src/app/workspace.routes.ts:72</note>
         <note category="description">Name of the queries permission group</note>
       </notes>
@@ -30538,7 +30549,7 @@
         <note category="location">src/app/features/settings/settings.routes.ts:179</note>
         <note category="location">src/app/features/settings/settings.routes.ts:180</note>
         <note category="location">src/app/features/settings/views/workspace-source-control-view/workspace-source-control-view.component.ts:55,57</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:397</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:421</note>
         <note category="description">Breadcrumb for the workspace source control settings</note>
       </notes>
       <segment state="initial">
@@ -31679,7 +31690,7 @@
         <note category="location">src/app/features/sprints/components/sprint-carry-over-list.component.ts:101</note>
         <note category="location">src/app/features/sprints/sprints.routes.ts:22</note>
         <note category="location">src/app/features/sprints/views/sprint-backlog-view/sprint-backlog-view.component.ts:46</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:205</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:217</note>
         <note category="description">Heading above the backlog tasks leaving a sprint</note>
       </notes>
       <segment state="translated">
@@ -32024,7 +32035,7 @@
         <note category="location">src/app/core/auth/permission-items.ts:611</note>
         <note category="location">src/app/features/sprints/views/sprints-view/sprints-view.component.ts:61,62</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:87</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:200</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:212</note>
         <note category="location">src/app/workspace.routes.ts:96</note>
         <note category="description">Name of the sprints permission group</note>
       </notes>
@@ -32252,7 +32263,7 @@
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:626</note>
         <note category="location">src/app/features/storage/views/storage-view.component.ts:22,25</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:413</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:437</note>
         <note category="location">src/app/workspace.routes.ts:150</note>
         <note category="description">Name of the storage permission group</note>
       </notes>
@@ -32294,9 +32305,10 @@
     <unit id="5743757503664322992">
       <notes>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/shared/task-detail-chrome.component.ts:300</note>
-        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:32,33</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:42,43</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:58,59</note>
         <note category="location">src/app/features/pins/views/pinned-view/pinned-view.component.ts:65,67</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:263</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:281</note>
         <note category="location">src/app/workspace.routes.ts:78</note>
         <note category="description">Label on the pin control when the task is already pinned</note>
       </notes>
@@ -34260,7 +34272,7 @@
     <unit id="2614607010577950577">
       <notes>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/layouts/task-detail-sections.component.ts:276</note>
-        <note category="location">src/app/shell/shell-menu-link.component.ts:149</note>
+        <note category="location">src/app/shell/shell-menu-link.component.ts:146</note>
         <note category="description">Section holding a task&apos;s description and remaining fields</note>
       </notes>
       <segment state="translated">
@@ -34291,7 +34303,7 @@
     </unit>
     <unit id="3503113826175140473">
       <notes>
-        <note category="location">src/app/shell/shell-menu-link.component.ts:168</note>
+        <note category="location">src/app/shell/shell-menu-link.component.ts:165</note>
         <note category="description">Accessible label for the control that collapses a sidebar sub-menu. SECTION is the section name, e.g. Sprints</note>
       </notes>
       <segment state="translated">
@@ -34320,7 +34332,7 @@
     </unit>
     <unit id="350640362023936582">
       <notes>
-        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:365</note>
+        <note category="location">src/app/features/automations/components/automation-rules-table.component.ts:364</note>
         <note category="description">Tooltip on the switch that turns an automation on</note>
       </notes>
       <segment state="translated">
@@ -34340,7 +34352,7 @@
     </unit>
     <unit id="5787827157889164686">
       <notes>
-        <note category="location">src/app/shell/shell-menu-link.component.ts:169</note>
+        <note category="location">src/app/shell/shell-menu-link.component.ts:166</note>
         <note category="description">Accessible label for the control that expands a sidebar sub-menu. SECTION is the section name, e.g. Sprints</note>
       </notes>
       <segment state="translated">
@@ -34492,8 +34504,8 @@
         <note category="location">src/app/features/settings/settings.routes.ts:57</note>
         <note category="location">src/app/features/settings/views/personal-general-settings-view/personal-general-settings-view.component.ts:34,37</note>
         <note category="location">src/app/features/settings/views/workspace-general-settings-view/workspace-general-settings-view.component.ts:21,24</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:349</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:435</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:373</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:459</note>
         <note category="description">Breadcrumb for general personal settings</note>
       </notes>
       <segment state="translated">
@@ -34508,7 +34520,7 @@
         <note category="location">src/app/features/settings/settings.routes.ts:83</note>
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:66,67</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:90</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:365</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:389</note>
         <note category="location">src/app/static/components/status-filter/status-filter.component.ts:50,51</note>
         <note category="description">Name of the statuses permission group</note>
       </notes>
@@ -34531,7 +34543,7 @@
       <notes>
         <note category="location">src/app/features/settings/settings.routes.ts:124</note>
         <note category="location">src/app/shell/place-commands.service.ts:239</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:381</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:405</note>
         <note category="description">Breadcrumb for workspace service account settings</note>
       </notes>
       <segment state="translated">
@@ -35881,7 +35893,7 @@
     <unit id="2395695896327760676">
       <notes>
         <note category="location">src/app/shell/place-commands.service.ts:167</note>
-        <note category="location">src/app/shell/shell-sidebar.component.ts:445</note>
+        <note category="location">src/app/shell/shell-sidebar.component.ts:469</note>
         <note category="description">Command palette place for personal notification preference settings</note>
       </notes>
       <segment state="translated">
@@ -36125,7 +36137,7 @@
     </unit>
     <unit id="9194597009662429193">
       <notes>
-        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:70,72</note>
+        <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:81,83</note>
         <note category="description">Heading of the dashboard current-sprint card</note>
       </notes>
       <segment state="initial">

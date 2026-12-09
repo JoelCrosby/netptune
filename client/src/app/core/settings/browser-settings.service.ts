@@ -21,6 +21,7 @@ export interface BrowserSettings {
   'ai.review.mode': DiffMode;
   'ai.review.listWidth': number;
   'datatable.columns': Record<string, DatatableColumnPreference[]>;
+  'dashboard.pinnedCount': Record<string, number>;
 }
 
 export type BrowserSettingKey = keyof BrowserSettings;
@@ -30,6 +31,7 @@ const BROWSER_SETTINGS_KEY = 'Netptune-settings';
 const clearedOnSignOut = new Set<BrowserSettingKey>([
   'ai.drafts',
   'ai.sessions',
+  'dashboard.pinnedCount',
   'pages.treeExpanded',
 ]);
 

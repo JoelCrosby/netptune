@@ -11,6 +11,7 @@ import { EmptyStateComponent } from '@static/components/empty-state/empty-state.
 import { ProgressBarComponent } from '@static/components/progress-bar/progress-bar.component';
 import { SprintIdentityComponent } from '@shared/components/sprint-identity/sprint-identity.component';
 import { SkeletonComponent } from '@static/components/skeleton/skeleton.component';
+import { SkeletonStatStripComponent } from '@static/components/skeleton/skeleton-stat-strip.component';
 import {
   StatStripComponent,
   StatStripItem,
@@ -30,6 +31,7 @@ import { PanelBodyComponent } from '@static/components/panel-body.component';
     ProgressBarComponent,
     RouterLink,
     SkeletonComponent,
+    SkeletonStatStripComponent,
     SprintBurndownSparklineComponent,
     SprintIdentityComponent,
     StatStripComponent,
@@ -39,24 +41,33 @@ import { PanelBodyComponent } from '@static/components/panel-body.component';
       <section
         app-panel
         surface="card"
-        class="p-6"
         role="status"
         i18n-aria-label="Accessible label while the current sprint loads"
         aria-label="Loading current sprint">
-        <div class="flex items-start gap-3">
+        <div app-panel-body divider="bottom" class="flex items-start gap-3">
           <app-skeleton class="h-9 w-9 rounded-lg" />
           <div class="flex-1">
-            <app-skeleton class="h-3 w-28" />
-            <app-skeleton class="mt-2 h-5 w-56" />
+            <app-skeleton class="h-4 w-28" />
+            <app-skeleton class="mt-1 h-7 w-56" />
+            <app-skeleton class="mt-1 h-5 w-48" />
           </div>
         </div>
-        <app-skeleton class="mt-6 h-8 w-32" />
-        <app-skeleton class="mt-4 h-2 w-full rounded-full" />
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          @for (tile of skeletonTiles; track $index) {
-            <app-skeleton class="h-10" />
-          }
-        </div>
+
+        <app-panel-body>
+          <app-skeleton class="h-9 w-32" />
+          <app-skeleton class="mt-4 h-2 w-full rounded-full" />
+          <app-skeleton class="mt-4 h-5 w-3/4" />
+        </app-panel-body>
+
+        <app-skeleton-stat-strip />
+
+        @if (burndown.canRead()) {
+          <app-panel-body divider="top">
+            <app-skeleton class="mb-1 h-4 w-24" />
+            <app-skeleton class="h-[110px] w-full" />
+            <app-skeleton class="mt-2 ml-auto h-4 w-20" />
+          </app-panel-body>
+        }
       </section>
     } @else if (sprint(); as sprint) {
       <section app-panel surface="card">
@@ -156,20 +167,23 @@ export class DashboardCurrentSprintCardComponent {
     ClientResponse<SprintDetailViewModel | null>
   >(() => 'api/sprints/current');
 
-  protected readonly skeletonTiles = Array.from({ length: 3 });
-
   readonly sprint = computed(() => this.resource.value()?.payload ?? null);
-
-  readonly isInitialLoad = computed(
-    () => this.resource.isLoading() && !this.resource.hasValue()
-  );
 
   // Sprint report data. Fails quietly (pre-coverage sprint, no baseline, or the viewer lacks
   // reporting access) — the card still renders from the sprint stats above.
-  private readonly burndown = sprintBurndownResource(
+  protected readonly burndown = sprintBurndownResource(
     computed(() => this.sprint()?.id),
     signal({ unit: 'Tasks', timeZone: hostTimeZone() })
   );
+
+  // The burndown adds a stat tile and the sparkline, so the skeleton waits for it too. A reload
+  // reports 'reloading', so a refresh never brings the skeleton back.
+  readonly isInitialLoad = computed(() => {
+    const sprintLoading = this.resource.status() === 'loading';
+    const burndownLoading = this.burndown.status() === 'loading';
+
+    return sprintLoading || burndownLoading;
+  });
 
   // Reading an errored resource throws, and this one is allowed to fail.
   private readonly burndownReport = computed(() => {

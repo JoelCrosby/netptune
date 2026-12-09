@@ -12,7 +12,7 @@ import { NgApexchartsModule } from 'ng-apexcharts';
 @Component({
   selector: 'app-sprint-burndown-mini-chart',
   imports: [NgApexchartsModule],
-  host: { class: 'block' },
+  host: { class: 'block min-h-[110px]' },
   template: `
     <apx-chart
       i18n-aria-label="Accessible name of the sprint burndown sparkline"
