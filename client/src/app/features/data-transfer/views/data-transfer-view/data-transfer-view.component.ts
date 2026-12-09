@@ -98,7 +98,6 @@ const ResumableStages = [
   ],
   template: `
     <app-page-container
-      followsWidthPreference
       [centerPage]="true"
       [marginBottom]="true">
       <app-page-header

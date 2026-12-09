@@ -33,7 +33,6 @@ import { DashboardFlowService } from '../../services/dashboard-flow.service';
   providers: [DashboardFlowService],
   template: `
     <app-page-container
-      followsWidthPreference
       [centerPage]="true"
       [marginBottom]="true">
       <app-page-header

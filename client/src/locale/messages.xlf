@@ -40,7 +40,7 @@
     </unit>
     <unit id="8047164699399437846">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:256,257</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:255,256</note>
         <note category="description">Shown when the relation list fails to load</note>
       </notes>
       <segment>
@@ -88,7 +88,7 @@
     </unit>
     <unit id="7702646444963497962">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:540</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:539</note>
         <note category="description">Column heading for who ran an import</note>
       </notes>
       <segment>
@@ -125,7 +125,7 @@
     </unit>
     <unit id="7713123645366708778">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:677</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:676</note>
         <note category="description">An import whose file has been read</note>
       </notes>
       <segment>
@@ -245,7 +245,7 @@
     </unit>
     <unit id="8109676390252768717">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:157,158</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:156,157</note>
         <note category="description">Heading above the tasks using a tag</note>
       </notes>
       <segment>
@@ -597,7 +597,7 @@
     </unit>
     <unit id="1570107404481300948">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:273,274</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:272,273</note>
         <note category="description">Shown when the import history fails to load</note>
       </notes>
       <segment>
@@ -624,7 +624,7 @@
     </unit>
     <unit id="1577576942644957924">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:89,90</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:88,89</note>
         <note category="description">Shown when a tag detail page fails to load</note>
       </notes>
       <segment>
@@ -734,7 +734,7 @@
     </unit>
     <unit id="5321164057411888974">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:689</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:688</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:590</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-list.component.ts:265</note>
         <note category="description">An import that has been rolled back</note>
@@ -1125,7 +1125,7 @@
     </unit>
     <unit id="4393155387750539833">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:205,206</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:204,205</note>
         <note category="description">Button that deletes a relation type</note>
       </notes>
       <segment>
@@ -1309,7 +1309,7 @@
     </unit>
     <unit id="338954840845347808">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:249,250</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:248,249</note>
         <note category="description">Explains how long an import stays undoable</note>
       </notes>
       <segment>
@@ -2172,7 +2172,7 @@
     </unit>
     <unit id="7346727647887816962">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:797</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:796</note>
         <note category="description">Warns that deleting an export also removes its file</note>
       </notes>
       <segment>
@@ -2235,7 +2235,7 @@
     </unit>
     <unit id="7729368131710513135">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:237,239</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:236,238</note>
         <note category="description">Explains that links to archived tasks are still listed</note>
       </notes>
       <segment>
@@ -2307,9 +2307,9 @@
     </unit>
     <unit id="1955280138914914248">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:220,221</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:202,203</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:144,145</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:219,220</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:201,202</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:143,144</note>
         <note category="description">Heading above the list of things using an item</note>
       </notes>
       <segment>
@@ -2396,8 +2396,8 @@
         <note category="location">src/app/features/boards/components/move-tasks-dialog/move-tasks-dialog.component.ts:76,79</note>
         <note category="location">src/app/features/boards/components/reassign-tasks-dialog/reassign-tasks-dialog.component.ts:102,105</note>
         <note category="location">src/app/features/calendar/dialogs/calendar-move-task-dialog.component.ts:61,64</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:799</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:821</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:798</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:820</note>
         <note category="location">src/app/features/pages/dialogs/query-picker-dialog.component.ts:53,58</note>
         <note category="location">src/app/features/pages/dialogs/sprint-picker-dialog.component.ts:54,59</note>
         <note category="location">src/app/features/settings/components/assistant/assistant-connection-dialog.component.ts:219,222</note>
@@ -2435,9 +2435,9 @@
     </unit>
     <unit id="3491624179126991098">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:223,226</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:205,208</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:147,150</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:222,225</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:204,207</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:146,149</note>
         <note category="description">Description of the list of things using an item</note>
       </notes>
       <segment>
@@ -2700,8 +2700,8 @@
         <note category="location">src/app/entry/dialogs/task-detail-dialog/shared/task-detail-comments.service.ts:160</note>
         <note category="location">src/app/features/automations/views/automation-detail-view/automation-detail-view.component.ts:539</note>
         <note category="location">src/app/features/automations/views/automations-view/automations-view.component.ts:272</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:798</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:820</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:797</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:819</note>
         <note category="location">src/app/features/notifications/components/notifications-table/notifications-table.component.ts:195</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list.component.ts:139</note>
         <note category="location">src/app/features/projects/views/projects-view/projects-view.component.ts:249</note>
@@ -3582,7 +3582,7 @@
       <notes>
         <note category="location">src/app/core/services/tag-commands.service.ts:77</note>
         <note category="location">src/app/core/services/tag-commands.service.ts:80</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:367</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:366</note>
         <note category="description">Confirms the action in a dialog</note>
       </notes>
       <segment>
@@ -4352,8 +4352,8 @@
     </unit>
     <unit id="2956098160626271284">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:631</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:683</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:630</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:682</note>
         <note category="description">An export that is being produced</note>
       </notes>
       <segment>
@@ -4489,7 +4489,7 @@
     </unit>
     <unit id="6746921307284578995">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:137,138</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:136,137</note>
         <note category="description">Shown when the export history fails to load</note>
       </notes>
       <segment>
@@ -4825,6 +4825,15 @@
         <source>Suspended</source>
       </segment>
     </unit>
+    <unit id="5851487408181074489">
+      <notes>
+        <note category="location">src/app/features/settings/components/appearance-preferences/appearance-preferences.component.ts:33</note>
+        <note category="description">Description of the page width preference</note>
+      </notes>
+      <segment>
+        <source>How far pages stretch across the window.</source>
+      </segment>
+    </unit>
     <unit id="5851560788527570644">
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:618</note>
@@ -4927,7 +4936,7 @@
     </unit>
     <unit id="4043049091728011235">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:637</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:636</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-work-log.component.ts:371</note>
         <note category="description">An export a member stopped</note>
       </notes>
@@ -5056,11 +5065,11 @@
         <note category="location">src/app/features/automations/components/automation-settings-editor.component.ts:70</note>
         <note category="location">src/app/features/boards/components/create-board/create-board.component.ts:68,69</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list-project-sprint.component.ts:23</note>
-        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:30,33</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:91</note>
+        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:29,32</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:90</note>
         <note category="location">src/app/features/settings/components/notification-subscriptions/notification-subscriptions.component.ts:371</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:386</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:306</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:385</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:305</note>
         <note category="location">src/app/features/sprints/dialogs/create-sprint-dialog.component.ts:47</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:27</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:50</note>
@@ -5329,10 +5338,10 @@
         <note category="location">src/app/features/automations/models/task-update-fields.ts:34</note>
         <note category="location">src/app/features/boards/components/board-filters-dialog/board-filters-dialog.component.ts:66,67</note>
         <note category="location">src/app/features/boards/util/board-task-sort.ts:30</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:450</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:449</note>
         <note category="location">src/app/features/pages/components/page-folder-contents.component.ts:144</note>
         <note category="location">src/app/features/settings/settings.routes.ts:96</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:101,104</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:100,103</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:31</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:41</note>
         <note category="location">src/app/static/components/status-filter/status-filter.component.ts:32,33</note>
@@ -5632,7 +5641,7 @@
         <note category="location">src/app/features/automations/models/task-update-fields.ts:89</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list-project-sprint.component.ts:39</note>
         <note category="location">src/app/features/reporting/components/sprint-velocity-table.component.ts:53</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:146</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:145</note>
         <note category="location">src/app/features/settings/components/notification-subscriptions/notification-subscriptions.component.ts:377</note>
         <note category="location">src/app/features/sprints/views/sprint-detail-view/sprint-detail-view.component.ts:53</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:28</note>
@@ -5719,7 +5728,7 @@
       <notes>
         <note category="location">src/app/entry/dialogs/bulk-edit-tasks-dialog/bulk-edit-fields.ts:40</note>
         <note category="location">src/app/features/automations/models/automation-query-builder.ts:302</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:195</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:194</note>
         <note category="description">Label of the story points field</note>
       </notes>
       <segment>
@@ -5736,8 +5745,8 @@
         <note category="location">src/app/features/automations/components/automation-create-task-editor.component.ts:113,115</note>
         <note category="location">src/app/features/automations/models/task-update-fields.ts:59</note>
         <note category="location">src/app/features/boards/components/board-filters-dialog/board-filters-dialog.component.ts:46,48</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:394</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:314</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:393</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:313</note>
         <note category="description">Task field that an automation can watch for changes</note>
       </notes>
       <segment>
@@ -5974,7 +5983,7 @@
         <note category="location">src/app/entry/dialogs/create-relation-type-dialog/create-relation-type-dialog.component.ts:56,57</note>
         <note category="location">src/app/entry/dialogs/status-dialog/status-dialog.component.ts:75,76</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:252</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:155,156</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:154,155</note>
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:218</note>
         <note category="description">Label of the relation category field</note>
       </notes>
@@ -6027,14 +6036,14 @@
         <note category="location">src/app/features/settings/components/service-accounts/edit-service-account-dialog.component.ts:210</note>
         <note category="location">src/app/features/settings/components/workspace-details/workspace-details.component.ts:74,76</note>
         <note category="location">src/app/features/settings/components/workspace-details/workspace-details.component.ts:144</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:149</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:376</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:148</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:375</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:238</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:139</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:346</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:138</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:345</note>
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:211</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:107</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:271</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:106</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:270</note>
         <note category="location">src/app/features/settings/views/tags-view/tags-view.component.ts:133</note>
         <note category="location">src/app/features/sprints/dialogs/create-sprint-dialog.component.ts:60,61</note>
         <note category="location">src/app/features/sprints/dialogs/create-sprint-dialog.component.ts:134</note>
@@ -6099,7 +6108,7 @@
       <notes>
         <note category="location">src/app/entry/dialogs/create-relation-type-dialog/create-relation-type-dialog.component.ts:91,93</note>
         <note category="location">src/app/entry/dialogs/edit-relation-type-dialog/edit-relation-type-dialog.component.ts:77,82</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:165,169</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:164,168</note>
         <note category="description">Label of the field for the reverse direction of a relation</note>
       </notes>
       <segment>
@@ -6364,8 +6373,8 @@
         <note category="location">src/app/features/settings/components/service-accounts/create-service-account-dialog.component.ts:106,108</note>
         <note category="location">src/app/features/settings/components/service-accounts/edit-service-account-dialog.component.ts:64,66</note>
         <note category="location">src/app/features/settings/components/workspace-details/workspace-details.component.ts:91,94</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:172,175</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:144,147</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:171,174</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:143,146</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:159,162</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:40</note>
         <note category="description">Task field that an automation can watch for changes</note>
@@ -6550,8 +6559,8 @@
     </unit>
     <unit id="6001895196013252405">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:217,219</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:159,161</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:216,218</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:158,160</note>
         <note category="description">Explains that archived tasks are left out</note>
       </notes>
       <segment>
@@ -6569,7 +6578,7 @@
     </unit>
     <unit id="6006142956490189252">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:796</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:795</note>
         <note category="description">Title of the dialog that confirms deleting an export</note>
       </notes>
       <segment>
@@ -6606,7 +6615,7 @@
     <unit id="8406721537832870070">
       <notes>
         <note category="location">src/app/entry/dialogs/edit-relation-type-dialog/edit-relation-type-dialog.component.ts:56,61</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:136,141</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:135,140</note>
         <note category="description">Explains that a relation type&apos;s category cannot be changed. CATEGORY is the category name</note>
       </notes>
       <segment>
@@ -6619,9 +6628,9 @@
         <note category="location">src/app/entry/dialogs/status-dialog/status-dialog.component.ts:70,73</note>
         <note category="location">src/app/features/boards/components/create-board/create-board.component.ts:79,81</note>
         <note category="location">src/app/features/settings/components/workspace-details/workspace-details.component.ts:97,100</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:178,181</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:177,180</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:232</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:150,153</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:149,152</note>
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:205</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:165,168</note>
         <note category="description">Label of the colour picker field</note>
@@ -6660,7 +6669,7 @@
     <unit id="3080368134005829146">
       <notes>
         <note category="location">src/app/entry/dialogs/edit-relation-type-dialog/edit-relation-type-dialog.component.ts:93,98</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:189,191</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:188,190</note>
         <note category="description">Button that saves changes to the relation type</note>
       </notes>
       <segment>
@@ -6779,7 +6788,7 @@
     <unit id="3095755724292513950">
       <notes>
         <note category="location">src/app/core/transforms/entity-type.ts:24</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:96,99</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:95,98</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:33</note>
         <note category="description">Name of the relation type entity in activity and audit logs</note>
       </notes>
@@ -6961,7 +6970,7 @@
     </unit>
     <unit id="8390210831451931366">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:140</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:139</note>
         <note category="description">Names the rows of the export history table</note>
       </notes>
       <segment>
@@ -7011,7 +7020,7 @@
     <unit id="3034679798924651226">
       <notes>
         <note category="location">src/app/features/automations/components/automation-relation-editor.component.ts:47,49</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:404</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:403</note>
         <note category="description">Label of the relation field</note>
       </notes>
       <segment>
@@ -7124,7 +7133,7 @@
       <notes>
         <note category="location">src/app/features/pages/components/page-meta-chips.component.ts:46,49</note>
         <note category="location">src/app/features/settings/settings.routes.ts:76</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:84,85</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:83,84</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-kind.ts:47</note>
         <note category="description">Button that adds or removes tags on a page</note>
       </notes>
@@ -7254,8 +7263,8 @@
     </unit>
     <unit id="5898235959611677094">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:281,283</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:222,224</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:280,282</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:221,223</note>
         <note category="description">Heading of an empty task list on a usage page</note>
       </notes>
       <segment>
@@ -7571,7 +7580,7 @@
     </unit>
     <unit id="4315644716788167441">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:368</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:367</note>
         <note category="description">Asks the user to confirm deleting a tag. NAME is the tag name, COUNT is how many tasks carry it</note>
       </notes>
       <segment>
@@ -8320,9 +8329,9 @@
     <unit id="5203279511751768967">
       <notes>
         <note category="location">src/app/features/audit/components/audit-filters/audit-date-range.component.ts:14</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:103</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:102</note>
         <note category="location">src/app/features/roadmap/components/roadmap-filters.component.ts:43</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:398</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:397</note>
         <note category="location">src/app/shared/components/query-builder/query-condition-editor.component.ts:105,106</note>
         <note category="description">Label of the start-date filter</note>
       </notes>
@@ -8379,9 +8388,9 @@
     <unit id="1640609344969975994">
       <notes>
         <note category="location">src/app/features/audit/components/audit-filters/audit-date-range.component.ts:36</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:112</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:111</note>
         <note category="location">src/app/features/roadmap/components/roadmap-filters.component.ts:52</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:410</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:409</note>
         <note category="location">src/app/shared/components/query-builder/query-condition-editor.component.ts:113,114</note>
         <note category="description">Label of the end-date filter</note>
       </notes>
@@ -8492,7 +8501,7 @@
     </unit>
     <unit id="2374414794557761478">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:118,119</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:117,118</note>
         <note category="description">Button that saves changes to the tag</note>
       </notes>
       <segment>
@@ -8564,7 +8573,7 @@
     </unit>
     <unit id="5984576492523544263">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:187,188</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:186,187</note>
         <note category="description">Button that deletes a status</note>
       </notes>
       <segment>
@@ -8991,7 +9000,7 @@
     <unit id="8650499415827640724">
       <notes>
         <note category="location">src/app/features/audit/dialogs/audit-log-detail-dialog.component.ts:183</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:526</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:525</note>
         <note category="description">Label shown in the interface</note>
       </notes>
       <segment>
@@ -10250,8 +10259,8 @@
     <unit id="2176659033176029418">
       <notes>
         <note category="location">src/app/core/tasks/task-columns.ts:58</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:370</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:290</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:369</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:289</note>
         <note category="description">Column heading for the task reference</note>
       </notes>
       <segment>
@@ -10431,7 +10440,7 @@
     </unit>
     <unit id="8562778474158270448">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:691</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:690</note>
         <note category="description">An import nobody finished configuring</note>
       </notes>
       <segment>
@@ -10608,7 +10617,7 @@
     <unit id="8932917860978648376">
       <notes>
         <note category="location">src/app/features/automations/components/automation-action-editor.component.ts:132,133</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:123</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:122</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-field-editor.component.ts:110,111</note>
         <note category="description">Label of the unit field</note>
       </notes>
@@ -10627,7 +10636,7 @@
     </unit>
     <unit id="6864532272110873850">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:233,235</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:232,234</note>
         <note category="description">Heading above the task links using a relation type</note>
       </notes>
       <segment>
@@ -10665,7 +10674,7 @@
       <notes>
         <note category="location">src/app/features/automations/components/automation-action-editor.component.ts:139,140</note>
         <note category="location">src/app/features/automations/models/automation-query-builder.ts:304</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:197</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:196</note>
         <note category="location">src/app/features/sprints/dialogs/sprint-completion-dialog.component.ts:358</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-field-diff.ts:192</note>
         <note category="description">Delay unit: hours</note>
@@ -11608,7 +11617,7 @@
     </unit>
     <unit id="4754993936947658096">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:681</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:680</note>
         <note category="description">An import that has been dry-run</note>
       </notes>
       <segment>
@@ -12024,7 +12033,7 @@
     <unit id="6423210280939340786">
       <notes>
         <note category="location">src/app/core/util/ai-review-copy.ts:36</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:633</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:632</note>
         <note category="description">Readiness of a task whose review has no open findings</note>
       </notes>
       <segment>
@@ -12465,7 +12474,7 @@
     </unit>
     <unit id="3542436707982684146">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:108,109</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:107,108</note>
         <note category="description">Shown when a status detail page fails to load</note>
       </notes>
       <segment>
@@ -12529,7 +12538,7 @@
     </unit>
     <unit id="1525443335158357208">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:813</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:812</note>
         <note category="description">Warns that deleting a committed import gives up undo</note>
       </notes>
       <segment>
@@ -13059,8 +13068,8 @@
     </unit>
     <unit id="8497552253509503838">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:276,277</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:301,302</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:275,276</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:300,301</note>
         <note category="location">src/app/static/components/task-name.component.ts:50,52</note>
         <note category="description">Marks a deleted task</note>
       </notes>
@@ -13070,7 +13079,7 @@
     </unit>
     <unit id="7343458434870773763">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:513</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:512</note>
         <note category="description">Column heading for the state of an import</note>
       </notes>
       <segment>
@@ -13278,7 +13287,7 @@
     </unit>
     <unit id="7046128589684724143">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:197,199</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:196,198</note>
         <note category="description">Accessible label for the export download button</note>
       </notes>
       <segment>
@@ -13695,7 +13704,7 @@
     </unit>
     <unit id="8951117304119903136">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:236,237</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:235,236</note>
         <note category="description">Explains when export rows start appearing</note>
       </notes>
       <segment>
@@ -14521,8 +14530,8 @@
     <unit id="5727110993298059160">
       <notes>
         <note category="location">src/app/features/data-transfer/components/import-steps/import-source-step.component.ts:138</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:470</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:533</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:469</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:532</note>
         <note category="description">Counts the rows found in an import file</note>
       </notes>
       <segment>
@@ -15366,7 +15375,7 @@
     </unit>
     <unit id="7984607742745700304">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:215,216</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:214,215</note>
         <note category="description">Heading above the tasks using a status</note>
       </notes>
       <segment>
@@ -15432,7 +15441,7 @@
     </unit>
     <unit id="5877588706047001067">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:111,112</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:110,111</note>
         <note category="description">Heading above the relation type edit form</note>
       </notes>
       <segment>
@@ -15822,8 +15831,8 @@
     </unit>
     <unit id="483004486856869707">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:239,241</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:180,182</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:238,240</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:179,181</note>
         <note category="description">Link that opens the task list filtered to one item</note>
       </notes>
       <segment>
@@ -15883,8 +15892,8 @@
         <note category="location">src/app/core/automations/automation-copy.ts:182</note>
         <note category="location">src/app/core/automations/automation-copy.ts:192</note>
         <note category="location">src/app/features/automations/components/automation-run-history.component.ts:317</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:635</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:687</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:634</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:686</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:594</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-dialog.component.ts:775</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-list.component.ts:262</note>
@@ -16248,15 +16257,6 @@
       </notes>
       <segment>
         <source>When a sprint ends today, for every task in it</source>
-      </segment>
-    </unit>
-    <unit id="3038936724563079427">
-      <notes>
-        <note category="location">src/app/features/settings/components/appearance-preferences/appearance-preferences.component.ts:33</note>
-        <note category="description">Description of the page width preference</note>
-      </notes>
-      <segment>
-        <source>How far list, dashboard and report pages stretch across the window.</source>
       </segment>
     </unit>
     <unit id="3039940756451018621">
@@ -16742,8 +16742,8 @@
     </unit>
     <unit id="2825093609304249365">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:547</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:675</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:546</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:674</note>
         <note category="description">Column heading for when an import was uploaded</note>
       </notes>
       <segment>
@@ -16889,7 +16889,7 @@
     </unit>
     <unit id="5846098745343293658">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:818</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:817</note>
         <note category="description">Title of the dialog that confirms deleting an import</note>
       </notes>
       <segment>
@@ -17008,7 +17008,7 @@
     </unit>
     <unit id="1326977467186694964">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:104,106</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:103,105</note>
         <note category="description">Accessible label for the report start date</note>
       </notes>
       <segment>
@@ -17358,7 +17358,7 @@
     </unit>
     <unit id="3650965204243552982">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:128,130</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:127,129</note>
         <note category="description">Button that opens the guided export builder</note>
       </notes>
       <segment>
@@ -17379,11 +17379,11 @@
         <note category="location">src/app/features/automations/views/automation-detail-view/automation-detail-view.component.ts:207,209</note>
         <note category="location">src/app/features/automations/views/automations-view/automations-view.component.ts:82,84</note>
         <note category="location">src/app/features/profile/views/profile-view/profile-view.component.ts:41,44</note>
-        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:65,67</note>
+        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:64,66</note>
         <note category="location">src/app/features/queries/views/queries-view/queries-view.component.ts:64,66</note>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:105,107</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:110,112</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:91,93</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:104,106</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:109,111</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:90,92</note>
         <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:76,78</note>
         <note category="description">Advice shown when a page fails to load</note>
       </notes>
@@ -17475,7 +17475,7 @@
     <unit id="8455204924704616723">
       <notes>
         <note category="location">src/app/core/transforms/entity-type.ts:26</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:520</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:519</note>
         <note category="description">Name of the workspace file entity in activity and audit logs</note>
       </notes>
       <segment>
@@ -17556,7 +17556,7 @@
     </unit>
     <unit id="5044351709300326566">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:376,377</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:375,376</note>
         <note category="description">Explains when import rows start appearing</note>
       </notes>
       <segment>
@@ -17785,7 +17785,7 @@
     </unit>
     <unit id="383181061702648553">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:629</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:628</note>
         <note category="description">An export that has not started yet</note>
       </notes>
       <segment>
@@ -17836,7 +17836,7 @@
     </unit>
     <unit id="611603307113213973">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:113,115</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:112,114</note>
         <note category="description">Description of the relation type edit form</note>
       </notes>
       <segment>
@@ -18417,7 +18417,7 @@
     <unit id="146442697456175258">
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:610</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:107,110</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:106,109</note>
         <note category="location">src/app/features/settings/settings.routes.ts:130</note>
         <note category="location">src/app/shell/shell-sidebar.component.ts:405</note>
         <note category="description">Name of the data permission group</note>
@@ -18443,7 +18443,7 @@
         <note category="location">src/app/features/project-tasks/views/project-tasks-view/project-tasks-view.component.ts:39</note>
         <note category="location">src/app/features/project-tasks/views/project-tasks-view/project-tasks-view.component.ts:53</note>
         <note category="location">src/app/features/reporting/components/workload-table.component.ts:49</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:125,126</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:124,125</note>
         <note category="location">src/app/features/settings/views/statuses-view/statuses-view.component.ts:226</note>
         <note category="location">src/app/features/settings/views/tags-view/tags-view.component.ts:140</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-summary.ts:85</note>
@@ -18531,7 +18531,7 @@
     </unit>
     <unit id="7171889468809878081">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:374,375</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:373,374</note>
         <note category="description">Heading when a workspace has never imported anything</note>
       </notes>
       <segment>
@@ -18875,8 +18875,8 @@
     </unit>
     <unit id="1034048203718173888">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:226,229</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:167,170</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:225,228</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:166,169</note>
         <note category="description">Number of tasks using a status. COUNT is the number of tasks</note>
       </notes>
       <segment>
@@ -19162,7 +19162,7 @@
     </unit>
     <unit id="7856854208950034768">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:493</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:492</note>
         <note category="description">Title of the confirmation dialog for deleting a relation type</note>
       </notes>
       <segment>
@@ -19433,7 +19433,7 @@
     </unit>
     <unit id="8713752143619372030">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:209,211</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:208,210</note>
         <note category="description">Accessible label for the export cancel button</note>
       </notes>
       <segment>
@@ -19563,7 +19563,7 @@
       <notes>
         <note category="location">src/app/features/calendar/components/calendar-toolbar/calendar-toolbar.component.ts:50,52</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list-project-sprint.component.ts:24,26</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:92,94</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:91,93</note>
         <note category="location">src/app/features/roadmap/components/roadmap-filters.component.ts:134,136</note>
         <note category="description">Filter option including every project</note>
       </notes>
@@ -19791,7 +19791,7 @@
     </unit>
     <unit id="1023931309557040065">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:347,349</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:346,348</note>
         <note category="description">Accessible label for the import undo button</note>
       </notes>
       <segment>
@@ -20371,7 +20371,7 @@
     </unit>
     <unit id="6570363013146073520">
       <notes>
-        <note category="location">src/app/features/dashboard/views/dashboard-view/dashboard-view.component.ts:41,43</note>
+        <note category="location">src/app/features/dashboard/views/dashboard-view/dashboard-view.component.ts:40,42</note>
         <note category="location">src/app/shell/shell-sidebar.component.ts:162</note>
         <note category="location">src/app/workspace.routes.ts:55</note>
         <note category="description">Page title for the dashboard</note>
@@ -20914,7 +20914,7 @@
     </unit>
     <unit id="4878739351848976503">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:311,313</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:310,312</note>
         <note category="description">Heading of an empty relation list on a usage page</note>
       </notes>
       <segment>
@@ -21090,7 +21090,7 @@
     </unit>
     <unit id="2194591546577080727">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:679</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:678</note>
         <note category="description">An import whose columns have been mapped</note>
       </notes>
       <segment>
@@ -21199,7 +21199,7 @@
     </unit>
     <unit id="2511878039894643291">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:720</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:719</note>
         <note category="description">Summary of how many rows an import created, updated and skipped</note>
       </notes>
       <segment>
@@ -21345,8 +21345,8 @@
     <unit id="8762534944604959180">
       <notes>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list.component.ts:39,42</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:248,249</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:189,190</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:247,248</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:188,189</note>
         <note category="location">src/app/static/components/task-table.component.ts:98</note>
         <note category="description">Shown when the task list fails to load</note>
       </notes>
@@ -21445,7 +21445,7 @@
     </unit>
     <unit id="5058483321290632814">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:220,222</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:219,221</note>
         <note category="description">Accessible label for the export delete button</note>
       </notes>
       <segment>
@@ -21554,7 +21554,7 @@
     </unit>
     <unit id="4433209389805860491">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:360,362</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:359,361</note>
         <note category="description">Accessible label for the import delete button</note>
       </notes>
       <segment>
@@ -21609,7 +21609,7 @@
     </unit>
     <unit id="3953140809261219704">
       <notes>
-        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:63,64</note>
+        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:62,63</note>
         <note category="description">Shown when a project fails to load</note>
       </notes>
       <segment>
@@ -21788,8 +21788,8 @@
     </unit>
     <unit id="4663393004124331220">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:121,122</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:126,127</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:120,121</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:125,126</note>
         <note category="description">Marks a built-in item</note>
       </notes>
       <segment>
@@ -22323,7 +22323,7 @@
     <unit id="2873196070623992437">
       <notes>
         <note category="location">src/app/features/dashboard/components/charts/velocity-chart.component.ts:40</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:685</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:684</note>
         <note category="location">src/app/features/reporting/components/sprint-report.component.ts:242</note>
         <note category="location">src/app/features/reporting/components/sprint-velocity-table.component.ts:61</note>
         <note category="location">src/app/features/sprints/components/sprint-overview.component.ts:286</note>
@@ -22644,7 +22644,7 @@
     </unit>
     <unit id="2105499142972466940">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:123,125</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:122,124</note>
         <note category="description">Explains how long an export stays downloadable</note>
       </notes>
       <segment>
@@ -22752,7 +22752,7 @@
     </unit>
     <unit id="2768015041703766826">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:814</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:813</note>
         <note category="description">Warns that deleting an import also removes its file</note>
       </notes>
       <segment>
@@ -23006,7 +23006,7 @@
     <unit id="1868606282505332204">
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:620</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:68,72</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:67,71</note>
         <note category="location">src/app/shell/place-commands.service.ts:13</note>
         <note category="location">src/app/shell/shell-sidebar.component.ts:244</note>
         <note category="location">src/app/workspace.routes.ts:102</note>
@@ -23036,7 +23036,7 @@
     </unit>
     <unit id="8395914283364907947">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:81,85</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:80,84</note>
         <note category="description">Explains what the report filters control</note>
       </notes>
       <segment>
@@ -23054,8 +23054,8 @@
     </unit>
     <unit id="408476512549431766">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:79,80</note>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:87,89</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:78,79</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:86,88</note>
         <note category="description">Heading of the report filter card</note>
       </notes>
       <segment>
@@ -23064,7 +23064,7 @@
     </unit>
     <unit id="877780134171662191">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:132,133</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:131,132</note>
         <note category="description">Label of the report grouping filter</note>
       </notes>
       <segment>
@@ -23118,7 +23118,7 @@
     </unit>
     <unit id="2988589012964101797">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:135</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:134</note>
         <note category="description">Report grouping by day</note>
       </notes>
       <segment>
@@ -23146,7 +23146,7 @@
     </unit>
     <unit id="928838138686087140">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:201</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:200</note>
         <note category="description">Report grouping by week</note>
       </notes>
       <segment>
@@ -23329,7 +23329,7 @@
         <note category="location">src/app/features/data-transfer/components/export-steps/export-format-step.component.ts:28</note>
         <note category="location">src/app/features/data-transfer/components/export-steps/export-format-step.component.ts:34</note>
         <note category="location">src/app/features/data-transfer/components/export-steps/export-review-step.component.ts:134</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:463</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:462</note>
         <note category="location">src/app/features/data-transfer/views/export-wizard-view/export-wizard-view.component.ts:97,98</note>
         <note category="description">Heading of the export format step</note>
       </notes>
@@ -23499,8 +23499,8 @@
         <note category="location">src/app/core/util/ai-client-context.ts:33</note>
         <note category="location">src/app/features/automations/components/automation-run-history.component.ts:133,134</note>
         <note category="location">src/app/features/roadmap/components/roadmap-timeline.component.ts:72,73</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:378</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:298</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:377</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:297</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:26</note>
         <note category="description">Column heading for the task name</note>
       </notes>
@@ -23705,7 +23705,7 @@
     </unit>
     <unit id="5249135576117895248">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:245,248</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:244,247</note>
         <note category="description">Number of task links using a relation type. COUNT is the number of links</note>
       </notes>
       <segment>
@@ -23835,7 +23835,7 @@
     </unit>
     <unit id="4782869372248003542">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:234,235</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:233,234</note>
         <note category="description">Heading when a workspace has never exported anything</note>
       </notes>
       <segment>
@@ -23945,7 +23945,7 @@
     </unit>
     <unit id="5750579446813656351">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:97,98</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:96,97</note>
         <note category="description">Heading above the tag edit form</note>
       </notes>
       <segment>
@@ -24043,9 +24043,9 @@
     </unit>
     <unit id="9092123752727924180">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:315,317</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:285,286</note>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:226,227</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:314,316</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:284,285</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:225,226</note>
         <note category="description">Explains that nothing currently uses the item being viewed</note>
       </notes>
       <segment>
@@ -25270,7 +25270,7 @@
     </unit>
     <unit id="7331635054649292901">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:103,104</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:102,103</note>
         <note category="description">Shown when a relation type detail page fails to load</note>
       </notes>
       <segment>
@@ -25999,7 +25999,7 @@
     </unit>
     <unit id="6828663359167389620">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:116,117</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:115,116</note>
         <note category="description">Heading above the status edit form</note>
       </notes>
       <segment>
@@ -26017,7 +26017,7 @@
     </unit>
     <unit id="6830953190149975920">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:157,159</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:156,158</note>
         <note category="location">src/app/features/settings/views/relation-types-view/relation-types-view.component.ts:129,132</note>
         <note category="description">Shown when a relation reads the same in both directions</note>
       </notes>
@@ -26166,7 +26166,7 @@
     </unit>
     <unit id="4023379316864867526">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:263,265</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:262,264</note>
         <note category="description">Button that opens the guided import builder</note>
       </notes>
       <segment>
@@ -26792,7 +26792,7 @@
     </unit>
     <unit id="2943033819969004159">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:486</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:485</note>
         <note category="description">Column heading for when an export was requested</note>
       </notes>
       <segment>
@@ -27162,7 +27162,7 @@
     </unit>
     <unit id="464749780222721589">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:639</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:638</note>
         <note category="description">An export whose file has been removed</note>
       </notes>
       <segment>
@@ -27439,7 +27439,7 @@
     </unit>
     <unit id="108935827638897170">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:131,133</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:130,132</note>
         <note category="location">src/app/features/settings/views/tags-view/tags-view.component.ts:121</note>
         <note category="description">Button that deletes a tag</note>
       </notes>
@@ -27612,7 +27612,7 @@
     </unit>
     <unit id="8960678085928120824">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:276</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:275</note>
         <note category="description">Names the rows of the import history table</note>
       </notes>
       <segment>
@@ -27685,7 +27685,7 @@
     <unit id="5014242337218423887">
       <notes>
         <note category="location">src/app/features/data-transfer/views/archive-import-view/archive-import-view.component.ts:233,235</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:255,257</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:254,256</note>
         <note category="description">Button that commits an archive import</note>
       </notes>
       <segment>
@@ -27742,7 +27742,7 @@
     <unit id="5027851135384593485">
       <notes>
         <note category="location">src/app/entry/dialogs/status-dialog/status-dialog.component.ts:91,94</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:171,172</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:170,171</note>
         <note category="description">Button that saves changes to the status</note>
       </notes>
       <segment>
@@ -28394,7 +28394,7 @@
     </unit>
     <unit id="7462301153729425254">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:457</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:456</note>
         <note category="location">src/app/features/data-transfer/views/export-wizard-view/export-wizard-view.component.ts:66,69</note>
         <note category="location">src/app/features/settings/settings.routes.ts:142</note>
         <note category="location">src/app/features/settings/settings.routes.ts:143</note>
@@ -28406,7 +28406,7 @@
     </unit>
     <unit id="7473967539394647356">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:147,149</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:146,148</note>
         <note category="location">src/app/features/sprints/dialogs/sprint-completion-dialog.component.ts:119,120</note>
         <note category="description">Placeholder option in the sprint filter</note>
       </notes>
@@ -28758,8 +28758,8 @@
     </unit>
     <unit id="7607713563510753803">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:248</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:416</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:247</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:415</note>
         <note category="description">Heading of the import history panel</note>
       </notes>
       <segment>
@@ -29055,7 +29055,7 @@
     </unit>
     <unit id="5416102266216743499">
       <notes>
-        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:37,39</note>
+        <note category="location">src/app/features/projects/views/project-detail-view/project-detail-view.component.ts:36,38</note>
         <note category="description">Accessible label while a project loads</note>
       </notes>
       <segment>
@@ -29120,7 +29120,7 @@
     </unit>
     <unit id="45739481977493163">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:478</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:477</note>
         <note category="location">src/app/features/storage/components/storage-filters.component.ts:148</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-field-editor.component.ts:128,129</note>
         <note category="description">Column heading for the size of an export file</note>
@@ -29283,7 +29283,7 @@
     </unit>
     <unit id="2637409888010075708">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:464</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:463</note>
         <note category="description">Title of the confirmation dialog for deleting a status</note>
       </notes>
       <segment>
@@ -29571,7 +29571,7 @@
     </unit>
     <unit id="8839963009744223515">
       <notes>
-        <note category="location">src/app/features/users/views/user-detail-view/user-detail-view.component.ts:35,36</note>
+        <note category="location">src/app/features/users/views/user-detail-view/user-detail-view.component.ts:34,35</note>
         <note category="description">Shown when a member fails to load</note>
       </notes>
       <segment>
@@ -29580,7 +29580,7 @@
     </unit>
     <unit id="8327886049061327137">
       <notes>
-        <note category="location">src/app/features/users/views/user-detail-view/user-detail-view.component.ts:37,40</note>
+        <note category="location">src/app/features/users/views/user-detail-view/user-detail-view.component.ts:36,39</note>
         <note category="description">Explains why a member may fail to load</note>
       </notes>
       <segment>
@@ -29725,7 +29725,7 @@
     </unit>
     <unit id="3334152991864561474">
       <notes>
-        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:113,114</note>
+        <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:112,113</note>
         <note category="description">Accessible label for the report end date</note>
       </notes>
       <segment>
@@ -29761,7 +29761,7 @@
     </unit>
     <unit id="3339303141258670173">
       <notes>
-        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:99,102</note>
+        <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:98,101</note>
         <note category="description">Description of the tag edit form</note>
       </notes>
       <segment>
@@ -29874,7 +29874,7 @@
     </unit>
     <unit id="8431630160711052087">
       <notes>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:118,120</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:117,119</note>
         <note category="description">Description of the status edit form</note>
       </notes>
       <segment>
@@ -30227,8 +30227,8 @@
     </unit>
     <unit id="628468315033128728">
       <notes>
-        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:494</note>
-        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:465</note>
+        <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:493</note>
+        <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:464</note>
         <note category="description">Asks the user to confirm deleting a relation type. NAME is the relation type name</note>
       </notes>
       <segment>
@@ -32122,8 +32122,8 @@
     </unit>
     <unit id="1890894168383710137">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:122</note>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:409</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:121</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:408</note>
         <note category="description">Heading of the export history panel</note>
       </notes>
       <segment>
@@ -32169,7 +32169,7 @@
     </unit>
     <unit id="2388737961552785761">
       <notes>
-        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:334,335</note>
+        <note category="location">src/app/features/data-transfer/views/data-transfer-view/data-transfer-view.component.ts:333,334</note>
         <note category="description">Accessible label for the import resume link</note>
       </notes>
       <segment>

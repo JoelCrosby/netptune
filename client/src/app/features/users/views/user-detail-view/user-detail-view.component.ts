@@ -23,8 +23,7 @@ import { injectBreadcrumbs } from '@core/services/breadcrumb.service';
     <app-page-container
       [verticalPadding]="false"
       [centerPage]="true"
-      [marginBottom]="true"
-      followsWidthPreference>
+      [marginBottom]="true">
       <app-page-header [title]="user()?.displayName" />
 
       @if (loading()) {

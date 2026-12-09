@@ -74,7 +74,6 @@ import { injectBreadcrumbs } from '@core/services/breadcrumb.service';
   ],
   template: `
     <app-page-container
-      followsWidthPreference
       [centerPage]="true"
       [marginBottom]="true">
       <app-page-header

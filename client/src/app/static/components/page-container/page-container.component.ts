@@ -58,13 +58,6 @@ export class PageContainerComponent {
   // band does, so a page's actions reach the sidebar rather than stopping at the content column.
   readonly stickyFooter = input(false, { transform: booleanAttribute });
 
-  // Default-layout pages keep the centred cap unless they opt in, so forms and
-  // detail views stay readable while width-filling pages follow the preference.
-  // List pages always follow it.
-  readonly followsWidthPreference = input(false, {
-    transform: booleanAttribute,
-  });
-
   private readonly pageWidth = inject(PageWidthService);
   private readonly shellLayout = inject(LayoutService);
 
@@ -89,11 +82,7 @@ export class PageContainerComponent {
     destroyRef.onDestroy(() => this.shellLayout.setPageOwnsScroll(false));
   }
 
-  private readonly capWidth = computed(() => {
-    const followsPreference = this.isList() || this.followsWidthPreference();
-
-    return !followsPreference || this.pageWidth.centered();
-  });
+  private readonly capWidth = computed(() => this.pageWidth.centered());
 
   // Read by PageHeaderComponent and PageBodyComponent through the element
   // injector, so the band and the body can run edge to edge while what sits

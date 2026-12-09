@@ -23,8 +23,7 @@ import { injectBreadcrumbs } from '@core/services/breadcrumb.service';
   template: `
     <app-page-container
       [centerPage]="true"
-      [marginBottom]="true"
-      followsWidthPreference>
+      [marginBottom]="true">
       <app-page-header
         i18n-title="Page title for a single project"
         title="Project" />
