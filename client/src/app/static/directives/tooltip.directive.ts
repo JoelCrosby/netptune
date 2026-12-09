@@ -12,6 +12,7 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { TooltipComponent } from '../components/tooltip/tooltip.component';
+import { TooltipHandle, TooltipService } from '../services/tooltip.service';
 
 export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 
@@ -51,13 +52,13 @@ const POSITIONS: Record<TooltipPosition, ConnectedPosition> = {
 @Directive({
   selector: '[appTooltip]',
   host: {
-    '(mouseenter)': 'show()',
+    '(mouseenter)': 'scheduleShow()',
     '(mouseleave)': 'scheduleHide()',
-    '(focusin)': 'show()',
+    '(focusin)': 'showForKeyboardFocus()',
     '(focusout)': 'hide()',
   },
 })
-export class TooltipDirective implements OnDestroy {
+export class TooltipDirective implements TooltipHandle, OnDestroy {
   appTooltip = input<string | null | undefined>();
   appTooltipPosition = input<TooltipPosition>('top');
   appTooltipDisabled = input<boolean>(false);
@@ -66,8 +67,10 @@ export class TooltipDirective implements OnDestroy {
   private overlay = inject(Overlay);
   private ariaDescriber = inject(AriaDescriber);
   private document = inject(DOCUMENT);
+  private tooltips = inject(TooltipService);
 
   private overlayRef: OverlayRef | null = null;
+  private showTimer: ReturnType<typeof setTimeout> | null = null;
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -85,8 +88,30 @@ export class TooltipDirective implements OnDestroy {
     });
   }
 
+  scheduleShow() {
+    this.clearTimers();
+
+    if (this.overlayRef) return;
+
+    const delay = this.tooltips.openDelay();
+
+    if (!delay) {
+      this.show();
+
+      return;
+    }
+
+    this.showTimer = setTimeout(() => this.show(), delay);
+  }
+
+  showForKeyboardFocus() {
+    const isKeyboardFocus = this.el.nativeElement.matches(':focus-visible');
+
+    if (isKeyboardFocus) this.show();
+  }
+
   show() {
-    this.clearHideTimer();
+    this.clearTimers();
 
     const text = this.appTooltip();
     if (!text || this.appTooltipDisabled() || this.overlayRef) return;
@@ -108,24 +133,29 @@ export class TooltipDirective implements OnDestroy {
     ref.setInput('position', position);
 
     const pane = this.overlayRef.overlayElement;
-    pane.addEventListener('mouseenter', () => this.clearHideTimer());
+    pane.addEventListener('mouseenter', () => this.clearTimers());
     pane.addEventListener('mouseleave', () => this.scheduleHide());
 
     this.document.addEventListener('keydown', this.onDocumentKeydown);
+    this.tooltips.opened(this);
   }
 
   hide() {
-    this.clearHideTimer();
+    this.clearTimers();
 
     if (!this.overlayRef) return;
 
     this.document.removeEventListener('keydown', this.onDocumentKeydown);
     this.overlayRef.dispose();
     this.overlayRef = null;
+    this.tooltips.closed(this);
   }
 
   scheduleHide() {
-    this.clearHideTimer();
+    this.clearTimers();
+
+    if (!this.overlayRef) return;
+
     this.hideTimer = setTimeout(() => this.hide(), HOVER_HIDE_DELAY_MS);
   }
 
@@ -133,10 +163,11 @@ export class TooltipDirective implements OnDestroy {
     if (event.key === 'Escape') this.hide();
   };
 
-  private clearHideTimer() {
-    if (this.hideTimer === null) return;
+  private clearTimers() {
+    if (this.showTimer !== null) clearTimeout(this.showTimer);
+    if (this.hideTimer !== null) clearTimeout(this.hideTimer);
 
-    clearTimeout(this.hideTimer);
+    this.showTimer = null;
     this.hideTimer = null;
   }
 
