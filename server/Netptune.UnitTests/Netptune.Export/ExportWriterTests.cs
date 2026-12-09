@@ -51,6 +51,14 @@ public class ExportWriterTests
     }
 
     [Fact]
+    public async Task CsvWriter_QuotesValuesWithLeadingOrTrailingWhitespace()
+    {
+        var text = await WriteText(ExportFormat.Csv, new ExportOptionsModel(), PaddedNameRecords());
+
+        text.Should().Contain("acme-3,\" Padded task \",todo,,");
+    }
+
+    [Fact]
     public async Task TsvWriter_AlwaysUsesTabRegardlessOfTheConfiguredDelimiter()
     {
         var text = await WriteText(ExportFormat.Tsv, new ExportOptionsModel { Delimiter = ';' });
@@ -112,7 +120,7 @@ public class ExportWriterTests
     {
         await using var output = new MemoryStream();
 
-        await Write(ExportFormat.Xlsx, new ExportOptionsModel(), output);
+        await Write(ExportFormat.Xlsx, new ExportOptionsModel(), output, Records());
 
         output.Seek(0, SeekOrigin.Begin);
 
@@ -126,11 +134,14 @@ public class ExportWriterTests
         sheet.Cell(3, 4).IsEmpty().Should().BeTrue();
     }
 
-    private static async Task<string> WriteText(ExportFormat format, ExportOptionsModel options)
+    private static async Task<string> WriteText(
+        ExportFormat format,
+        ExportOptionsModel options,
+        IAsyncEnumerable<ExportRecord>? records = null)
     {
         await using var output = new MemoryStream();
 
-        await Write(format, options, output);
+        await Write(format, options, output, records ?? Records());
 
         return Encoding.UTF8.GetString(output.ToArray());
     }
@@ -139,17 +150,21 @@ public class ExportWriterTests
     {
         await using var output = new MemoryStream();
 
-        return await Write(format, options, output);
+        return await Write(format, options, output, Records());
     }
 
-    private static Task<long> Write(ExportFormat format, ExportOptionsModel options, Stream output)
+    private static Task<long> Write(
+        ExportFormat format,
+        ExportOptionsModel options,
+        Stream output,
+        IAsyncEnumerable<ExportRecord> records)
     {
         var writer = Writers.Resolve(format);
         var request = new ExportWriteRequest
         {
             RecordTypeName = "Task",
             Fields = Fields(),
-            Records = Records(),
+            Records = records,
             Options = options,
         };
 
@@ -197,6 +212,24 @@ public class ExportWriterTests
                 [TaskFieldKeys.SystemId] = "acme-2",
                 [TaskFieldKeys.Name] = "Second, task",
                 [TaskFieldKeys.Status] = EntityRefBuilder.ForStatus("done"),
+                [TaskFieldKeys.DueDate] = null,
+                [TaskFieldKeys.Tags] = new List<EntityRef>(),
+            },
+        };
+
+        await Task.CompletedTask;
+    }
+
+    private static async IAsyncEnumerable<ExportRecord> PaddedNameRecords()
+    {
+        yield return new ExportRecord
+        {
+            Ref = EntityRefBuilder.ForTask("acme", 3),
+            Values = new Dictionary<string, object?>
+            {
+                [TaskFieldKeys.SystemId] = "acme-3",
+                [TaskFieldKeys.Name] = " Padded task ",
+                [TaskFieldKeys.Status] = EntityRefBuilder.ForStatus("todo"),
                 [TaskFieldKeys.DueDate] = null,
                 [TaskFieldKeys.Tags] = new List<EntityRef>(),
             },

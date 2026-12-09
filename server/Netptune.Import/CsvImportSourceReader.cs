@@ -1,10 +1,8 @@
 using System.Collections.Frozen;
-using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 
 using CsvHelper;
-using CsvHelper.Configuration;
 
 using Netptune.Transfer.Enums;
 using Netptune.Transfer.Mapping;
@@ -71,29 +69,27 @@ public sealed class CsvImportSourceReader : IImportSourceReader
         source.Seek(0, SeekOrigin.Begin);
 
         var encoding = DetectEncoding(source);
-        var configuration = new CsvConfiguration(CultureInfo.InvariantCulture)
+        var csvOptions = new CsvReaderOptions
         {
-            Delimiter = (options.Delimiter ?? ',').ToString(),
-            HasHeaderRecord = false,
-            BadDataFound = null,
-            MissingFieldFound = null,
-            DetectColumnCountChanges = false,
+            Separator = options.Delimiter ?? ',',
+            HasHeader = false,
+            SkipEmptyLines = true,
         };
 
         using var reader = new StreamReader(source, encoding, leaveOpen: true);
-        using var csv = new CsvReader(reader, configuration);
+        using var csv = CsvReader.Create(reader, csvOptions, leaveOpen: true);
 
         var rowNumber = 0;
 
-        while (await csv.ReadAsync())
+        while (await csv.ReadAsync(cancellationToken))
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var values = new string?[csv.Parser.Count];
+            var values = new string?[csv.FieldCount];
 
-            for (var index = 0; index < csv.Parser.Count; index++)
+            for (var index = 0; index < csv.FieldCount; index++)
             {
-                values[index] = csv.Parser[index];
+                values[index] = csv.GetString(index);
             }
 
             rowNumber++;

@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text;
 
 using CsvHelper;
-using CsvHelper.Configuration;
 
 using Mediator;
 
@@ -45,7 +44,7 @@ public sealed class ExportAuditLogQueryHandler : IRequestHandler<ExportAuditLogQ
         }
 
         var rows = await UnitOfWork.EventRecords.GetAuditLogForExport(workspaceId, filter, cancellationToken);
-        var stream = await ToAuditCsvStream(rows);
+        var stream = await ToAuditCsvStream(rows, cancellationToken);
 
         var workspaceKey = Identity.GetWorkspaceKey();
         var filename = $"Netptune-Audit-Export_{workspaceKey}-{DateTime.UtcNow:yy-MMM-dd-HH-mm}.csv";
@@ -58,7 +57,7 @@ public sealed class ExportAuditLogQueryHandler : IRequestHandler<ExportAuditLogQ
         };
     }
 
-    private static IEnumerable<string> Headers =>
+    private static string[] Headers =>
     [
         AppText.AuditExportHeaderId,
         AppText.AuditExportHeaderOccurredAt,
@@ -73,36 +72,40 @@ public sealed class ExportAuditLogQueryHandler : IRequestHandler<ExportAuditLogQ
         AppText.AuditExportHeaderMeta,
     ];
 
-    private static async Task<MemoryStream> ToAuditCsvStream(IEnumerable<AuditLogViewModel> rows)
+    private static async Task<MemoryStream> ToAuditCsvStream(
+        IEnumerable<AuditLogViewModel> rows,
+        CancellationToken cancellationToken)
     {
         var memoryStream = new MemoryStream();
         var writer = new StreamWriter(memoryStream, Encoding.UTF8);
-        var configuration = new CsvConfiguration(CultureInfo.InvariantCulture) { HasHeaderRecord = false };
-        var csv = new CsvWriter(writer, configuration);
+        var csvOptions = new CsvWriterOptions { Quoting = CsvQuoting.WhenNeededOrWhitespace };
 
-        var flat = rows.Select(r => new
+        await using (var csv = CsvWriter.Create(writer, csvOptions, leaveOpen: true))
         {
-            r.Id,
-            r.OccurredAt,
-            r.UserId,
-            r.UserDisplayName,
-            Type = r.Type.ToString(),
-            EntityType = r.EntityType.ToString(),
-            r.EntityId,
-            r.WorkspaceSlug,
-            r.ProjectSlug,
-            r.BoardSlug,
-            Meta = r.Meta?.RootElement.ToString() ?? string.Empty,
-        });
+            await csv.WriteRecordAsync(Headers, cancellationToken);
 
-        foreach (var header in Headers)
-        {
-            csv.WriteField(header);
+            foreach (var row in rows)
+            {
+                string[] fields =
+                [
+                    row.Id.ToString(CultureInfo.InvariantCulture),
+                    row.OccurredAt.ToString(CultureInfo.InvariantCulture),
+                    row.UserId ?? string.Empty,
+                    row.UserDisplayName,
+                    row.Type.ToString(),
+                    row.EntityType.ToString(),
+                    row.EntityId?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
+                    row.WorkspaceSlug ?? string.Empty,
+                    row.ProjectSlug ?? string.Empty,
+                    row.BoardSlug ?? string.Empty,
+                    row.Meta?.RootElement.ToString() ?? string.Empty,
+                ];
+
+                await csv.WriteRecordAsync(fields, cancellationToken);
+            }
         }
 
-        await csv.NextRecordAsync();
-        await csv.WriteRecordsAsync(flat);
-        await writer.FlushAsync();
+        await writer.FlushAsync(cancellationToken);
 
         memoryStream.Seek(0, SeekOrigin.Begin);
 

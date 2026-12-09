@@ -1,8 +1,6 @@
-using System.Globalization;
 using System.Text;
 
 using CsvHelper;
-using CsvHelper.Configuration;
 
 using Netptune.Transfer;
 using Netptune.Transfer.Definitions;
@@ -29,14 +27,14 @@ public sealed class CsvExportWriter : IExportWriter
     {
         var options = request.Options;
         var formatter = new ExportValueFormatter(options);
-        var configuration = new CsvConfiguration(CultureInfo.InvariantCulture)
+        var csvOptions = new CsvWriterOptions
         {
-            Delimiter = ResolveDelimiter(options).ToString(),
-            HasHeaderRecord = options.IncludeHeaderRow,
+            Separator = ResolveDelimiter(options),
+            Quoting = CsvQuoting.WhenNeededOrWhitespace,
         };
 
         await using var writer = new StreamWriter(output, new UTF8Encoding(false), leaveOpen: true);
-        await using var csv = new CsvWriter(writer, configuration);
+        await using var csv = CsvWriter.Create(writer, csvOptions, leaveOpen: true);
 
         if (options.IncludeHeaderRow)
         {
@@ -45,17 +43,17 @@ public sealed class CsvExportWriter : IExportWriter
                 csv.WriteField(TransferFieldLabels.Header(field));
             }
 
-            await csv.NextRecordAsync();
+            await csv.EndRecordAsync(cancellationToken);
         }
 
         var rowCount = 0L;
 
         await foreach (var record in request.Records.WithCancellation(cancellationToken))
         {
-            rowCount += await WriteRecord(csv, record, request.Fields, formatter, options);
+            rowCount += await WriteRecord(csv, record, request.Fields, formatter, options, cancellationToken);
         }
 
-        await csv.FlushAsync();
+        await csv.FlushAsync(cancellationToken);
         await writer.FlushAsync(cancellationToken);
 
         return rowCount;
@@ -66,7 +64,8 @@ public sealed class CsvExportWriter : IExportWriter
         ExportRecord record,
         IReadOnlyList<TransferField> fields,
         ExportValueFormatter formatter,
-        ExportOptionsModel options)
+        ExportOptionsModel options,
+        CancellationToken cancellationToken)
     {
         var rows = BuildRows(record, fields, formatter, options);
 
@@ -77,7 +76,7 @@ public sealed class CsvExportWriter : IExportWriter
                 csv.WriteField(formatter.Format(value));
             }
 
-            await csv.NextRecordAsync();
+            await csv.EndRecordAsync(cancellationToken);
         }
 
         return rows.Count;

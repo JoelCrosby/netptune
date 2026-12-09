@@ -1,5 +1,8 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
+
+using CsvHelper;
 
 using FluentAssertions;
 
@@ -104,6 +107,57 @@ public sealed class AuditEndpointTests
         var content = await response.Content.ReadAsStringAsync();
 
         content.Should().Contain("OccurredAt");
+    }
+
+    [Fact]
+    public async Task Export_ShouldWriteHeaderAndEventRow_WhenWorkspaceHasEvents()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var entry = await RecordExportEvent();
+
+        var response = await Client.GetAsync("api/audit/export", cancellationToken);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var content = await response.Content.ReadAsStringAsync(cancellationToken);
+        var csvOptions = new CsvReaderOptions { Separator = ',', HasHeader = true };
+        using var csv = CsvReader.FromText(content, csvOptions);
+
+        string[] expectedHeaders =
+        [
+            "Id",
+            "OccurredAt",
+            "UserId",
+            "UserDisplayName",
+            "Type",
+            "EntityType",
+            "EntityId",
+            "WorkspaceSlug",
+            "ProjectSlug",
+            "BoardSlug",
+            "Meta",
+        ];
+
+        var rows = new List<string[]>();
+
+        while (await csv.ReadAsync(cancellationToken))
+        {
+            var fields = Enumerable.Range(0, csv.FieldCount).Select(csv.GetString).ToArray();
+
+            rows.Add(fields);
+        }
+
+        csv.Headers.Should().Equal(expectedHeaders);
+        rows.Should().OnlyContain(fields => fields.Length == expectedHeaders.Length);
+
+        var entryId = entry.Id.ToString(CultureInfo.InvariantCulture);
+        var entryRow = rows.Single(fields => fields[0] == entryId);
+        var occurredAt = DateTime.Parse(entryRow[1], CultureInfo.InvariantCulture);
+
+        occurredAt.Should().BeCloseTo(entry.OccurredAt, TimeSpan.FromSeconds(1));
+        entryRow[3].Should().Be(entry.UserDisplayName);
+        entryRow[4].Should().Be(nameof(ActivityType.ExportRequested));
+        entryRow[7].Should().Be(entry.WorkspaceSlug ?? string.Empty);
     }
 
     private async Task<AuditLogViewModel> RecordExportEvent()
