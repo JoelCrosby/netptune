@@ -1,7 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { colorBackgroundClass } from '@core/util/colors/colors';
 
-export type WorkspaceBadgeSize = 'sm' | 'md';
+export type WorkspaceBadgeSize = 'sm' | 'md' | 'lg';
+
+const sizeClasses: Record<WorkspaceBadgeSize, string> = {
+  sm: 'h-5.5 w-5.5 min-w-5.5 rounded-[4px] text-xs',
+  md: 'h-7 w-7 min-w-7 rounded-[.12rem] text-sm',
+  lg: 'font-heading h-8 w-8 min-w-8 rounded-md text-sm font-semibold',
+};
 
 @Component({
   selector: 'app-workspace-badge',
@@ -27,10 +33,7 @@ export class WorkspaceBadgeComponent {
       ? 'bg-transparent'
       : colorBackgroundClass(this.color());
 
-    const size =
-      this.size() === 'sm'
-        ? 'h-5.5 w-5.5 min-w-5.5 rounded-[4px] text-xs'
-        : 'h-7 w-7 min-w-7 rounded-[.12rem] text-sm';
+    const size = sizeClasses[this.size()];
 
     return `flex items-center justify-center overflow-hidden transition-opacity duration-200 text-white ${size} ${background}`;
   });

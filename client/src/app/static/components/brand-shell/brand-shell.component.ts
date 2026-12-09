@@ -1,21 +1,15 @@
 import { Component } from '@angular/core';
-import { BrandLogoComponent } from '../brand-logo.component';
+import { BrandBarComponent } from '../brand-bar/brand-bar.component';
 import { BuildNumberComponent } from '../build-number/build-number.component';
 
 @Component({
   selector: 'app-brand-shell',
-  imports: [BrandLogoComponent, BuildNumberComponent],
+  imports: [BrandBarComponent, BuildNumberComponent],
   host: { class: 'bg-background flex h-dvh flex-col' },
   template: `
-    <header
-      class="border-border flex h-15 shrink-0 items-center justify-between gap-4 border-b px-4 sm:px-6">
-      <div class="flex items-center gap-3">
-        <app-brand-logo size="small" />
-        <span class="text-base font-semibold">{{ brandName }}</span>
-      </div>
-
+    <app-brand-bar>
       <ng-content select="[shellActions]" />
-    </header>
+    </app-brand-bar>
 
     <div class="relative min-h-0 flex-1 overflow-hidden">
       <ng-content select="[shellBackdrop]" />
@@ -34,6 +28,4 @@ import { BuildNumberComponent } from '../build-number/build-number.component';
     </footer>
   `,
 })
-export class BrandShellComponent {
-  protected readonly brandName = 'Netptune';
-}
+export class BrandShellComponent {}

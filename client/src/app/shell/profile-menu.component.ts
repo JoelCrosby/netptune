@@ -1,4 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { SessionService } from '@core/services/session.service';
 import { hasPermission } from '@core/auth/has-permission';
 import { ThemeService } from '@core/services/theme.service';
@@ -65,18 +71,20 @@ import { MenuSeparatorComponent } from '@static/components/dropdown-menu/menu-se
 
         <app-menu-separator />
 
-        <button
-          app-menu-item
-          type="button"
-          (click)="navigateToProfile(profileMenu)">
-          <svg lucideUser class="h-4 w-4 shrink-0"></svg>
-          <span
-            i18n="Profile menu item that opens the signed-in user's profile">
-            Profile
-          </span>
-        </button>
+        @if (workspaceLinks()) {
+          <button
+            app-menu-item
+            type="button"
+            (click)="navigateToProfile(profileMenu)">
+            <svg lucideUser class="h-4 w-4 shrink-0"></svg>
+            <span
+              i18n="Profile menu item that opens the signed-in user's profile">
+              Profile
+            </span>
+          </button>
+        }
 
-        @if (canReadWorkspace()) {
+        @if (workspaceLinks() && canReadWorkspace()) {
           <button
             app-menu-item
             type="button"
@@ -114,6 +122,8 @@ export class ProfileMenuComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly preferences = inject(UserPreferencesService);
+
+  readonly workspaceLinks = input(true, { transform: booleanAttribute });
 
   readonly user = inject(SessionService).currentUser;
   readonly effectiveTheme = inject(ThemeService).theme;

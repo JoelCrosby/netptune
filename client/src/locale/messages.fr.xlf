@@ -4,7 +4,7 @@
     <unit id="1196063204965083742">
       <notes>
         <note category="location">src/app/app.routes.ts:23</note>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:40,42</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:89,90</note>
         <note category="description">Page title for the workspace picker</note>
       </notes>
       <segment state="translated">
@@ -77,6 +77,7 @@
         <note category="location">src/app/core/auth/permission-items.ts:68</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:115,118</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:205,207</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:262</note>
         <note category="location">src/app/features/workspaces/workspaces.routes.ts:11</note>
         <note category="description">Name of a workspace permission</note>
       </notes>
@@ -2877,7 +2878,7 @@
       <notes>
         <note category="location">src/app/core/services/auth-commands.service.ts:213</note>
         <note category="location">src/app/core/services/auth-commands.service.ts:216</note>
-        <note category="location">src/app/shell/profile-menu.component.ts:106,109</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:114,117</note>
         <note category="description">Confirms the action in a dialog</note>
       </notes>
       <segment state="translated">
@@ -3508,7 +3509,7 @@
     </unit>
     <unit id="7956270323623390717">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:248</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:430</note>
         <note category="description">Button that removes a workspace from the top of the list</note>
       </notes>
       <segment state="translated">
@@ -3649,6 +3650,16 @@
       <segment>
         <source>Recognised this as a</source>
         <target>Reconnu comme un export</target>
+      </segment>
+    </unit>
+    <unit id="3125490395426509128">
+      <notes>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:110,114</note>
+        <note category="description">Accessible name of the control that picks which workspaces to list</note>
+      </notes>
+      <segment state="translated">
+        <source>Show workspaces</source>
+        <target>Afficher les espaces de travail</target>
       </segment>
     </unit>
     <unit id="3127417567733728943">
@@ -4611,7 +4622,7 @@
     </unit>
     <unit id="960978123005616777">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:249</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:431</note>
         <note category="description">Button that pins a workspace to the top of the list</note>
       </notes>
       <segment state="translated">
@@ -6437,7 +6448,7 @@
         <note category="location">src/app/features/settings/components/service-accounts/service-account-permission-summary.component.ts:145,151</note>
         <note category="location">src/app/features/sprints/components/sprint-carry-over-list.component.ts:25,33</note>
         <note category="location">src/app/features/sprints/dialogs/sprint-add-task-dialog.component.ts:70,76</note>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:156,157</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:207,208</note>
         <note category="description">Count of the tasks a bulk edit will be applied to</note>
       </notes>
       <segment state="initial">
@@ -6683,6 +6694,7 @@
         <note category="location">src/app/features/storage/components/storage-filters.component.ts:146</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:142</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:246</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:374</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:39</note>
         <note category="description">Task field that an automation can watch for changes</note>
       </notes>
@@ -7040,6 +7052,7 @@
         <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:171,174</note>
         <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:143,146</note>
         <note category="location">src/app/features/workspaces/views/create-workspace-view/create-workspace-view.component.ts:159,162</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:381</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:40</note>
         <note category="description">Task field that an automation can watch for changes</note>
       </notes>
@@ -7898,7 +7911,7 @@
     </unit>
     <unit id="1827176903766812596">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list.component.ts:46,52</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:234,237</note>
         <note category="description">Explains how the workspace list is ordered</note>
       </notes>
       <segment state="translated">
@@ -8602,16 +8615,6 @@
       <segment state="translated">
         <source> Flags </source>
         <target>Signalements</target>
-      </segment>
-    </unit>
-    <unit id="4637008718556560792">
-      <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:51,54</note>
-        <note category="description">Subhead shown above the list of the user&apos;s workspaces</note>
-      </notes>
-      <segment state="translated">
-        <source> Pick up where you left off, or jump somewhere else. </source>
-        <target> Reprenez là où vous en étiez, ou allez ailleurs. </target>
       </segment>
     </unit>
     <unit id="1221712901675477149">
@@ -10111,16 +10114,6 @@
         <target>Cet espace de travail n&apos;a pas encore de tableaux.</target>
       </segment>
     </unit>
-    <unit id="4674786003114619502">
-      <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:46,48</note>
-        <note category="description">Subhead shown when the user has one workspace</note>
-      </notes>
-      <segment state="translated">
-        <source> One workspace, ready when you are. </source>
-        <target> Un espace de travail, prêt quand vous l&apos;êtes. </target>
-      </segment>
-    </unit>
     <unit id="467515590191938529">
       <notes>
         <note category="location">src/app/core/util/ai-client-context.ts:31</note>
@@ -10441,16 +10434,6 @@
       <segment state="translated">
         <source>Heading</source>
         <target>Titre</target>
-      </segment>
-    </unit>
-    <unit id="6317506174396184653">
-      <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:171,175</note>
-        <note category="description">When a workspace last changed. TIME is a relative time such as &apos;2 days ago&apos;</note>
-      </notes>
-      <segment state="translated">
-        <source> Updated <ph id="0" equiv="TIME" disp="{{ workspace().updatedAt | fromNow // i18n(ph=&quot;TIME&quot;) }}"/> </source>
-        <target> Modifié <ph id="0" equiv="TIME" disp="{{ workspace().updatedAt | fromNow // i18n(ph=&quot;TIME&quot;) }}"/> </target>
       </segment>
     </unit>
     <unit id="6319862504074456118">
@@ -12164,6 +12147,7 @@
         <note category="location">src/app/features/sprints/views/sprints-view/sprints-view.component.ts:170</note>
         <note category="location">src/app/features/users/components/user-permissions/user-permissions.component.ts:25</note>
         <note category="location">src/app/features/users/views/users-view/users-view.component.ts:51</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:291</note>
         <note category="location">src/app/shared/components/query-builder/query-builder.models.ts:72</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-review-dialog.component.ts:742</note>
         <note category="description">Activity timeline filter that shows every entry</note>
@@ -12217,7 +12201,7 @@
     </unit>
     <unit id="6958524390934268837">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:156,157</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:207,208</note>
       </notes>
       <segment state="translated">
         <source>{VAR_PLURAL, plural, =1 {member} other {members}}</source>
@@ -13416,6 +13400,7 @@
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:603</note>
         <note category="location">src/app/features/boards/components/reassign-tasks-dialog/reassign-tasks-dialog.component.ts:146</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:386</note>
         <note category="description">Name of the members permission group</note>
       </notes>
       <segment state="initial">
@@ -13962,7 +13947,7 @@
     </unit>
     <unit id="5327777449073669222">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list.component.ts:37,42</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:358</note>
         <note category="description">Advice shown when no workspace matches the filter</note>
       </notes>
       <segment state="initial">
@@ -15036,6 +15021,16 @@
       <segment state="translated">
         <source>Decrease</source>
         <target>Diminuer</target>
+      </segment>
+    </unit>
+    <unit id="4974157703626573431">
+      <notes>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:353</note>
+        <note category="description">Shown when the user has not pinned any workspace</note>
+      </notes>
+      <segment state="translated">
+        <source>No pinned workspaces</source>
+        <target>Aucun espace de travail épinglé</target>
       </segment>
     </unit>
     <unit id="4974625000015194391">
@@ -16372,16 +16367,6 @@
       <segment state="translated">
         <source>Choose at most <ph id="0" equiv="COUNT" disp="maxTargetBranches"/> target branches.</source>
         <target>Choisissez au maximum <ph id="0" equiv="COUNT" disp="maxTargetBranches"/> branches cibles.</target>
-      </segment>
-    </unit>
-    <unit id="8808562628765178233">
-      <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:115</note>
-        <note category="description">Label above the workspace picker naming the signed-in account. EMAIL is its address</note>
-      </notes>
-      <segment state="initial">
-        <source>Signed in as <ph id="0" equiv="EMAIL" disp="email"/></source>
-        <target>Connecté en tant que <ph id="0" equiv="EMAIL" disp="email"/></target>
       </segment>
     </unit>
     <unit id="8370918094243082653">
@@ -19231,7 +19216,7 @@
         <note category="location">src/app/features/settings/views/relation-type-detail-view/relation-type-detail-view.component.ts:104,106</note>
         <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:109,111</note>
         <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:90,92</note>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:76,78</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:122,124</note>
         <note category="description">Advice shown when a page fails to load</note>
       </notes>
       <segment state="translated">
@@ -20657,6 +20642,16 @@
       <segment state="translated">
         <source>Board identifier</source>
         <target>L&apos;identifiant du tableau</target>
+      </segment>
+    </unit>
+    <unit id="2534600907648658742">
+      <notes>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:361</note>
+        <note category="description">Advice shown when the user has not pinned any workspace</note>
+      </notes>
+      <segment state="translated">
+        <source>Pin a workspace to keep it at the top of the list.</source>
+        <target>Épinglez un espace de travail pour le garder en haut de la liste.</target>
       </segment>
     </unit>
     <unit id="3689382754703918674">
@@ -25896,7 +25891,7 @@
     </unit>
     <unit id="514029247521459043">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list.component.ts:77</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:350</note>
         <note category="description">Shown when no workspace matches the filter. QUERY is what the user typed</note>
       </notes>
       <segment state="initial">
@@ -27569,6 +27564,16 @@
         <target>a effectué des modifications</target>
       </segment>
     </unit>
+    <unit id="4585478839172999913">
+      <notes>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:393</note>
+        <note category="description">Workspace table column header for when a workspace last changed</note>
+      </notes>
+      <segment state="translated">
+        <source>Last activity</source>
+        <target>Dernière activité</target>
+      </segment>
+    </unit>
     <unit id="4585825587400520198">
       <notes>
         <note category="location">src/app/features/auth/components/turnstile/turnstile-notice.component.ts:17,22</note>
@@ -28257,8 +28262,8 @@
     </unit>
     <unit id="2754654270554116224">
       <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:82,84</note>
-        <note category="description">Placeholder of the workspace filter</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:91,93</note>
+        <note category="description">Accessible name of the workspace list filter row</note>
       </notes>
       <segment state="initial">
         <source>Filter workspaces</source>
@@ -32308,6 +32313,8 @@
         <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:42,43</note>
         <note category="location">src/app/features/dashboard/components/dashboard-pinned-card.component.ts:58,59</note>
         <note category="location">src/app/features/pins/views/pinned-view/pinned-view.component.ts:65,67</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:296</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:368</note>
         <note category="location">src/app/shell/shell-sidebar.component.ts:281</note>
         <note category="location">src/app/workspace.routes.ts:78</note>
         <note category="description">Label on the pin control when the task is already pinned</note>
@@ -32792,7 +32799,7 @@
     </unit>
     <unit id="4574741116548118675">
       <notes>
-        <note category="location">src/app/features/workspaces/components/workspace-list-item.component.ts:124,127</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:174,175</note>
         <note category="description">Label marking the workspace the user last opened</note>
       </notes>
       <segment state="translated">
@@ -32822,7 +32829,7 @@
     </unit>
     <unit id="5125508136883174617">
       <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:74,75</note>
+        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:120,121</note>
         <note category="description">Shown when the workspace list fails to load</note>
       </notes>
       <segment state="translated">
@@ -34016,7 +34023,7 @@
     </unit>
     <unit id="5799438277111148696">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:75,79</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:82,87</note>
         <note category="description">Profile menu item that opens the signed-in user&apos;s profile</note>
       </notes>
       <segment state="translated">
@@ -34026,7 +34033,7 @@
     </unit>
     <unit id="2370707751871825045">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:86,89</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:94,97</note>
         <note category="description">Profile menu item that opens workspace settings</note>
       </notes>
       <segment state="translated">
@@ -34047,7 +34054,7 @@
     </unit>
     <unit id="2481783038093114196">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:122</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:132</note>
         <note category="description">Heading of the profile menu when the account has no display name</note>
         <note category="meaning">profile menu heading</note>
       </notes>
@@ -34058,7 +34065,7 @@
     </unit>
     <unit id="1817471922168112284">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:127</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:137</note>
         <note category="description">Profile menu item that switches from the dark theme to the light one</note>
       </notes>
       <segment state="translated">
@@ -34078,7 +34085,7 @@
     </unit>
     <unit id="5451502558994508455">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:128</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:138</note>
         <note category="description">Profile menu item that switches from the light theme to the dark one</note>
       </notes>
       <segment state="translated">
@@ -34098,7 +34105,7 @@
     </unit>
     <unit id="123010868147850959">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:135</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:145</note>
         <note category="description">Stands in for the user&apos;s name in the profile menu label when the account has neither a display name nor an e-mail address</note>
       </notes>
       <segment state="translated">
@@ -34181,7 +34188,7 @@
     </unit>
     <unit id="2049427639275424472">
       <notes>
-        <note category="location">src/app/shell/profile-menu.component.ts:137</note>
+        <note category="location">src/app/shell/profile-menu.component.ts:147</note>
         <note category="description">Accessible label for the button that opens the profile menu. USER_NAME is the display name, e-mail address, or a generic fallback</note>
       </notes>
       <segment state="translated">
@@ -34466,16 +34473,6 @@
       <segment state="translated">
         <source>Expand</source>
         <target>Développer</target>
-      </segment>
-    </unit>
-    <unit id="6432332024639591969">
-      <notes>
-        <note category="location">src/app/features/workspaces/views/workspaces-view/workspaces-view.component.ts:64,67</note>
-        <note category="description">Link that opens the create-workspace page</note>
-      </notes>
-      <segment state="initial">
-        <source> Create workspace </source>
-        <target> Créer un espace de travail </target>
       </segment>
     </unit>
     <unit id="6437922782751429973">
