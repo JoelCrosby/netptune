@@ -111,8 +111,7 @@ const chipClass =
           <a
             class="min-w-0 truncate font-semibold hover:underline"
             [class.text-muted]="!rule.isEnabled"
-            [routerLink]="[rule.id]"
-            [appTooltip]="rule.name">
+            [routerLink]="[rule.id]">
             {{ rule.name }}
           </a>
           @if (rule.warnings.length) {
