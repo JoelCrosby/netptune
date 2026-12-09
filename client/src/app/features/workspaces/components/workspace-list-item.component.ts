@@ -98,7 +98,7 @@ const maxAvatars = 5;
         class="workspace-color-wash pointer-events-none absolute inset-0"></span>
 
       <span
-        class="font-overpass relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[11px] text-lg font-semibold text-white sm:h-13 sm:w-13 sm:rounded-[13px] sm:text-[22px]"
+        class="font-heading relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[11px] text-lg font-semibold text-white sm:h-13 sm:w-13 sm:rounded-[13px] sm:text-[22px]"
         [style.background]="logoUrl() ? null : badgeColor()"
         [style.box-shadow]="logoUrl() ? null : badgeGlow()">
         @if (logoUrl(); as url) {
@@ -111,7 +111,7 @@ const maxAvatars = 5;
       <span class="relative flex min-w-0 flex-1 flex-col gap-1.25">
         <span class="flex min-w-0 items-center gap-2.25">
           <a
-            class="font-overpass focus-visible:outline-primary min-w-0 overflow-hidden rounded-sm text-[17px] font-medium text-ellipsis whitespace-nowrap text-[rgb(var(--foreground-rgb))] no-underline focus-visible:outline-2 focus-visible:outline-offset-[3px]"
+            class="font-heading focus-visible:outline-primary min-w-0 overflow-hidden rounded-sm text-[17px] font-medium text-ellipsis whitespace-nowrap text-[rgb(var(--foreground-rgb))] no-underline focus-visible:outline-2 focus-visible:outline-offset-[3px]"
             [routerLink]="['/', workspace().slug, 'projects']"
             (click)="onNameClicked($event)">
             {{ workspace().name }}

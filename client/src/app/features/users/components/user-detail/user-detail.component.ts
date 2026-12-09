@@ -49,7 +49,7 @@ import { PanelBodyComponent } from '@static/components/panel-body.component';
                 size="lg" />
 
               <div class="min-w-0">
-                <h2 class="font-overpass truncate text-base font-semibold">
+                <h2 class="font-heading truncate text-base font-semibold">
                   {{ user.displayName }}
                 </h2>
                 <p class="text-muted truncate text-sm">{{ user.email }}</p>

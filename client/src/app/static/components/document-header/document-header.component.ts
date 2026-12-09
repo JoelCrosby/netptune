@@ -22,7 +22,7 @@ import { cn } from '../button/button.variants';
     <textarea
       #titleInput
       rows="1"
-      class="font-overpass placeholder:text-foreground/25 m-0 mb-2 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[34px] leading-[1.2] font-semibold tracking-[-0.01em] outline-none"
+      class="font-heading placeholder:text-foreground/25 m-0 mb-2 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-[34px] leading-[1.2] font-semibold tracking-[-0.01em] outline-none"
       [value]="title()"
       [placeholder]="placeholder()"
       [readOnly]="readOnly()"

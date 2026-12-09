@@ -12,7 +12,7 @@ import { Component, input } from '@angular/core';
         </p>
       }
 
-      <h1 class="font-overpass text-3xl font-bold tracking-[-.3px]">
+      <h1 class="font-heading text-3xl font-bold tracking-[-.3px]">
         {{ heading() }}
       </h1>
 

@@ -47,7 +47,7 @@ const nearLimitThreshold = 80;
 
             <div class="min-w-0">
               <h2
-                class="font-overpass text-base font-semibold"
+                class="font-heading text-base font-semibold"
                 i18n="Heading of the storage usage summary">
                 Storage usage
               </h2>

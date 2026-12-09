@@ -19,7 +19,7 @@ import { referenceKey, referenceRoute } from '@core/util/ai-references';
       @for (block of list; track $index) {
         @switch (block.kind) {
           @case ('heading') {
-            <p class="font-overpass font-medium" [class]="headingSize(block)">
+            <p class="font-heading font-medium" [class]="headingSize(block)">
               <ng-container
                 *ngTemplateOutlet="
                   inlineList;

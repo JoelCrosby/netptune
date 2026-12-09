@@ -60,7 +60,7 @@ export class InlineEditHeadingComponent extends AbstractFormValueControl {
 
   protected readonly headingClass = computed(() => {
     return cn(
-      'font-overpass focus-visible:ring-primary w-full rounded transition-colors outline-none focus-visible:ring-2',
+      'font-heading focus-visible:ring-primary w-full rounded transition-colors outline-none focus-visible:ring-2',
       this.textClass()
     );
   });

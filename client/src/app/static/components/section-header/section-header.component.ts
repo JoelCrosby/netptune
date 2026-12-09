@@ -55,7 +55,7 @@ export class SectionHeaderComponent {
 
     return this.isInline()
       ? 'text-base font-semibold'
-      : 'font-overpass text-[1.4rem] font-normal';
+      : 'font-heading text-[1.4rem] font-normal';
   });
 
   protected readonly descriptionClass = computed(() => {

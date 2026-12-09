@@ -42,7 +42,7 @@ const pageSize = 20;
 
           <div class="flex min-w-0 items-center gap-2">
             <h3
-              class="font-overpass text-base font-semibold"
+              class="font-heading text-base font-semibold"
               i18n="Heading of the dashboard notifications card">
               Notifications
             </h3>

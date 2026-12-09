@@ -117,7 +117,7 @@ const clampListWidth = (width: number): number => {
       class="border-border bg-card-header flex items-center gap-4 border-b py-3 pr-2.5 pl-4 max-md:gap-1 max-md:py-2 max-md:pl-3">
       <div class="flex min-w-0 flex-1 items-baseline gap-2.5">
         <h1
-          class="font-overpass m-0 text-[22px] font-medium whitespace-nowrap max-md:text-lg">
+          class="font-heading m-0 text-[22px] font-medium whitespace-nowrap max-md:text-lg">
           {{ title() }}
         </h1>
         <span class="text-muted truncate text-[15px] max-md:hidden">{{

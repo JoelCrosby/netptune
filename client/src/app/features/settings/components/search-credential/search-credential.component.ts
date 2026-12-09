@@ -65,7 +65,7 @@ interface ProviderOption {
         <div class="flex min-w-0 items-start gap-3">
           <app-icon-tile [icon]="providerIcon" />
           <div class="min-w-0">
-            <h4 class="font-overpass text-base font-semibold">
+            <h4 class="font-heading text-base font-semibold">
               {{ selectedOption().label }}
             </h4>
             @if (stored(); as credential) {

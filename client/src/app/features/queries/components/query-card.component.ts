@@ -52,7 +52,7 @@ import { PanelComponent } from '@static/components/panel.component';
 
           <div class="min-w-0">
             <a
-              class="font-overpass text-foreground block truncate text-base font-semibold hover:underline"
+              class="font-heading text-foreground block truncate text-base font-semibold hover:underline"
               [routerLink]="[savedQuery().slug]">
               {{ savedQuery().name }}
             </a>

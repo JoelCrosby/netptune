@@ -35,7 +35,7 @@ import { PanelBodyComponent } from '@static/components/panel-body.component';
         </button>
 
         <div class="min-w-0">
-          <h2 class="font-overpass truncate text-base font-semibold">
+          <h2 class="font-heading truncate text-base font-semibold">
             {{ detail().conversation.title }}
           </h2>
           <p class="text-muted mt-1 text-xs">

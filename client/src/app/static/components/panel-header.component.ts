@@ -66,7 +66,7 @@ export class PanelHeaderComponent {
 
   protected readonly headingClass = computed(() => {
     return this.density() === 'comfortable'
-      ? 'font-overpass text-base font-semibold'
+      ? 'font-heading text-base font-semibold'
       : 'text-sm font-medium';
   });
 

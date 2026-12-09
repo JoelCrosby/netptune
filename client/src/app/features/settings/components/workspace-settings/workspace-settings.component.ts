@@ -83,7 +83,7 @@ import { PanelHeaderComponent } from '@static/components/panel-header.component'
 
             <div class="min-w-0">
               <h2
-                class="font-overpass text-base font-semibold"
+                class="font-heading text-base font-semibold"
                 i18n="Heading of the leave workspace card">
                 Leave workspace
               </h2>
@@ -119,7 +119,7 @@ import { PanelHeaderComponent } from '@static/components/panel-header.component'
 
             <div class="min-w-0">
               <h2
-                class="font-overpass text-warn text-base font-semibold"
+                class="font-heading text-warn text-base font-semibold"
                 i18n="Section heading above destructive workspace actions">
                 Danger zone
               </h2>

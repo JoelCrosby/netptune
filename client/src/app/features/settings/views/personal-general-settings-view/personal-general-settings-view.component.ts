@@ -59,7 +59,7 @@ const APPEARANCE_GROUP = 'appearance';
               <header app-panel-body divider="bottom">
                 <div class="flex min-w-0 items-center gap-3">
                   <app-icon-tile [icon]="groupIcon" />
-                  <h2 class="font-overpass truncate text-base font-semibold">
+                  <h2 class="font-heading truncate text-base font-semibold">
                     {{ group.label }}
                   </h2>
                 </div>

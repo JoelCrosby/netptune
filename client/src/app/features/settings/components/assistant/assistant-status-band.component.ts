@@ -46,7 +46,7 @@ const resetFormat = dateTimeFormat({ day: 'numeric', month: 'long' });
 
           <div class="flex items-baseline gap-2">
             <span
-              class="font-overpass text-2xl font-semibold tabular-nums"
+              class="font-heading text-2xl font-semibold tabular-nums"
               [class]="tile.valueClass">
               {{ tile.value }}
             </span>

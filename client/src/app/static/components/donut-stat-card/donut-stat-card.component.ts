@@ -32,7 +32,7 @@ export interface DonutStatItem {
         class="border-border flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-6 py-5">
         <div class="flex min-w-0 items-center gap-3">
           <app-icon-tile [icon]="icon()" />
-          <h3 class="font-overpass truncate text-base font-semibold">
+          <h3 class="font-heading truncate text-base font-semibold">
             {{ title() }}
           </h3>
         </div>
@@ -153,14 +153,14 @@ export class DonutStatCardComponent {
               show: true,
               color: 'var(--muted-foreground)',
               fontSize: '13px',
-              font: 'var(--font-overpass)',
+              font: 'var(--font-heading)',
             },
             value: {
               show: true,
               color: 'var(--foreground)',
               fontSize: '28px',
               fontWeight: 700,
-              font: 'var(--font-overpass)',
+              font: 'var(--font-heading)',
               formatter: (value: string) => this.formatValue(Number(value)),
             },
             // Resting state (nothing hovered) shows the grand total in the
@@ -171,7 +171,7 @@ export class DonutStatCardComponent {
               label: totalLabel,
               color: 'var(--foreground)',
               fontSize: '13px',
-              font: 'var(--font-overpass)',
+              font: 'var(--font-heading)',
               formatter: () => this.formatValue(total),
             },
           },

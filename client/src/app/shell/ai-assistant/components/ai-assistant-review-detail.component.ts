@@ -163,7 +163,7 @@ interface AiChangeNotice {
       </div>
 
       <h2
-        class="font-overpass m-0 text-[19px] leading-snug font-medium text-pretty">
+        class="font-heading m-0 text-[19px] leading-snug font-medium text-pretty">
         {{ target() }}
       </h2>
       <p class="text-muted m-0 text-sm">{{ summary() }}</p>

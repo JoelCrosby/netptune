@@ -126,7 +126,7 @@ export class EntityIdentityComponent {
 
   protected readonly nameClass = computed(() => {
     return cn(
-      'font-overpass text-foreground truncate font-semibold',
+      'font-heading text-foreground truncate font-semibold',
       nameClasses[this.size()]
     );
   });

@@ -89,7 +89,7 @@
     -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', ui-sans-serif,
     system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-overpass: 'Overpass', sans-serif;
+  --font-heading: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-avatar: 'Roboto Mono', 'Roboto', sans-serif;
 
   --animate-loading-bar: loading-bar 2s ease-in-out infinite;
@@ -252,7 +252,7 @@
   --warn-rgb: 255, 82, 82;
   --warn: rgba(var(--warn-rgb));
 
-  --side-bar-rgb: 8, 8, 8;
+  --side-bar-rgb: var(--background-rgb);
   --side-bar: rgba(var(--side-bar-rgb));
   --side-bar-border: rgba(56, 56, 56, 1);
 

@@ -18,7 +18,7 @@ import { type Tone } from '../tones';
           <app-icon-tile [icon]="icon()" [tone]="tone()" />
 
           <div class="min-w-0">
-            <h3 class="font-overpass truncate text-base font-semibold">
+            <h3 class="font-heading truncate text-base font-semibold">
               {{ title() }}
             </h3>
             @if (description()) {

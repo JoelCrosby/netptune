@@ -42,7 +42,7 @@ import { ServiceAccountPermissionSummaryComponent } from './service-account-perm
       <app-panel-header density="comfortable" [icon]="accountIcon">
         <div panelHeading>
           <div class="flex flex-wrap items-center gap-2">
-            <h3 class="font-overpass text-lg font-medium">
+            <h3 class="font-heading text-lg font-medium">
               {{ account().name }}
             </h3>
             @if (account().disabledAt) {

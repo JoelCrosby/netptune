@@ -74,7 +74,7 @@ const resetFormat = dateTimeFormat({ day: 'numeric', month: 'long' });
         [class.border-b]="members().length">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span
-            class="font-overpass text-3xl font-semibold tabular-nums"
+            class="font-heading text-3xl font-semibold tabular-nums"
             [class.text-warn]="isNearCap()">
             {{ monthToDateLabel() }}
           </span>

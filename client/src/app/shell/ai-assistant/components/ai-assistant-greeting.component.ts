@@ -12,7 +12,7 @@ import { LucideSparkles } from '@lucide/angular';
         lucideSparkles
         class="text-primary shrink-0"
         [class]="iconClass()"></svg>
-      <h3 class="font-overpass font-medium" [class]="titleClass()">
+      <h3 class="font-heading font-medium" [class]="titleClass()">
         {{ greeting() }}
       </h3>
     </div>

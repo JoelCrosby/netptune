@@ -64,7 +64,7 @@ export class PageHeaderTitleComponent {
   readonly titleSubmitted = output<string>();
 
   protected readonly titleClass = computed(() => {
-    const base = 'page-header-title font-overpass m-0 text-[22px] font-normal';
+    const base = 'page-header-title font-heading m-0 text-[22px] font-normal';
 
     return this.compact() ? `${base} truncate` : base;
   });

@@ -264,7 +264,7 @@ const defaultPermissions: Permission[] = [
           description="Review what will be created.">
           <div class="flex flex-col gap-4">
             <div class="border-border rounded border p-4">
-              <h3 class="font-overpass text-lg font-medium">
+              <h3 class="font-heading text-lg font-medium">
                 {{ accountForm.name().value() }}
               </h3>
               @if (accountForm.description().value()) {
