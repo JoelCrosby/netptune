@@ -71,6 +71,22 @@ public static class ClusterParityExtensions
                 .WithHttpEndpoint(port: DevClientPort, isProxied: false)
                 .WithExternalHttpEndpoints();
         }
+
+        // Cluster parity serves the built website behind the edge instead.
+        public IResourceBuilder<ViteAppResource>? AddDevWebsite()
+        {
+            var clusterParity = ClusterParity.IsEnabled(builder);
+
+            if (clusterParity)
+            {
+                return null;
+            }
+
+            return builder
+                .AddViteApp("website", "../../website")
+                .WithPnpm()
+                .WithExternalHttpEndpoints();
+        }
     }
 
     extension(IResourceBuilder<DotnetProjectResource> builder)

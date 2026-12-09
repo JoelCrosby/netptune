@@ -80,6 +80,8 @@ var api = builder
 
 var client = builder.AddDevClient();
 
+var website = builder.AddDevWebsite();
+
 builder.AddClusterParity(new NetptuneResources
 {
     Cache = cache,

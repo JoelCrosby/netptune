@@ -2,7 +2,7 @@ import DocSearch from './DocSearch';
 
 export default function DocsNav() {
   return (
-    <header class="sticky top-0 z-50 border-b border-purple-200/8 bg-[rgb(8_5_16/0.86)] backdrop-blur-[14px]">
+    <header class="sticky top-0 z-50 border-b border-white/8 bg-night">
       <div class="mx-auto flex max-w-330 flex-wrap items-center justify-between gap-x-6 px-6 md:h-16 md:flex-nowrap">
         <div class="flex h-16 shrink-0 items-center gap-3.5">
           <a href="/" class="flex items-center gap-2.5 text-white hover:text-white">
@@ -24,13 +24,13 @@ export default function DocsNav() {
         <div class="flex shrink-0 items-center gap-2">
           <a
             href="/"
-            class="hidden px-3 py-2 text-sm whitespace-nowrap text-white/70 transition-colors hover:text-white sm:block"
+            class="hidden px-3 py-2 text-sm font-medium whitespace-nowrap text-white/80 transition-colors hover:text-white sm:block"
           >
             Home
           </a>
           <a
             href="https://app.netptune.co.uk/auth/login"
-            class="rounded-full bg-brand px-4 py-2.25 text-sm font-medium whitespace-nowrap text-white shadow-[inset_0_0_0_1px_rgb(233_213_255/0.25)] transition-colors hover:bg-[#7c4dd0]"
+            class="rounded-lg border border-white bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-night transition-colors hover:bg-white/88"
           >
             Open Netptune
           </a>
