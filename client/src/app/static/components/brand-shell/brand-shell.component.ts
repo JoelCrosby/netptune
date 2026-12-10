@@ -23,7 +23,7 @@ import { BuildNumberComponent } from '../build-number/build-number.component';
     </div>
 
     <footer
-      class="text-foreground/70 flex h-11 shrink-0 items-center px-4 sm:px-6">
+      class="text-foreground/70 border-border flex h-11 shrink-0 items-center border-t px-4 sm:px-6">
       <app-build-number appearance="inline" />
     </footer>
   `,
