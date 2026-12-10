@@ -111,7 +111,7 @@ export class AuthCommandsService {
       )
       .subscribe((user) => {
         this.session.establish(user);
-        void this.router.navigate(['/workspaces']);
+        void this.router.navigate(routeAfterSignIn());
         this.snackbar.open(
           $localize`:Confirmation shown after an action succeeds:Email confirmed successfully`
         );
@@ -157,7 +157,7 @@ export class AuthCommandsService {
       )
       .subscribe((user) => {
         this.session.establish(user);
-        void this.router.navigate(['/workspaces']);
+        void this.router.navigate(routeAfterSignIn());
         this.snackbar.open(
           $localize`:Confirmation shown after an action succeeds:Password has been reset`
         );
