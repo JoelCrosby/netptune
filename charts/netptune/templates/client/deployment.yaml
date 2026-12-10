@@ -35,6 +35,10 @@ spec:
               protocol: "TCP"
               containerPort: 80
           imagePullPolicy: "Always"
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
           readinessProbe:
             httpGet:
               # "/" now 302s to the negotiated locale; /healthz is a plain 200 so
@@ -56,5 +60,5 @@ spec:
   strategy:
     rollingUpdate:
       maxSurge: 1
-      maxUnavailable: 1
+      maxUnavailable: 0
     type: "RollingUpdate"
