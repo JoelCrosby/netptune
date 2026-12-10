@@ -14,6 +14,7 @@ import { StatusCategory } from '@core/models/status';
 import { BoardViewTask } from '@core/models/view-models/board-view';
 import { BoardSelectionService } from '@core/services/board-selection.service';
 import { pinScopeMarkerLabel } from '@core/util/pin-scope';
+import { BoardCardField } from '@boards/util/board-card-display';
 import { PERMISSIONS } from '@app/core/auth/permissions';
 import {
   LucideCheck,
@@ -78,7 +79,8 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
   ],
   template: `
     <div
-      class="border-border bg-board-group-card relative mb-[.3rem] flex min-h-24 flex-col items-start overflow-hidden rounded-sm border p-2! text-[14px] tracking-[.1px] shadow-sm"
+      class="border-border bg-board-group-card relative mb-[.3rem] flex flex-col items-start overflow-hidden rounded-sm border p-2! text-[14px] tracking-[.1px] shadow-sm"
+      [class.min-h-24]="hiddenFields().size === 0"
       [ngClass]="cardClasses()">
       @if (selectionActive()) {
         <div
@@ -110,27 +112,33 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
         {{ task().name }}
       </div>
 
-      <div class="mt-4 flex flex-row flex-wrap">
-        @if (task().sprintName) {
-          <app-sprint-badge
-            class="my-[.2rem] mr-[.2rem] ml-0"
-            [name]="task().sprintName!"
-            [status]="task().sprintStatus" />
-        }
+      @if (showChips()) {
+        <div class="mt-4 flex flex-row flex-wrap">
+          @if (showSprint()) {
+            <app-sprint-badge
+              class="my-[.2rem] mr-[.2rem] ml-0"
+              [name]="task().sprintName!"
+              [status]="task().sprintStatus" />
+          }
 
-        @for (tag of task().tags; track tag) {
-          <div
-            class="bg-primary/10 my-[.2rem] mr-[.2rem] ml-0 rounded-[4px] px-[.4rem] py-[.2rem] select-none">
-            {{ tag }}
-          </div>
-        }
-      </div>
+          @if (show().tags) {
+            @for (tag of task().tags; track tag) {
+              <div
+                class="bg-primary/10 my-[.2rem] mr-[.2rem] ml-0 rounded-[4px] px-[.4rem] py-[.2rem] select-none">
+                {{ tag }}
+              </div>
+            }
+          }
+        </div>
+      }
 
       <div class="mt-2 flex w-full flex-row items-center justify-between">
         <div class="flex items-center gap-2">
-          <app-task-scope-id [id]="task().systemId" />
+          @if (show().scopeId) {
+            <app-task-scope-id [id]="task().systemId" />
+          }
 
-          @if (task().hasComments) {
+          @if (show().comments && task().hasComments) {
             <svg
               lucideMessageSquareText
               class="text-muted h-4 w-4"
@@ -145,7 +153,7 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
             >
           }
 
-          @if (task().hasFiles) {
+          @if (show().files && task().hasFiles) {
             <svg
               lucidePaperclip
               class="text-muted h-4 w-4"
@@ -160,11 +168,11 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
             >
           }
 
-          @if (readFlags()) {
+          @if (show().flags && readFlags()) {
             <app-task-flag-badge [count]="task().flagCount" />
           }
 
-          @if (onMultipleBoards()) {
+          @if (show().boards && onMultipleBoards()) {
             <svg
               lucideKanban
               class="text-muted h-4 w-4"
@@ -182,13 +190,13 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
         </div>
 
         <div class="flex items-center gap-4">
-          @if (estimateLabel()) {
+          @if (show().estimate && estimateLabel()) {
             <app-badge shape="rounded">
               {{ estimateLabel() }}
             </app-badge>
           }
 
-          @if (priorityVisible()) {
+          @if (show().priority && priorityVisible()) {
             <span
               class="flex items-center gap-1 text-xs font-medium"
               [ngClass]="priorityColor()"
@@ -198,18 +206,20 @@ import { SelectionCheckboxComponent } from '@static/components/checkbox/selectio
             </span>
           }
 
-          <div class="flex items-center gap-1">
-            @for (assignee of task().assignees; track assignee.id) {
-              <app-avatar
-                size="sm"
-                class="task-card-user-chip"
-                [name]="assignee.displayName"
-                [imageUrl]="assignee.pictureUrl"
-                [isServiceAccount]="
-                  assignee.isServiceAccount ?? false
-                "></app-avatar>
-            }
-          </div>
+          @if (show().assignees) {
+            <div class="flex items-center gap-1">
+              @for (assignee of task().assignees; track assignee.id) {
+                <app-avatar
+                  size="sm"
+                  class="task-card-user-chip"
+                  [name]="assignee.displayName"
+                  [imageUrl]="assignee.pictureUrl"
+                  [isServiceAccount]="
+                    assignee.isServiceAccount ?? false
+                  "></app-avatar>
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -229,6 +239,37 @@ export class BoardGroupCardComponent {
   });
 
   readonly groupId = input.required<number>();
+  readonly hiddenFields = input<ReadonlySet<BoardCardField>>(new Set());
+
+  readonly show = computed(() => {
+    const hidden = this.hiddenFields();
+
+    return {
+      sprint: !hidden.has('sprint'),
+      tags: !hidden.has('tags'),
+      scopeId: !hidden.has('scopeId'),
+      comments: !hidden.has('comments'),
+      files: !hidden.has('files'),
+      flags: !hidden.has('flags'),
+      boards: !hidden.has('boards'),
+      estimate: !hidden.has('estimate'),
+      priority: !hidden.has('priority'),
+      assignees: !hidden.has('assignees'),
+      priorityTint: !hidden.has('priorityTint'),
+    };
+  });
+
+  readonly showSprint = computed(() => {
+    return this.show().sprint && !!this.task().sprintName;
+  });
+
+  // With both shown the row always renders, so default cards keep today's spacing.
+  readonly showChips = computed(() => {
+    const show = this.show();
+    const hasTags = show.tags && this.task().tags.length > 0;
+
+    return (show.sprint && show.tags) || this.showSprint() || hasTags;
+  });
   readonly statusCategory = StatusCategory;
   readonly priority = computed(() => this.task().priority);
   readonly readFlags = hasPermission(PERMISSIONS.flags.read);
@@ -269,8 +310,9 @@ export class BoardGroupCardComponent {
       return 'bg-primary/25! border-primary!';
     }
 
-    const priorityClasses =
-      taskPriorityCardColors[this.priority() ?? TaskPriority.none];
+    const priorityClasses = this.show().priorityTint
+      ? taskPriorityCardColors[this.priority() ?? TaskPriority.none]
+      : '';
 
     if (this.pinned()) {
       return `${priorityClasses} border-primary/45!`;
@@ -285,6 +327,8 @@ export class BoardGroupCardComponent {
     if (this.task().selected) {
       return 'bg-primary/25';
     }
+
+    if (!this.show().priorityTint) return '';
 
     return taskPriorityCardColors[this.priority() ?? TaskPriority.none];
   });

@@ -49,6 +49,7 @@ import { BoardGroupCardComponent } from '../board-group-card/board-group-card.co
 import { BoardGroupTaskInlineComponent } from '../board-group-task-inline/board-group-task-inline.component';
 import { StrokedButtonComponent } from '@app/static/components/button/stroked-button.component';
 import { MenuSeparatorComponent } from '@static/components/dropdown-menu/menu-separator.component';
+import { boardCardHiddenFields } from '@boards/util/board-card-display';
 
 @Component({
   selector: 'app-board-group',
@@ -118,6 +119,7 @@ import { MenuSeparatorComponent } from '@static/components/dropdown-menu/menu-se
               [cdkDragData]="task"
               [task]="task"
               [groupId]="group().id"
+              [hiddenFields]="cardHiddenFields()"
               (cdkDragStarted)="onDragStarted()"
               (cdkDragMoved)="onDragMoved($event)"
               (cdkDragReleased)="onDragRelease()"
@@ -208,6 +210,7 @@ export class BoardGroupComponent implements OnDestroy, AfterViewInit {
 
   readonly dragListId = input.required<string>();
   readonly group = input.required<BoardViewGroup>();
+  readonly cardHiddenFields = boardCardHiddenFields();
   readonly assignedStatus = input<Status | null>(null);
   readonly siblingIds = input.required<string[]>();
   readonly reorderDisabled = input(false);

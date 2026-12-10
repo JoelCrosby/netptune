@@ -11,12 +11,13 @@ import {
   DropdownMenuComponent,
   type DropdownMenuXPosition,
 } from './dropdown-menu.component';
+import { MenuLabelComponent } from './menu-label.component';
 
 export type DropdownButtonAppearance = 'flat' | 'stroked';
 
 @Component({
   selector: 'app-dropdown-button',
-  imports: [DropdownMenuComponent, LucideChevronDown],
+  imports: [DropdownMenuComponent, MenuLabelComponent, LucideChevronDown],
   template: `
     <button
       #trigger
@@ -37,10 +38,7 @@ export type DropdownButtonAppearance = 'flat' | 'stroked';
       [xPosition]="xPosition()"
       [panelRole]="panelRole()">
       @if (menuLabel(); as menuLabel) {
-        <p
-          class="text-muted mx-2 mt-1.5 mb-2 text-[11px] font-semibold tracking-[0.06em] uppercase">
-          {{ menuLabel }}
-        </p>
+        <app-menu-label>{{ menuLabel }}</app-menu-label>
       }
 
       <ng-content />

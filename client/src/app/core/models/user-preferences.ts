@@ -11,6 +11,7 @@ export const ASSISTANT_MODEL = 'assistant.model';
 export const ASSISTANT_EFFORT = 'assistant.effort';
 export const BOARDS_HIDDEN_GROUP_IDS = 'boards.hiddenGroupIds';
 export const BOARDS_TASK_SORT = 'boards.taskSort';
+export const BOARDS_CARD_HIDDEN_FIELDS = 'boards.cardHiddenFields';
 export const QUERIES_PINNED_IDS = 'views.pinnedIds';
 export const WORKSPACE_LAST_VISITED = 'workspace.lastVisited';
 export const WORKSPACE_RECENT_IDS = 'workspace.recentIds';

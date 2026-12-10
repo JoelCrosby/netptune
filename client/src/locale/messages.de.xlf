@@ -3386,6 +3386,16 @@
         <target>1 Seite importiert</target>
       </segment>
     </unit>
+    <unit id="548998073376642145">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:40</note>
+        <note category="description">Board card display option for the icon marking a task on several boards</note>
+      </notes>
+      <segment state="translated">
+        <source>On other boards</source>
+        <target>Auf anderen Boards</target>
+      </segment>
+    </unit>
     <unit id="5494028412212080550">
       <notes>
         <note category="location">src/app/shared/components/notification-subscribe/notification-subscribe.component.ts:35</note>
@@ -4936,6 +4946,16 @@
         <target>fehlgeschlagen</target>
       </segment>
     </unit>
+    <unit id="7055168605128539443">
+      <notes>
+        <note category="location">src/app/features/boards/components/board-card-display/board-card-display.component.ts:77,81</note>
+        <note category="description">Button that shows every part of the board cards again</note>
+      </notes>
+      <segment state="translated">
+        <source> Reset to default </source>
+        <target> Auf Standard zurücksetzen </target>
+      </segment>
+    </unit>
     <unit id="7055914640394142544">
       <notes>
         <note category="location">src/app/features/data-transfer/views/archive-import-view/archive-import-view.component.ts:146,149</note>
@@ -6173,6 +6193,16 @@
         <target>Die ausgewählte Board-Gruppe ist für das Projekt der Aufgabe nicht verfügbar.</target>
       </segment>
     </unit>
+    <unit id="6812930637022637485">
+      <notes>
+        <note category="location">src/app/features/boards/components/board-card-display/board-card-display.component.ts:42,43</note>
+        <note category="description">Short text on the board card display button</note>
+      </notes>
+      <segment state="translated">
+        <source>Display</source>
+        <target>Anzeige</target>
+      </segment>
+    </unit>
     <unit id="6815685597948322023">
       <notes>
         <note category="location">src/app/core/automations/automation-messages.ts:91</note>
@@ -6244,6 +6274,7 @@
         <note category="location">src/app/features/automations/components/automation-create-task-editor.component.ts:194,195</note>
         <note category="location">src/app/features/automations/components/automation-settings-editor.component.ts:104</note>
         <note category="location">src/app/features/automations/models/task-update-fields.ts:89</note>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:34</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list-project-sprint.component.ts:39</note>
         <note category="location">src/app/features/reporting/components/sprint-velocity-table.component.ts:53</note>
         <note category="location">src/app/features/reporting/views/reporting-view/reporting-view.component.ts:145</note>
@@ -6360,6 +6391,7 @@
         <note category="location">src/app/features/automations/components/automation-create-task-editor.component.ts:113,115</note>
         <note category="location">src/app/features/automations/models/task-update-fields.ts:59</note>
         <note category="location">src/app/features/boards/components/board-filters-dialog/board-filters-dialog.component.ts:46,48</note>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:43</note>
         <note category="location">src/app/features/settings/views/status-detail-view/status-detail-view.component.ts:393</note>
         <note category="location">src/app/features/settings/views/tag-detail-view/tag-detail-view.component.ts:313</note>
         <note category="description">Task field that an automation can watch for changes</note>
@@ -7215,7 +7247,7 @@
     </unit>
     <unit id="8552023238663754615">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:242</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:283</note>
         <note category="description">Tooltip on the icon marking a task that sits on more than one board</note>
       </notes>
       <segment state="translated">
@@ -8074,6 +8106,16 @@
         <target>hat <ph id="0" equiv="FIELDS" disp="list"/> aktualisiert und den Status geändert</target>
       </segment>
     </unit>
+    <unit id="2573001176834880036">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:37</note>
+        <note category="description">Board card display option for the icon marking a task with comments</note>
+      </notes>
+      <segment state="translated">
+        <source>Comments indicator</source>
+        <target>Kommentar-Hinweis</target>
+      </segment>
+    </unit>
     <unit id="2575054327998237831">
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:498</note>
@@ -8870,6 +8912,7 @@
         <note category="location">src/app/entry/dialogs/bulk-edit-tasks-dialog/bulk-edit-fields.ts:45</note>
         <note category="location">src/app/features/automations/components/automation-create-task-editor.component.ts:132</note>
         <note category="location">src/app/features/boards/components/board-filters-dialog/board-filters-dialog.component.ts:57,58</note>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:35</note>
         <note category="location">src/app/features/data-transfer/components/export-steps/export-filter-step.component.ts:91,92</note>
         <note category="location">src/app/features/pages/components/page-folder-contents.component.ts:146,147</note>
         <note category="location">src/app/features/pages/components/page-meta-chips.component.ts:72</note>
@@ -13293,6 +13336,16 @@
         <target>Bereit</target>
       </segment>
     </unit>
+    <unit id="1773210961262414040">
+      <notes>
+        <note category="location">src/app/features/boards/components/board-card-display/board-card-display.component.ts:39,40</note>
+        <note category="description">Button that opens the board card display options</note>
+      </notes>
+      <segment state="translated">
+        <source>Card display</source>
+        <target>Kartenanzeige</target>
+      </segment>
+    </unit>
     <unit id="1776590029606700905">
       <notes>
         <note category="location">src/app/features/audit/components/audit-activity-chart/audit-activity-chart.component.ts:36,38</note>
@@ -13605,7 +13658,7 @@
     </unit>
     <unit id="9114014874327219131">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:97,101</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:99,103</note>
         <note category="description">Accessible label for the board card selection checkbox</note>
       </notes>
       <segment state="translated">
@@ -15366,7 +15419,7 @@
     </unit>
     <unit id="8617231936234975611">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:252</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:293</note>
         <note category="description">Tooltip on a task pinned at more than one scope</note>
       </notes>
       <segment state="translated">
@@ -16011,6 +16064,16 @@
         <target> „<ph id="0" equiv="TRIGGER" disp="{{ triggerLabel(dryRun) // i18n(ph=&quot;TRIGGER&quot;) }}"/>“ trifft derzeit nicht auf diese Aufgabe zu, daher würde die Regel ihre Bedingungen nie erreichen. </target>
       </segment>
     </unit>
+    <unit id="7839508346035554208">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:36</note>
+        <note category="description">Board card display option for the task id such as NETP-142</note>
+      </notes>
+      <segment state="translated">
+        <source>Task ID</source>
+        <target>Aufgaben-ID</target>
+      </segment>
+    </unit>
     <unit id="7839623532162862548">
       <notes>
         <note category="location">src/app/features/sprints/components/sprint-task-list.component.ts:42</note>
@@ -16570,6 +16633,7 @@
         <note category="location">src/app/entry/dialogs/task-detail-dialog/parts/fields/task-estimate-field.component.ts:40</note>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/shared/task-detail-property-chips.component.ts:169,171</note>
         <note category="location">src/app/features/automations/models/task-update-fields.ts:84</note>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:41</note>
         <note category="location">src/app/features/dashboard/components/dashboard-current-sprint-card.component.ts:254</note>
         <note category="location">src/app/features/sprints/components/sprint-task-list.component.ts:92</note>
         <note category="location">src/app/shell/ai-assistant/components/ai-assistant-change-group.ts:46</note>
@@ -16707,7 +16771,7 @@
       <notes>
         <note category="location">src/app/core/automations/automation-copy.ts:84</note>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/shared/task-detail-chrome.component.ts:196,198</note>
-        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:182,185</note>
+        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:184,187</note>
         <note category="description">Name of an automation action</note>
       </notes>
       <segment state="translated">
@@ -18321,7 +18385,7 @@
     </unit>
     <unit id="3204898464866793351">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-header/board-group-header.component.ts:70,72</note>
+        <note category="location">src/app/features/boards/components/board-group-header/board-group-header.component.ts:72,74</note>
         <note category="description">Button that opens the board filters on a small screen</note>
       </notes>
       <segment state="translated">
@@ -18481,6 +18545,16 @@
       <segment state="translated">
         <source>No workspace roles chosen yet</source>
         <target>Noch keine Arbeitsbereichsrollen ausgewählt</target>
+      </segment>
+    </unit>
+    <unit id="77746903291513698">
+      <notes>
+        <note category="location">src/app/features/boards/components/board-card-display/board-card-display.component.ts:52,55</note>
+        <note category="description">Heading of the board card display menu</note>
+      </notes>
+      <segment state="translated">
+        <source> Show on cards </source>
+        <target> Auf Karten anzeigen </target>
       </segment>
     </unit>
     <unit id="7777581102835837419">
@@ -19570,6 +19644,16 @@
         <target>Automatisierung löschen</target>
       </segment>
     </unit>
+    <unit id="7228438870781750766">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:38</note>
+        <note category="description">Board card display option for the icon marking a task with files</note>
+      </notes>
+      <segment state="translated">
+        <source>Files indicator</source>
+        <target>Datei-Hinweis</target>
+      </segment>
+    </unit>
     <unit id="2841737509665294845">
       <notes>
         <note category="location">src/app/features/automations/views/automation-detail-view/automation-detail-view.component.ts:553</note>
@@ -19961,8 +20045,8 @@
     </unit>
     <unit id="2700504957203898501">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:140,143</note>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:144,148</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:148,151</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:152,156</note>
         <note category="location">src/app/static/components/task-name.component.ts:65,66</note>
         <note category="location">src/app/static/components/task-name.component.ts:67,70</note>
         <note category="description">Tooltip on the icon marking a task that has comments</note>
@@ -19970,6 +20054,16 @@
       <segment state="translated">
         <source>Has comments</source>
         <target>Enthält Kommentare</target>
+      </segment>
+    </unit>
+    <unit id="2701928197807099340">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:44</note>
+        <note category="description">Board card display option for the background colour given by priority</note>
+      </notes>
+      <segment state="translated">
+        <source>Priority background tint</source>
+        <target>Hintergrundfarbe nach Priorität</target>
       </segment>
     </unit>
     <unit id="27049200644012542">
@@ -23314,6 +23408,16 @@
         <target>Unbekannt</target>
       </segment>
     </unit>
+    <unit id="2741508016225365308">
+      <notes>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:42</note>
+        <note category="description">Board card display option for the priority flag icon</note>
+      </notes>
+      <segment state="translated">
+        <source>Priority flag</source>
+        <target>Prioritätsflagge</target>
+      </segment>
+    </unit>
     <unit id="2741832896127216449">
       <notes>
         <note category="location">src/app/features/settings/components/workspace-branding/workspace-branding.component.ts:32,37</note>
@@ -23621,7 +23725,7 @@
     </unit>
     <unit id="2630272244920413702">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:146,148</note>
+        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:148,150</note>
         <note category="location">src/app/features/project-tasks/components/task-list/task-list.component.ts:73,75</note>
         <note category="description">Button that adds a task to this board group</note>
       </notes>
@@ -24370,8 +24474,9 @@
     </unit>
     <unit id="6070594765062514900">
       <notes>
+        <note category="location">src/app/features/boards/components/board-card-display/board-card-display.component.ts:115</note>
         <note category="location">src/app/features/boards/components/board-group-hidden-notice/board-group-hidden-notice.component.ts:39</note>
-        <note category="description">Shown on the columns control when some board columns are hidden. COUNT is how many of them are hidden</note>
+        <note category="description">Board card display button value. COUNT is how many card parts are hidden</note>
       </notes>
       <segment state="translated">
         <source><ph id="0" equiv="COUNT" disp="count"/> hidden</source>
@@ -24693,6 +24798,7 @@
     <unit id="2870788902465061969">
       <notes>
         <note category="location">src/app/core/auth/permission-items.ts:624</note>
+        <note category="location">src/app/features/boards/util/board-card-display.ts:39</note>
         <note category="description">Name of the flags permission group</note>
       </notes>
       <segment state="translated">
@@ -26141,7 +26247,7 @@
     <unit id="1734661473802845396">
       <notes>
         <note category="location">src/app/features/boards/components/board-filters-dialog/board-filters-dialog.component.ts:95,99</note>
-        <note category="location">src/app/features/boards/components/board-group-header/board-group-header.component.ts:57,60</note>
+        <note category="location">src/app/features/boards/components/board-group-header/board-group-header.component.ts:59,62</note>
         <note category="description">Button that removes every filter applied to the board</note>
       </notes>
       <segment state="translated">
@@ -30158,7 +30264,7 @@
       <notes>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/task-detail-boards.component.ts:106,108</note>
         <note category="location">src/app/entry/dialogs/task-detail-dialog/task-detail-boards.component.ts:110,111</note>
-        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:166,171</note>
+        <note category="location">src/app/features/boards/components/board-group/board-group.component.ts:168,173</note>
         <note category="location">src/app/features/boards/components/board-groups-selection/board-groups-selection.component.ts:144</note>
         <note category="description">Tooltip on the button that takes a task off a board</note>
       </notes>
@@ -32336,8 +32442,8 @@
     </unit>
     <unit id="5540143944145538402">
       <notes>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:155,158</note>
-        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:159,164</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:163,166</note>
+        <note category="location">src/app/features/boards/components/board-group-card/board-group-card.component.ts:167,171</note>
         <note category="description">Tooltip on the icon marking a task that has files attached</note>
       </notes>
       <segment state="translated">

@@ -198,6 +198,20 @@ public sealed class PreferenceDefinitionRegistry : IPreferenceDefinitionRegistry
         },
         new()
         {
+            Key = PreferenceKeys.BoardCardHiddenFields,
+            GroupKey = "boards",
+            Label = "Board card hidden fields",
+            ControlType = "hidden",
+            // Map of board id -> comma-separated card fields hidden on that board
+            // (e.g. "sprint,files"), so each board keeps its own card display.
+            ValueType = "string-map",
+            DefaultValue = JsonSerializer.SerializeToElement(new Dictionary<string, string>()),
+            AllowedScopes = [PreferenceScopes.Workspace],
+            Internal = true,
+            Order = 30,
+        },
+        new()
+        {
             Key = PreferenceKeys.WorkspacesPinnedIds,
             GroupKey = "workspace",
             Label = "Pinned workspaces",

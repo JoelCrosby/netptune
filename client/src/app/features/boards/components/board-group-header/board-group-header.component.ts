@@ -4,6 +4,7 @@ import { BoardGroupUsersComponent } from '@boards/components/board-group-users/b
 import { BoardGroupsSearchComponent } from '@boards/components/board-groups-search/board-groups-search.component';
 import { BoardGroupSortComponent } from '@boards/components/board-group-sort/board-group-sort.component';
 import { BoardGroupStatusComponent } from '@boards/components/board-group-status/board-group-status.component';
+import { BoardCardDisplayComponent } from '@boards/components/board-card-display/board-card-display.component';
 import { BoardGroupColumnsComponent } from '@boards/components/board-group-columns/board-group-columns.component';
 import { BoardFiltersDialogComponent } from '@boards/components/board-filters-dialog/board-filters-dialog.component';
 import { TagFilterContainerComponent } from '@shared/components/tag-filter/tag-filter-container.component';
@@ -26,6 +27,7 @@ import { DialogService } from '@core/services/dialog.service';
     BoardGroupSortComponent,
     BoardGroupHeaderSeperatorComponent,
     BoardGroupColumnsComponent,
+    BoardCardDisplayComponent,
     BadgeComponent,
     ToolbarButtonComponent,
     LucideListFilter,
@@ -78,6 +80,7 @@ import { DialogService } from '@core/services/dialog.service';
 
       <div class="hidden flex-row items-center gap-1 @2xl:flex">
         <app-board-group-sort />
+        <app-board-card-display />
         <app-board-group-columns />
       </div>
     </div>
