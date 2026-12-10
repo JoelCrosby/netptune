@@ -80,7 +80,7 @@ dbgate:
 
 aspire:
   enabled: true
-  image: "mcr.microsoft.com/dotnet/aspire-dashboard:13.6.1"
+  image: "mcr.microsoft.com/aspire/dashboard:17.0.1"
   host: "aspire.netptune.co.uk"
   resources:
     requests:
