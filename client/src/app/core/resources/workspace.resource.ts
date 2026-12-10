@@ -8,7 +8,9 @@ export const workspacesResource = () => {
   const session = inject(SessionService);
 
   return httpResource<Workspace[]>(() => {
-    if (!session.hasAuthSession()) {
+    const userId = session.currentUserId();
+
+    if (!userId) {
       return undefined;
     }
 

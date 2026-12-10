@@ -82,6 +82,12 @@ export class SessionService {
 
   /** Everything that authenticates ends here: login, register, confirm, reset, refresh. */
   establish(user: LoginResponse) {
+    const previousUserId = this.currentUserId();
+
+    if (previousUserId && previousUserId !== user.userId) {
+      this.currentWorkspace.set(undefined);
+    }
+
     this.user.set(user);
     this.signedIn.set(true);
     this.expires.set(user.expires);

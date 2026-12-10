@@ -43,16 +43,25 @@ export function stableResource<T, TRaw = ClientResponse<T>>(
   };
 }
 
-/** The retention on its own, for a resource built some other way. */
+/**
+ * The retention on its own, for a resource built some other way. A change of `resetOn`
+ * drops the held value instead of carrying it into the new request.
+ */
 export function retainWhileLoading<T>(
-  resource: ResourceRef<T>
+  resource: ResourceRef<T>,
+  resetOn: () => unknown = () => undefined
 ): WritableSignal<T> {
-  return linkedSignal<T, T>({
-    source: resource.value,
+  return linkedSignal<RetainSource<T>, T>({
+    source: () => ({ key: resetOn(), value: resource.value() }),
     computation: (next, previous) => {
-      if (!previous) return next;
+      if (!previous || previous.source.key !== next.key) return next.value;
 
-      return resource.isLoading() ? previous.value : next;
+      return resource.isLoading() ? previous.value : next.value;
     },
   });
+}
+
+interface RetainSource<T> {
+  key: unknown;
+  value: T;
 }
